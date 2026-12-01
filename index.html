@@ -173,7 +173,7 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
     </button>
     <button class="card" onclick="chooseSubject('geo')">
       <div class="ttl">Геометрия</div>
-      <div class="desc">Углы, площади, треугольники</div>
+      <div class="desc">Площади, стороны, фигуры</div>
     </button>
   </div>
 </section>
@@ -406,37 +406,7 @@ function drawGeometry(canvasId, type, params, showMarks) {
     ctx.restore();
   }
   
-  if (type === 'triangle' && params.A && params.B) {
-    const Ad = params.A, Bd = params.B, Cd = 180 - Ad - Bd;
-    const A = Ad*Math.PI/180, B = Bd*Math.PI/180, C = Cd*Math.PI/180;
-    const Am = { x: Math.sin(C)*Math.cos(B), y: Math.sin(C)*Math.sin(B) };
-    const Bm = { x: 0, y: 0 };
-    const Cm = { x: Math.sin(A), y: 0 };
-    const maxX = Math.max(Am.x, Cm.x);
-    const vw = maxX, vh = Am.y;
-    const scale = Math.min(drawW/vw, drawH/vh) * 0.85;
-    const offX = (W - vw*scale)/2;
-    const offY = (H + vh*scale)/2;
-    const tx = p => ({ x: offX + p.x*scale, y: offY - p.y*scale });
-    const pA = tx(Am), pB = tx(Bm), pC = tx(Cm);
-    
-    ctx.beginPath();
-    ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.closePath();
-    ctx.stroke();
-    
-    ctx.fillStyle = colorText;
-    ctx.font = 'bold 13px "JetBrains Mono", monospace';
-    ctx.fillText('A', pA.x, pA.y - 14);
-    ctx.fillText('B', pB.x - 14, pB.y + 8);
-    ctx.fillText('C', pC.x + 14, pC.y + 8);
-    
-    ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillStyle = colorAccent;
-    ctx.fillText(Ad + '°', pA.x, pA.y + 8);
-    ctx.fillText(Bd + '°', pB.x + 18, pB.y - 8);
-    ctx.fillText(Cd + '°', pC.x - 18, pC.y - 8);
-  }
-  else if (type === 'triangle' && params.base && params.height) {
+  if (type === 'triangle' && params.base && params.height) {
     const base = params.base, height = params.height;
     const scale = Math.min(drawW/base, drawH/height) * 0.85;
     const bPx = base*scale, hPx = height*scale;
@@ -694,34 +664,78 @@ const GEN = [
    let a=rnd(2,5), x=rnd(1,9), b=rnd(1,15);
    if(d===1){ a=rnd(2,9); x=pick([-9,-5,-3,-1,1,3,5,9]); b=rnd(-15,15); }
    if(d===2){ a=rnd(3,12); x=rnd(-15,15); b=rnd(-30,30); }
-   return {q:`${a}x ${sgn(b)} = ${a*x+b}`, a:x};
+   return {
+     q:`${a}x ${sgn(b)} = ${a*x+b}`, 
+     a:x,
+     sol:`${a}x = ${a*x+b} ${sgn(-b)}\n${a}x = ${a*x}\nx = ${x}`
+   };
  }},
 {id:'percent', sub:'alg', topic:'Проценты', grades:[5,6,7,8], hint:'Переведи проценты в дробь (раздели на 100) и умножь на число.',
  gen(d){
    let p=pick([10,20,25,50]), n=rnd(1,10)*100;
    if(d===1){ p=pick([5,15,30,40,60]); n=rnd(1,20)*50; }
-   return {q:`Сколько составляет ${p}% от ${n}?`, a:p*n/100};
+   return {
+     q:`Сколько составляет ${p}% от ${n}?`, 
+     a:p*n/100,
+     sol:`${p}% = ${p/100}\n${n} · ${p/100} = ${p*n/100}`
+   };
  }},
 {id:'ops', sub:'alg', topic:'Порядок действий', grades:[5,6,7,8], hint:'Сначала действия в скобках, потом умножение/деление, затем сложение/вычитание.',
  gen(d){
    let a=rnd(2,9), b=rnd(2,9), c=rnd(2,9);
-   if(d===1) return {q:`(${a} + ${b}) · ${c}`, a:(a+b)*c};
-   return {q:`${a} + ${b} · ${c}`, a:a+b*c};
+   if(d===1) return {
+     q:`(${a} + ${b}) · ${c}`, 
+     a:(a+b)*c,
+     sol:`1) ${a} + ${b} = ${a+b}\n2) ${a+b} · ${c} = ${(a+b)*c}`
+   };
+   return {
+     q:`${a} + ${b} · ${c}`, 
+     a:a+b*c,
+     sol:`1) ${b} · ${c} = ${b*c}\n2) ${a} + ${b*c} = ${a+b*c}`
+   };
  }},
 {id:'pow', sub:'alg', topic:'Степени', grades:[7,8], hint:'Степень числа — это умножение числа самого на себя.',
  gen(d){
    let b=rnd(2,6);
-   return {q:`${b}${SUP[2]}`, a:b*b};
+   return {q:`${b}${SUP[2]}`, a:b*b, sol:`${b} · ${b} = ${b*b}`};
+ }},
+{id:'powmul', sub:'alg', topic:'Свойства степеней', grades:[7,8], hint:'aᵐ · aⁿ = aᵐ⁺ⁿ (при умножении степени складываются)',
+ gen(d){
+   let base = pick([2,3]);
+   let m = rnd(2,3), n = rnd(2,3);
+   return {
+     q:`${base}${SUP[m]} · ${base}${SUP[n]}`, 
+     a: Math.pow(base, m+n),
+     sol:`${base}${SUP[m]} · ${base}${SUP[n]} = ${base}${SUP[m+n]}\n${base}${SUP[m+n]} = ${Math.pow(base, m+n)}`
+   };
+ }},
+{id:'fracadd', sub:'alg', topic:'Дроби', grades:[5,6,7,8], hint:'При сложении дробей с одинаковыми знаменателями, складываем только числители.',
+ gen(d){
+   let den = pick([5, 6, 8, 10]);
+   let n1 = rnd(1, den-2), n2 = rnd(1, den-n1-1);
+   let num = n1+n2;
+   return {
+     q:`${n1}/${den} + ${n2}/${den}`, 
+     a: num/den,
+     sol:`(${n1} + ${n2}) / ${den} = ${num}/${den} = ${fmt(num/den)}`
+   };
  }},
 {id:'fsum', sub:'alg', topic:'Формулы сокращ. умножения', grades:[7,8], hint:'(a+b)² = a²+2ab+b², a²-b² = (a-b)(a+b).',
  gen(d){
    let a=rnd(2,4)*10, b=rnd(1,4);
-   return {q:`(${a} − ${b})${SUP[2]}`, a:(a-b)**2, sol:`${a}² − 2·${a}·${b} + ${b}² = ${(a-b)**2}`};
+   return {
+     q:`(${a} − ${b})${SUP[2]}`, 
+     a:(a-b)**2, 
+     sol:`${a}² − 2·${a}·${b} + ${b}² = ${(a-b)**2}`
+   };
  }},
 {id:'sqrtp', sub:'alg', topic:'Квадратные корни', grades:[8], hint:'Корень из квадрата числа равен самому числу.',
- gen(d){ let n=rnd(2,15); return {q:`√${n*n}`, a:n}; }},
+ gen(d){ 
+   let n=rnd(2,15); 
+   return {q:`√${n*n}`, a:n, sol:`√${n*n} = ${n} (так как ${n}² = ${n*n})`}; 
+ }},
 
-/* ---------- ДИСКРИМИНАНТ (ищем x1 и x2) ---------- */
+/* ---------- ДИСКРИМИНАНТ ---------- */
 {id:'disc', sub:'alg', topic:'Дискриминант', grades:[8],
  hint:'D = b² − 4ac. Если D ≥ 0: x₁,₂ = (−b ± √D) / (2a).',
  gen(d){
@@ -734,7 +748,6 @@ const GEN = [
    const b = -a*(x1 + x2);
    const c = a*x1*x2;
    const D = b*b - 4*a*c;
-   const sqrtD = Math.sqrt(D);
    return {
      q: `Реши уравнение:\n${formatQuadratic(a,b,c)}\nНайди корни x₁ и x₂`,
      ans: [x1, x2],
@@ -763,21 +776,40 @@ const GEN = [
    };
  }},
 
-{id:'ineq', sub:'alg', topic:'Неравенства', grades:[8], hint:'Если делишь на отрицательное число — переверни знак.',
+/* ---------- НЕРАВЕНСТВА ---------- */
+{id:'ineq', sub:'alg', topic:'Неравенства', grades:[8], 
+ hint:'Перенеси число без x в правую часть (поменяв знак), затем раздели обе части на коэффициент перед x.',
  gen(d){
    let a=rnd(2,4), x0=rnd(1,6), b=rnd(1,10);
-   return {q:`${a}x ${sgn(b)} > ${a*x0+b}\nНаименьшее целое?`, a:x0+1};
+   return {
+     q:`Реши неравенство:\n${a}x ${sgn(b)} > ${a*x0+b}\n\nВведи граничное значение для x (то, что получается после x > ?)`,
+     a: x0,
+     sol: `${a}x > ${a*x0+b} ${sgn(-b)}\n${a}x > ${a*x0}\nx > ${x0}`
+   };
  }},
 
-/* ---------- ГЕОМЕТРИЯ (С ГРАФИКОЙ) ---------- */
+/* ---------- ГЕОМЕТРИЯ ---------- */
 {id:'rect', sub:'geo', topic:'Прямоугольник', grades:[5,6,7,8], hint:'Площадь S = a · b. Периметр P = 2(a + b).',
  gen(d){
    let a=rnd(3,9), b=rnd(3,9);
-   const isArea = rnd(0,1)===0;
+   let isArea = rnd(0,1)===0;
+   let isMissing = d>0 && rnd(0,1)===0;
+   
+   if (isMissing) {
+     let S = a*b;
+     return {
+       q:`Прямоугольник.\nПлощадь = ${S}\nСторона a = ${a}\nНайди сторону b.`,
+       a: b,
+       draw: {type:'rect', params:{a:a, b:b}},
+       sol: `S = a · b\n${S} = ${a} · b\nb = ${S} / ${a} = ${b}`
+     };
+   }
+
    return {
      q:`Прямоугольник.\nСтороны: ${a} и ${b}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
      a: isArea ? a*b : 2*(a+b),
-     draw: {type:'rect', params:{a:a, b:b}}
+     draw: {type:'rect', params:{a:a, b:b}},
+     sol: isArea ? `S = ${a} · ${b} = ${a*b}` : `P = 2·(${a} + ${b}) = 2·${a+b} = ${2*(a+b)}`
    };
  }},
 {id:'sq', sub:'geo', topic:'Квадрат', grades:[5,6,7,8], hint:'Площадь S = a². Периметр P = 4a.',
@@ -787,26 +819,30 @@ const GEN = [
    return {
      q:`Квадрат.\nСторона = ${a}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
      a: isArea ? a*a : 4*a,
-     draw: {type:'sq', params:{a:a}}
+     draw: {type:'sq', params:{a:a}},
+     sol: isArea ? `S = ${a}² = ${a*a}` : `P = 4·${a} = ${4*a}`
    };
  }},
 {id:'tri_area', sub:'geo', topic:'Площадь треугольника', grades:[5,6,7,8], hint:'S = ½ · a · h.',
  gen(d){
    let h=rnd(2,6), a=2*rnd(2,6);
+   let isMissing = d>0 && rnd(0,1)===0;
+   
+   if (isMissing) {
+     let S = a*h/2;
+     return {
+       q:`Треугольник.\nПлощадь = ${S}\nОснование = ${a}\nНайди высоту.`,
+       a: h,
+       draw: {type:'triangle', params:{base:a, height:h}},
+       sol: `S = ½ · a · h\n${S} = ½ · ${a} · h\nh = (2·${S}) / ${a} = ${h}`
+     };
+   }
+
    return {
      q:`Треугольник.\nОснование = ${a}\nВысота = ${h}\nНайди площадь.`,
      a: a*h/2,
-     draw: {type:'triangle', params:{base:a, height:h}}
-   };
- }},
-{id:'tri_ang', sub:'geo', topic:'Углы треугольника', grades:[5,6,7,8], hint:'Сумма углов треугольника = 180°.',
- gen(d){
-   let A=rnd(30,70), B=rnd(30,70);
-   if(A + B > 140) { A = 60; B = 50; }
-   return {
-     q:`Треугольник ABC.\nУгол A = ${A}°, Угол B = ${B}°\nНайди угол C.`,
-     a: 180 - A - B,
-     draw: {type:'triangle', params:{A:A, B:B}}
+     draw: {type:'triangle', params:{base:a, height:h}},
+     sol: `S = ½ · ${a} · ${h} = ${a*h/2}`
    };
  }}
 ];
@@ -819,9 +855,9 @@ function poolFor(subject, grade){
 /* ================= ТЕОРИЯ ================= */
 const THEORY = {
 alg:[
- {t:'Обыкновенные дроби', f:['a/c ± b/c = (a ± b)/c','a/b · c/d = (a·c)/(b·d)'], ex:'2/5 + 1/5 = 3/5'},
+ {t:'Дроби', f:['a/c ± b/c = (a ± b)/c','a/b · c/d = (a·c)/(b·d)'], ex:'2/5 + 1/5 = 3/5\n2/3 · 4/5 = 8/15'},
+ {t:'Свойства степеней', f:['aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ / aⁿ = aᵐ⁻ⁿ','(a/b)ⁿ = aⁿ / bⁿ'], ex:'x²/y · x³/y = x⁵/y²\n2³ · 2⁴ = 2⁷ = 128'},
  {t:'Линейные уравнения', f:['ax + b = c  →  x = (c − b) / a'], ex:'3x + 5 = 20 → 3x = 15 → x = 5'},
- {t:'Свойства степеней', f:['aᵐ · aⁿ = aᵐ⁺ⁿ','(aᵐ)ⁿ = aᵐⁿ'], ex:'2³ · 2⁴ = 2⁷ = 128'},
  {t:'Квадратные корни', f:['√(a · b) = √a · √b','(√a)² = a'], ex:'√50 = √(25·2) = 5√2'},
  {t:'Квадратное уравнение', f:['ax² + bx + c = 0','D = b² − 4ac','x₁,₂ = (−b ± √D) / (2a)'], ex:'x² − 5x + 6 = 0\nD = 25 − 24 = 1\nx₁ = (5 + 1)/2 = 3\nx₂ = (5 − 1)/2 = 2'},
  {t:'Теорема Виета', f:['x₁ + x₂ = −b/a','x₁ · x₂ = c/a'], ex:'x² − 5x + 6 = 0\nx₁ + x₂ = 5\nx₁ · x₂ = 6'}
@@ -834,11 +870,9 @@ geo:[
 const candyTheoryHTML = `
 <div class="candy-theory">
   <h3>Дискриминант — это просто!</h3>
-  <p>Дискриминант — это такая штука, которая помогает понять, сколько решений у квадратного уравнения.</p>
   <p>Квадратное уравнение выглядит так: <code>ax² + bx + c = 0</code></p>
   <p>Дискриминант считают по формуле:</p>
   <div class="formula">D = b² - 4ac</div>
-  <p>То есть берём число b, возводим в квадрат, потом вычитаем 4 × a × c.</p>
   <p><b>Как пятилетнему:</b></p>
   <p>Представь, что уравнение — это коробка с конфетами. Дискриминант говорит:</p>
   <ul>
@@ -846,10 +880,8 @@ const candyTheoryHTML = `
     <li>D = 0 — в коробке одна конфета (одно решение)</li>
     <li>D < 0 — конфет нет (решений нет)</li>
   </ul>
-  <p><b>Пример:</b></p>
-  <p>x² + 5x + 6 = 0</p>
-  <p>a = 1, b = 5, c = 6.</p>
-  <p>D = 5² - 4·1·6 = 25 - 24 = 1</p>
+  <p><b>Пример:</b> x² + 5x + 6 = 0</p>
+  <p>D = 5² - 4·1·6 = 1</p>
   <p>D = 1 > 0 → два корня: x₁ = (−5 + 1)/2 = −2, x₂ = (−5 − 1)/2 = −3.</p>
 </div>
 `;
@@ -861,7 +893,6 @@ const vietaTheoryHTML = `
   <div class="formula" style="color: var(--acc2);">x₁ + x₂ = −p<br>x₁ · x₂ = q</div>
   <p>Для общего случая <code>ax² + bx + c = 0</code>:</p>
   <div class="formula" style="color: var(--acc2);">x₁ + x₂ = −b/a<br>x₁ · x₂ = c/a</div>
-  <p><b>Зачем это нужно?</b> Зная сумму и произведение корней, можно подобрать сами корни или проверить уже найденные.</p>
   <p><b>Пример:</b> x² − 5x + 6 = 0. Сумма = 5, произведение = 6 → корни 2 и 3.</p>
 </div>
 `;
@@ -947,7 +978,8 @@ function checkPractice(e){
   else {
     fb.className='feedback bad';
     const correct = Array.isArray(q.ans) ? q.ans.join(' и ') : fmt(q.a);
-    fb.textContent = 'Неверно. Правильный ответ: ' + correct;
+    fb.innerHTML = 'Неверно. Правильный ответ: ' + correct;
+    if (q.sol) fb.innerHTML += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
     playSound('bad');
   }
   return false;
@@ -1244,13 +1276,20 @@ function finish(){
         userAns = isNaN(m.userAnswer) ? 'Нет' : fmt(m.userAnswer);
       }
       const sol = m.sol ? m.sol.replace(/\n/g, '<br>') : '';
+      
+      // ТУТ ДОБАВЛЕНА КНОПКА "ПОКАЗАТЬ РЕШЕНИЕ"
       return `
         <div style="background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px;">
           <div style="font-size: 13px; color: var(--dim); margin-bottom: 4px;">${m.topic}</div>
           <div style="font-weight: 600; margin-bottom: 8px;">${escapeHtml(m.q.split('\n')[0])}...</div>
           <div style="font-size: 14px; color: var(--good);">Правильно: ${correctAns}</div>
-          <div style="font-size: 14px; color: var(--bad);">Твой ответ: ${userAns}</div>
-          ${sol ? `<div style="font-size: 13px; color: var(--acc); margin-top: 6px;">${sol}</div>` : ''}
+          <div style="font-size: 14px; color: var(--bad); margin-bottom: 8px;">Твой ответ: ${userAns}</div>
+          ${sol ? `
+            <details style="margin-top: 8px;">
+              <summary style="cursor: pointer; color: var(--acc); font-size: 14px; font-weight: 600; outline: none;">Показать полное решение</summary>
+              <div style="margin-top: 8px; padding: 10px; background: var(--bg); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: pre-wrap; color: var(--txt);">${sol}</div>
+            </details>
+          ` : ''}
         </div>
       `;
     }).join('');
