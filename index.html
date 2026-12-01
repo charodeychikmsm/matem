@@ -173,7 +173,7 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
     </button>
     <button class="card" onclick="chooseSubject('geo')">
       <div class="ttl">Геометрия</div>
-      <div class="desc">Углы, площади, треугольники, Пифагор</div>
+      <div class="desc">Углы, площади, треугольники</div>
     </button>
   </div>
 </section>
@@ -395,7 +395,6 @@ function drawGeometry(canvasId, type, params, showMarks) {
   const drawW = W - pad*2, drawH = H - pad*2;
   
   function rightAngleMark(x, y, size, dirX, dirY) {
-    // dirX, dirY - направление "внутрь" прямого угла
     ctx.save();
     ctx.strokeStyle = colorAccent;
     ctx.lineWidth = 1.5;
@@ -408,10 +407,8 @@ function drawGeometry(canvasId, type, params, showMarks) {
   }
   
   if (type === 'triangle' && params.A && params.B) {
-    // Треугольник по углам A и B
     const Ad = params.A, Bd = params.B, Cd = 180 - Ad - Bd;
     const A = Ad*Math.PI/180, B = Bd*Math.PI/180, C = Cd*Math.PI/180;
-    // B=(0,0), C=(sin(A),0), A=(sin(C)*cos(B), sin(C)*sin(B))
     const Am = { x: Math.sin(C)*Math.cos(B), y: Math.sin(C)*Math.sin(B) };
     const Bm = { x: 0, y: 0 };
     const Cm = { x: Math.sin(A), y: 0 };
@@ -440,7 +437,6 @@ function drawGeometry(canvasId, type, params, showMarks) {
     ctx.fillText(Cd + '°', pC.x - 18, pC.y - 8);
   }
   else if (type === 'triangle' && params.base && params.height) {
-    // Треугольник с основанием и высотой
     const base = params.base, height = params.height;
     const scale = Math.min(drawW/base, drawH/height) * 0.85;
     const bPx = base*scale, hPx = height*scale;
@@ -456,7 +452,6 @@ function drawGeometry(canvasId, type, params, showMarks) {
     ctx.closePath();
     ctx.stroke();
     
-    // Высота пунктиром
     ctx.save();
     ctx.setLineDash([4,4]);
     ctx.strokeStyle = colorAccent;
@@ -466,7 +461,6 @@ function drawGeometry(canvasId, type, params, showMarks) {
     ctx.stroke();
     ctx.restore();
     
-    // Прямой угол у основания высоты
     rightAngleMark(cx, baseY, 8, 1, -1);
     
     ctx.fillStyle = colorText;
@@ -480,37 +474,6 @@ function drawGeometry(canvasId, type, params, showMarks) {
     ctx.fillText('a = ' + base, cx, baseY + 16);
     ctx.fillStyle = colorAccent;
     ctx.fillText('h = ' + height, cx + 34, (apexY + baseY)/2);
-  }
-  else if (type === 'right-triangle') {
-    // Прямоугольный треугольник по катетам
-    const a = params.a || 3, b = params.b || 4;
-    const scale = Math.min(drawW/a, drawH/b) * 0.8;
-    const aPx = a*scale, bPx = b*scale;
-    const originX = W/2 - aPx/2 + 10;
-    const originY = H/2 + bPx/2 - 10;
-    
-    ctx.beginPath();
-    ctx.moveTo(originX, originY);
-    ctx.lineTo(originX + aPx, originY);
-    ctx.lineTo(originX, originY - bPx);
-    ctx.closePath();
-    ctx.stroke();
-    
-    rightAngleMark(originX, originY, 10, 1, -1);
-    
-    ctx.fillStyle = colorText;
-    ctx.font = 'bold 12px "JetBrains Mono", monospace';
-    ctx.fillText('B', originX - 12, originY + 12);
-    ctx.fillText('C', originX + aPx + 12, originY + 12);
-    ctx.fillText('A', originX - 12, originY - bPx - 12);
-    
-    ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillStyle = colorLine;
-    ctx.fillText(a, originX + aPx/2, originY + 16);
-    ctx.fillStyle = colorAccent;
-    ctx.fillText(b, originX - 16, originY - bPx/2);
-    ctx.fillStyle = colorLine;
-    ctx.fillText('c = ?', originX + aPx/2 + 22, originY - bPx/2 - 12);
   }
   else if (type === 'rect') {
     const a = params.a || 6, b = params.b || 4;
@@ -845,16 +808,6 @@ const GEN = [
      a: 180 - A - B,
      draw: {type:'triangle', params:{A:A, B:B}}
    };
- }},
-{id:'pyth', sub:'geo', topic:'Теорема Пифагора', grades:[8], hint:'c² = a² + b².',
- gen(d){
-   const T=[[3,4,5],[6,8,10],[5,12,13]];
-   const [a,b,c]=pick(T);
-   return {
-     q:`Прямоугольный треугольник.\nКатеты: ${a} и ${b}\nНайди гипотенузу.`,
-     a:c,
-     draw: {type:'right-triangle', params:{a:a, b:b}}
-   };
  }}
 ];
 
@@ -874,8 +827,7 @@ alg:[
  {t:'Теорема Виета', f:['x₁ + x₂ = −b/a','x₁ · x₂ = c/a'], ex:'x² − 5x + 6 = 0\nx₁ + x₂ = 5\nx₁ · x₂ = 6'}
 ],
 geo:[
- {t:'Площади фигур', f:['S(кв) = a²','S(прямоуг) = a · b','S(треуг) = ½ · a · h'], ex:'Треугольник: a=10, h=6\nS = ½ · 10 · 6 = 30'},
- {t:'Теорема Пифагора', f:['a² + b² = c²'], ex:'Катеты 3 и 4:\nc = √(9+16) = 5'}
+ {t:'Площади фигур', f:['S(кв) = a²','S(прямоуг) = a · b','S(треуг) = ½ · a · h'], ex:'Треугольник: a=10, h=6\nS = ½ · 10 · 6 = 30'}
 ]
 };
 
@@ -1106,7 +1058,6 @@ function renderQuestion(){
 
   const area = el('answerArea'); area.innerHTML = '';
 
-  // Для многоответных задач всегда даём поля ввода, чтобы не плодить кнопки-простыни
   if (isMulti) {
     const labels = q.labels || ['x₁ =', 'x₂ ='];
     area.innerHTML = `
