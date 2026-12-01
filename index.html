@@ -33,17 +33,8 @@ body {
 .screen.active { display: block; }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* Верхние кнопки (Тема, Звук) */
-.top-controls {
-  position: fixed; top: 16px; right: 16px;
-  display: flex; gap: 8px; z-index: 100;
-}
-.icon-btn {
-  background: var(--panel); border: 1px solid var(--line); color: var(--txt);
-  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; transition: .2s;
-}
+.top-controls { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 100; }
+.icon-btn { background: var(--panel); border: 1px solid var(--line); color: var(--txt); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: .2s; }
 .icon-btn:hover { background: var(--panel2); border-color: var(--line2); }
 
 .logo { font-size: 34px; font-weight: 900; letter-spacing: -1.5px; text-align: center; margin-bottom: 4px; }
@@ -58,22 +49,14 @@ body {
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media(max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
 
-.card {
-  position: relative; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 16px; padding: 22px 20px; cursor: pointer; color: var(--txt);
-  font-family: inherit; text-align: left; transition: all .18s ease; overflow: hidden;
-}
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; cursor: pointer; color: var(--txt); font-family: inherit; text-align: left; transition: all .18s ease; overflow: hidden; }
 .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--acc), var(--acc2)); opacity: .6; transition: .18s; }
 .card:hover::before { opacity: 1; }
 .card:hover { background: var(--panel2); border-color: var(--line2); transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(94, 234, 212, .25); }
 .card .ttl { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
 .card .desc { font-size: 12.5px; color: var(--dim); font-weight: 400; line-height: 1.4; }
 
-.btn {
-  background: var(--panel); border: 1px solid var(--line); color: var(--txt);
-  padding: 14px 18px; border-radius: 12px; font-size: 15px; font-family: inherit;
-  font-weight: 600; cursor: pointer; transition: .15s;
-}
+.btn { background: var(--panel); border: 1px solid var(--line); color: var(--txt); padding: 14px 18px; border-radius: 12px; font-size: 15px; font-family: inherit; font-weight: 600; cursor: pointer; transition: .15s; }
 .btn:hover:not(:disabled) { background: var(--panel2); border-color: var(--line2); transform: translateY(-1px); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.primary { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--bg); font-weight: 800; border: none; }
@@ -86,11 +69,7 @@ body {
 .h2 { font-size: 22px; font-weight: 800; margin-bottom: 20px; letter-spacing: -.5px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 
 .chips { display: flex; flex-direction: column; gap: 10px; }
-.chipbtn {
-  padding: 16px 20px; border-radius: 14px; background: var(--panel);
-  border: 1px solid var(--line); cursor: pointer; text-align: left; color: var(--txt);
-  font-size: 16px; font-family: inherit; font-weight: 600; transition: .15s;
-}
+.chipbtn { padding: 16px 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; text-align: left; color: var(--txt); font-size: 16px; font-family: inherit; font-weight: 600; transition: .15s; }
 .chipbtn:hover { border-color: var(--line2); background: var(--panel2); transform: translateX(4px); box-shadow: -4px 0 0 -2px var(--acc); }
 .chipbtn small { display: block; color: var(--dim); font-size: 12.5px; margin-top: 4px; font-weight: 400; }
 
@@ -109,58 +88,27 @@ body {
 .chip.diff-med { border-color: #4a3a1b; color: #fcd34d; background: rgba(252, 211, 77, 0.1); }
 .chip.diff-hard { border-color: #4a2020; color: var(--bad); background: rgba(248, 113, 113, 0.1); }
 
-.qtext-container {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-  padding: 22px; margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: none;
-  display: flex; flex-direction: column; align-items: center;
-}
-.qtext {
-  font-size: 16px; line-height: 1.65; white-space: pre-wrap;
-  font-weight: 500; font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
-  text-align: center; width: 100%;
-}
+.qtext-container { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: none; display: flex; flex-direction: column; align-items: center; }
+.qtext { font-size: 16px; line-height: 1.65; white-space: pre-wrap; font-weight: 500; font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; text-align: center; width: 100%; }
 canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 
-/* Блок подсказки */
-.hint-bar {
-  display: flex; justify-content: flex-end; align-items: center;
-  background: var(--panel); border: 1px solid var(--line);
-  border-top: none; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;
-  padding: 8px 16px; margin-bottom: 16px;
-}
-.hint-btn {
-  background: transparent; border: none; color: #fcd34d;
-  font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
-  transition: 0.15s; padding: 4px 8px; border-radius: 6px;
-}
+.hint-bar { display: flex; justify-content: flex-end; align-items: center; background: var(--panel); border: 1px solid var(--line); border-top: none; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; padding: 8px 16px; margin-bottom: 16px; }
+.hint-btn { background: transparent; border: none; color: #fcd34d; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.15s; padding: 4px 8px; border-radius: 6px; }
 .hint-btn:hover { background: rgba(252, 211, 77, 0.1); }
-.hint-area {
-  display: none; margin-top: 0; margin-bottom: 16px;
-  padding: 14px 16px; background: rgba(252, 211, 77, 0.1);
-  border: 1px solid #4a3a1b; border-radius: 10px;
-  color: #fcd34d; font-size: 14.5px; font-weight: 500; line-height: 1.5;
-  animation: fade .2s ease-out;
-}
+.hint-area { display: none; margin-top: 0; margin-bottom: 16px; padding: 14px 16px; background: rgba(252, 211, 77, 0.1); border: 1px solid #4a3a1b; border-radius: 10px; color: #fcd34d; font-size: 14.5px; font-weight: 500; line-height: 1.5; animation: fade .2s ease-out; }
 
 #answerArea { margin-top: 20px; }
 .sol-label { font-size: 13px; color: var(--dim); margin-bottom: 8px; display: block; }
 
-.answerInput {
-  width: 100%; padding: 15px 18px; font-size: 17px;
-  font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
-  border-radius: 12px; background: var(--panel); border: 1px solid var(--line);
-  color: var(--txt); outline: none; transition: .15s;
-}
+.answerInput { width: 100%; padding: 15px 18px; font-size: 17px; font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--txt); outline: none; transition: .15s; }
 .answerInput:focus { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(94, 234, 212, .12); }
+
+.multi-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+@media(max-width: 460px) { .multi-inputs { grid-template-columns: 1fr; } }
 
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media(max-width: 460px) { .options { grid-template-columns: 1fr; } }
-.opt {
-  padding: 16px; font-size: 16px; font-weight: 600; border-radius: 12px;
-  font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
-  color: var(--txt); background: var(--panel); border: 1px solid var(--line);
-  cursor: pointer; transition: .15s;
-}
+.opt { padding: 16px; font-size: 15px; font-weight: 600; border-radius: 12px; font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; color: var(--txt); background: var(--panel); border: 1px solid var(--line); cursor: pointer; transition: .15s; }
 .opt:hover:not(:disabled) { background: var(--panel2); border-color: var(--line2); transform: translateY(-1px); }
 .opt.correct { border-color: var(--good); background: rgba(74, 222, 128, 0.1); color: var(--good); }
 .opt.wrong { border-color: var(--bad); background: rgba(248, 113, 113, 0.1); color: var(--bad); }
@@ -169,7 +117,6 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .feedback.good { background: rgba(74, 222, 128, 0.1); border: 1px solid #1e5a3e; color: var(--good); padding: 12px 16px; border-radius: 10px; }
 .feedback.bad { background: rgba(248, 113, 113, 0.1); border: 1px solid #5a2020; color: var(--bad); padding: 12px 16px; border-radius: 10px; }
 
-/* Карточки теории */
 .tcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
 .tcard h3 { font-size: 14px; color: var(--acc); margin-bottom: 16px; letter-spacing: .4px; font-weight: 700; text-transform: uppercase; }
 .tcard ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
@@ -177,13 +124,11 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .tcard .ex { padding-left: 12px; border-left: 2px solid var(--acc); font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; font-size: 14px; color: var(--acc); white-space: pre-wrap; line-height: 1.6; }
 .tcard .ex-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 6px; font-family: 'Inter', sans-serif; font-weight: 700; }
 
-/* Специальный блок для Дискриминанта */
 .candy-theory { margin-top: 30px; padding-top: 20px; border-top: 2px dashed var(--line2); }
 .candy-theory h3 { color: #fcd34d; font-size: 16px; margin-bottom: 16px; text-transform: none; letter-spacing: 0; }
 .candy-theory p { font-size: 15px; margin-bottom: 12px; line-height: 1.6; color: var(--txt); }
 .candy-theory ul { padding-left: 20px; margin-bottom: 16px; }
-.candy-theory li { background: none; border: none; padding: 0; margin-bottom: 8px; list-style-type: disc; color: var(--txt); font-family: inherit; font-size: 15px; line-height: 1.5; }
-.candy-theory code { background: rgba(150, 150, 150, 0.2); padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+.candy-theory li { background: none; border: none; padding: 0; margin-bottom: 8px; list-style-type: disc; color: var(--txt); font-family: inherit; }
 .candy-theory .formula { text-align: center; font-size: 18px; font-weight: bold; margin: 16px 0; color: var(--acc); }
 
 .practice { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--line); }
@@ -196,7 +141,6 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .record { text-align: center; padding: 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); margin-bottom: 20px; font-size: 14px; color: var(--dim); }
 .record b { color: var(--acc); }
 
-/* Черновик */
 .scratch-toggle { background: var(--panel); border: 1px solid var(--line); color: var(--dim); padding: 10px 16px; border-radius: 10px; cursor: pointer; width: 100%; text-align: left; font-family: inherit; font-size: 14px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; transition: .15s; }
 .scratch-toggle:hover { border-color: var(--line2); color: var(--txt); }
 .scratch-container { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; overflow: hidden; }
@@ -225,7 +169,7 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
   <div class="grid2">
     <button class="card" onclick="chooseSubject('alg')">
       <div class="ttl">Алгебра</div>
-      <div class="desc">Дроби, уравнения, корни, дискриминант</div>
+      <div class="desc">Дроби, уравнения, корни, дискриминант, Виета</div>
     </button>
     <button class="card" onclick="chooseSubject('geo')">
       <div class="ttl">Геометрия</div>
@@ -331,7 +275,6 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
   <div class="resGrid" id="resGrid"></div>
   <div class="record" id="recordInfo"></div>
   
-  <!-- Разбор ошибок -->
   <div id="reviewBox" style="display:none; margin-bottom: 20px;">
     <h3 style="font-size: 16px; margin-bottom: 10px;">Разбор ошибок:</h3>
     <div id="reviewList" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -408,6 +351,16 @@ function fmt(n){
   if(Number.isInteger(n)) return String(n);
   return (Math.round(n*100)/100).toString().replace('.',',');
 }
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function parseAns(s){
+  return parseFloat(String(s).replace(/,/g, '.').replace(/[−–—]/g, '-').replace(/\s/g, ''));
+}
+function formatQuadratic(a, b, c){
+  let s = (a === 1 ? '' : (a === -1 ? '−' : a)) + 'x²';
+  if (b !== 0) s += ' ' + (b > 0 ? '+ ' : '− ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x';
+  if (c !== 0) s += ' ' + (c > 0 ? '+ ' : '− ') + Math.abs(c);
+  return s + ' = 0';
+}
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   el(id).classList.add('active');
@@ -417,11 +370,13 @@ function show(id){
 /* ================= ОТРИСОВКА ГЕОМЕТРИИ НА CANVAS ================= */
 function drawGeometry(canvasId, type, params, showMarks) {
   const canvas = el(canvasId);
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const isLight = document.documentElement.classList.contains('light-theme');
+  params = params || {};
   
-  const colorLine = isLight ? '#0d9488' : '#5eead4';
-  const colorText = isLight ? '#111827' : '#e6e9ee';
+  const colorLine   = isLight ? '#0d9488' : '#5eead4';
+  const colorText   = isLight ? '#111827' : '#e6e9ee';
   const colorAccent = isLight ? '#ef4444' : '#f87171';
   
   canvas.width = 300;
@@ -431,83 +386,177 @@ function drawGeometry(canvasId, type, params, showMarks) {
   ctx.lineWidth = 2;
   ctx.strokeStyle = colorLine;
   ctx.fillStyle = colorLine;
-  ctx.font = '14px "JetBrains Mono", monospace';
+  ctx.font = '12px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
   
-  if (type === 'triangle') {
-    const pA = {x: 150, y: 30};
-    const pB = {x: 50, y: 170};
-    const pC = {x: 250, y: 170};
+  const W = canvas.width, H = canvas.height;
+  const pad = 40;
+  const drawW = W - pad*2, drawH = H - pad*2;
+  
+  function rightAngleMark(x, y, size, dirX, dirY) {
+    // dirX, dirY - направление "внутрь" прямого угла
+    ctx.save();
+    ctx.strokeStyle = colorAccent;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x + dirX*size, y);
+    ctx.lineTo(x + dirX*size, y + dirY*size);
+    ctx.lineTo(x, y + dirY*size);
+    ctx.stroke();
+    ctx.restore();
+  }
+  
+  if (type === 'triangle' && params.A && params.B) {
+    // Треугольник по углам A и B
+    const Ad = params.A, Bd = params.B, Cd = 180 - Ad - Bd;
+    const A = Ad*Math.PI/180, B = Bd*Math.PI/180, C = Cd*Math.PI/180;
+    // B=(0,0), C=(sin(A),0), A=(sin(C)*cos(B), sin(C)*sin(B))
+    const Am = { x: Math.sin(C)*Math.cos(B), y: Math.sin(C)*Math.sin(B) };
+    const Bm = { x: 0, y: 0 };
+    const Cm = { x: Math.sin(A), y: 0 };
+    const maxX = Math.max(Am.x, Cm.x);
+    const vw = maxX, vh = Am.y;
+    const scale = Math.min(drawW/vw, drawH/vh) * 0.85;
+    const offX = (W - vw*scale)/2;
+    const offY = (H + vh*scale)/2;
+    const tx = p => ({ x: offX + p.x*scale, y: offY - p.y*scale });
+    const pA = tx(Am), pB = tx(Bm), pC = tx(Cm);
     
     ctx.beginPath();
-    ctx.moveTo(pA.x, pA.y);
-    ctx.lineTo(pB.x, pB.y);
-    ctx.lineTo(pC.x, pC.y);
-    ctx.closePath();
+    ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.closePath();
     ctx.stroke();
     
     ctx.fillStyle = colorText;
-    ctx.fillText('A', pA.x - 5, pA.y - 10);
-    ctx.fillText('B', pB.x - 15, pB.y + 15);
-    ctx.fillText('C', pC.x + 10, pC.y + 15);
+    ctx.font = 'bold 13px "JetBrains Mono", monospace';
+    ctx.fillText('A', pA.x, pA.y - 14);
+    ctx.fillText('B', pB.x - 14, pB.y + 8);
+    ctx.fillText('C', pC.x + 14, pC.y + 8);
     
-    if (showMarks) {
-      // Углы
-      ctx.beginPath();
-      ctx.arc(pA.x, pA.y, 20, Math.PI * 0.6, Math.PI * 0.9);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(pB.x, pB.y, 20, Math.PI * 1.1, Math.PI * 1.4);
-      ctx.stroke();
-      
-      // Стороны
-      if (params.sides === 'equal') {
-        drawTick(ctx, pA, pB);
-        drawTick(ctx, pB, pC);
-        drawTick(ctx, pC, pA);
-      }
-    }
-  } else if (type === 'rect') {
-    ctx.strokeRect(75, 50, 150, 100);
-    if (showMarks) {
-      // Прямые углы
-      drawRightAngle(ctx, 75, 50);
-      drawRightAngle(ctx, 225, 50);
-      drawRightAngle(ctx, 225, 150);
-      drawRightAngle(ctx, 75, 150);
-    }
-  } else if (type === 'sq') {
-    ctx.strokeRect(100, 50, 100, 100);
-    if (showMarks) {
-      drawRightAngle(ctx, 100, 50);
-      drawRightAngle(ctx, 200, 50);
-      drawRightAngle(ctx, 200, 150);
-      drawRightAngle(ctx, 100, 150);
-    }
+    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillStyle = colorAccent;
+    ctx.fillText(Ad + '°', pA.x, pA.y + 8);
+    ctx.fillText(Bd + '°', pB.x + 18, pB.y - 8);
+    ctx.fillText(Cd + '°', pC.x - 18, pC.y - 8);
+  }
+  else if (type === 'triangle' && params.base && params.height) {
+    // Треугольник с основанием и высотой
+    const base = params.base, height = params.height;
+    const scale = Math.min(drawW/base, drawH/height) * 0.85;
+    const bPx = base*scale, hPx = height*scale;
+    const cx = W/2;
+    const baseY = (H + hPx)/2;
+    const apexY = baseY - hPx;
+    const baseL = cx - bPx/2, baseR = cx + bPx/2;
+    
+    ctx.beginPath();
+    ctx.moveTo(cx, apexY);
+    ctx.lineTo(baseL, baseY);
+    ctx.lineTo(baseR, baseY);
+    ctx.closePath();
+    ctx.stroke();
+    
+    // Высота пунктиром
+    ctx.save();
+    ctx.setLineDash([4,4]);
+    ctx.strokeStyle = colorAccent;
+    ctx.beginPath();
+    ctx.moveTo(cx, apexY);
+    ctx.lineTo(cx, baseY);
+    ctx.stroke();
+    ctx.restore();
+    
+    // Прямой угол у основания высоты
+    rightAngleMark(cx, baseY, 8, 1, -1);
+    
+    ctx.fillStyle = colorText;
+    ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.fillText('A', cx, apexY - 12);
+    ctx.fillText('B', baseL - 12, baseY + 12);
+    ctx.fillText('C', baseR + 12, baseY + 12);
+    
+    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillStyle = colorLine;
+    ctx.fillText('a = ' + base, cx, baseY + 16);
+    ctx.fillStyle = colorAccent;
+    ctx.fillText('h = ' + height, cx + 34, (apexY + baseY)/2);
+  }
+  else if (type === 'right-triangle') {
+    // Прямоугольный треугольник по катетам
+    const a = params.a || 3, b = params.b || 4;
+    const scale = Math.min(drawW/a, drawH/b) * 0.8;
+    const aPx = a*scale, bPx = b*scale;
+    const originX = W/2 - aPx/2 + 10;
+    const originY = H/2 + bPx/2 - 10;
+    
+    ctx.beginPath();
+    ctx.moveTo(originX, originY);
+    ctx.lineTo(originX + aPx, originY);
+    ctx.lineTo(originX, originY - bPx);
+    ctx.closePath();
+    ctx.stroke();
+    
+    rightAngleMark(originX, originY, 10, 1, -1);
+    
+    ctx.fillStyle = colorText;
+    ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.fillText('B', originX - 12, originY + 12);
+    ctx.fillText('C', originX + aPx + 12, originY + 12);
+    ctx.fillText('A', originX - 12, originY - bPx - 12);
+    
+    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillStyle = colorLine;
+    ctx.fillText(a, originX + aPx/2, originY + 16);
+    ctx.fillStyle = colorAccent;
+    ctx.fillText(b, originX - 16, originY - bPx/2);
+    ctx.fillStyle = colorLine;
+    ctx.fillText('c = ?', originX + aPx/2 + 22, originY - bPx/2 - 12);
+  }
+  else if (type === 'rect') {
+    const a = params.a || 6, b = params.b || 4;
+    const scale = Math.min(drawW/a, drawH/b) * 0.85;
+    const wPx = a*scale, hPx = b*scale;
+    const x = (W - wPx)/2, y = (H - hPx)/2;
+    
+    ctx.strokeRect(x, y, wPx, hPx);
+    rightAngleMark(x, y + hPx, 10, 1, -1);
+    
+    ctx.fillStyle = colorText;
+    ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.fillText('A', x - 8, y - 6);
+    ctx.fillText('B', x + wPx + 8, y - 6);
+    ctx.fillText('C', x + wPx + 8, y + hPx + 8);
+    ctx.fillText('D', x - 8, y + hPx + 8);
+    
+    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillStyle = colorLine;
+    ctx.fillText(a, x + wPx/2, y - 10);
+    ctx.fillText(a, x + wPx/2, y + hPx + 16);
+    ctx.fillText(b, x - 16, y + hPx/2);
+    ctx.fillText(b, x + wPx + 16, y + hPx/2);
+  }
+  else if (type === 'sq') {
+    const a = params.a || 5;
+    const sidePx = Math.min(drawW, drawH) * 0.8;
+    const x = (W - sidePx)/2, y = (H - sidePx)/2;
+    
+    ctx.strokeRect(x, y, sidePx, sidePx);
+    rightAngleMark(x, y + sidePx, 10, 1, -1);
+    
+    ctx.fillStyle = colorText;
+    ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.fillText('A', x - 8, y - 6);
+    ctx.fillText('B', x + sidePx + 8, y - 6);
+    ctx.fillText('C', x + sidePx + 8, y + sidePx + 8);
+    ctx.fillText('D', x - 8, y + sidePx + 8);
+    
+    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillStyle = colorLine;
+    ctx.fillText('a = ' + a, x + sidePx/2, y - 12);
+    ctx.fillText('a = ' + a, x - 22, y + sidePx/2);
   }
   
   canvas.style.display = 'block';
-}
-
-function drawTick(ctx, p1, p2) {
-  const midX = (p1.x + p2.x) / 2;
-  const midY = (p1.y + p2.y) / 2;
-  const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-  ctx.save();
-  ctx.translate(midX, midY);
-  ctx.rotate(angle);
-  ctx.beginPath();
-  ctx.moveTo(0, -5);
-  ctx.lineTo(0, 5);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawRightAngle(ctx, x, y) {
-  ctx.beginPath();
-  ctx.moveTo(x + 10, y);
-  ctx.lineTo(x + 10, y + 10);
-  ctx.lineTo(x, y + 10);
-  ctx.stroke();
 }
 
 /* ================= ЧЕРНОВИК ================= */
@@ -708,11 +757,49 @@ const GEN = [
  }},
 {id:'sqrtp', sub:'alg', topic:'Квадратные корни', grades:[8], hint:'Корень из квадрата числа равен самому числу.',
  gen(d){ let n=rnd(2,15); return {q:`√${n*n}`, a:n}; }},
-{id:'disc', sub:'alg', topic:'Дискриминант', grades:[8], hint:'Формула дискриминанта: D = b² - 4ac.',
+
+/* ---------- ДИСКРИМИНАНТ (ищем x1 и x2) ---------- */
+{id:'disc', sub:'alg', topic:'Дискриминант', grades:[8],
+ hint:'D = b² − 4ac. Если D ≥ 0: x₁,₂ = (−b ± √D) / (2a).',
  gen(d){
-   let a=1, b=rnd(-6,6)||5, c=rnd(-6,6)||-2;
-   return {q:`Найди D для:\n${a}x${SUP[2]} ${sgn(b)}x ${sgn(c)} = 0`, a:b*b-4*a*c};
+   let a = d===2 ? pick([1,1,2,3]) : 1;
+   const range = d===0 ? 4 : 6;
+   let x1 = rnd(-range, range); if(x1===0) x1 = 1;
+   let x2 = rnd(-range, range);
+   if(x2===x1) x2 = x1 + (x1 < range ? 1 : -1);
+   if(x2===0) x2 = 2;
+   const b = -a*(x1 + x2);
+   const c = a*x1*x2;
+   const D = b*b - 4*a*c;
+   const sqrtD = Math.sqrt(D);
+   return {
+     q: `Реши уравнение:\n${formatQuadratic(a,b,c)}\nНайди корни x₁ и x₂`,
+     ans: [x1, x2],
+     labels: ['x₁ =', 'x₂ ='],
+     sol: `D = ${b}² − 4·${a}·${c} = ${D}\nx₁,₂ = (${-b} ± √${D}) / ${2*a}\nx₁ = ${x1}, x₂ = ${x2}`
+   };
  }},
+
+/* ---------- ТЕОРЕМА ВИЕТА ---------- */
+{id:'vieta', sub:'alg', topic:'Теорема Виета', grades:[8],
+ hint:'Для ax² + bx + c = 0: x₁ + x₂ = −b/a, x₁ · x₂ = c/a.',
+ gen(d){
+   let a = 1;
+   const range = d===0 ? 4 : 6;
+   let x1 = rnd(-range, range); if(x1===0) x1 = 1;
+   let x2 = rnd(-range, range);
+   if(x2===x1) x2 = x1 + (x1 < range ? 1 : -1);
+   if(x2===0) x2 = 2;
+   const b = -a*(x1 + x2);
+   const c = a*x1*x2;
+   return {
+     q: `Дано уравнение:\n${formatQuadratic(a,b,c)}\n\nПо теореме Виета найди:\nx₁ + x₂   и   x₁ · x₂`,
+     ans: [x1 + x2, x1 * x2],
+     labels: ['x₁ + x₂ =', 'x₁ · x₂ ='],
+     sol: `x₁ + x₂ = −b/a = ${-b/a}\nx₁ · x₂ = c/a = ${c/a}`
+   };
+ }},
+
 {id:'ineq', sub:'alg', topic:'Неравенства', grades:[8], hint:'Если делишь на отрицательное число — переверни знак.',
  gen(d){
    let a=rnd(2,4), x0=rnd(1,6), b=rnd(1,10);
@@ -724,29 +811,50 @@ const GEN = [
  gen(d){
    let a=rnd(3,9), b=rnd(3,9);
    const isArea = rnd(0,1)===0;
-   return {q:`Прямоугольник.\nСтороны: ${a} и ${b}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`, a: isArea ? a*b : 2*(a+b), draw: {type:'rect', params:{}}};
+   return {
+     q:`Прямоугольник.\nСтороны: ${a} и ${b}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
+     a: isArea ? a*b : 2*(a+b),
+     draw: {type:'rect', params:{a:a, b:b}}
+   };
  }},
 {id:'sq', sub:'geo', topic:'Квадрат', grades:[5,6,7,8], hint:'Площадь S = a². Периметр P = 4a.',
  gen(d){
    let a=rnd(3,9);
    const isArea = rnd(0,1)===0;
-   return {q:`Квадрат.\nСторона = ${a}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`, a: isArea ? a*a : 4*a, draw: {type:'sq', params:{}}};
+   return {
+     q:`Квадрат.\nСторона = ${a}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
+     a: isArea ? a*a : 4*a,
+     draw: {type:'sq', params:{a:a}}
+   };
  }},
 {id:'tri_area', sub:'geo', topic:'Площадь треугольника', grades:[5,6,7,8], hint:'S = ½ · a · h.',
  gen(d){
    let h=rnd(2,6), a=2*rnd(2,6);
-   return {q:`Треугольник.\nОснование = ${a}\nВысота = ${h}\nНайди площадь.`, a: a*h/2, draw: {type:'triangle', params:{}}};
+   return {
+     q:`Треугольник.\nОснование = ${a}\nВысота = ${h}\nНайди площадь.`,
+     a: a*h/2,
+     draw: {type:'triangle', params:{base:a, height:h}}
+   };
  }},
 {id:'tri_ang', sub:'geo', topic:'Углы треугольника', grades:[5,6,7,8], hint:'Сумма углов треугольника = 180°.',
  gen(d){
    let A=rnd(30,70), B=rnd(30,70);
-   return {q:`Треугольник ABC.\nУгол A = ${A}°, Угол B = ${B}°\nНайди угол C.`, a: 180-A-B, draw: {type:'triangle', params:{}}};
+   if(A + B > 140) { A = 60; B = 50; }
+   return {
+     q:`Треугольник ABC.\nУгол A = ${A}°, Угол B = ${B}°\nНайди угол C.`,
+     a: 180 - A - B,
+     draw: {type:'triangle', params:{A:A, B:B}}
+   };
  }},
 {id:'pyth', sub:'geo', topic:'Теорема Пифагора', grades:[8], hint:'c² = a² + b².',
  gen(d){
    const T=[[3,4,5],[6,8,10],[5,12,13]];
    const [a,b,c]=pick(T);
-   return {q:`Прямоугольный треугольник.\nКатеты: ${a} и ${b}\nНайди гипотенузу.`, a:c, draw: {type:'triangle', params:{}}};
+   return {
+     q:`Прямоугольный треугольник.\nКатеты: ${a} и ${b}\nНайди гипотенузу.`,
+     a:c,
+     draw: {type:'right-triangle', params:{a:a, b:b}}
+   };
  }}
 ];
 
@@ -762,7 +870,8 @@ alg:[
  {t:'Линейные уравнения', f:['ax + b = c  →  x = (c − b) / a'], ex:'3x + 5 = 20 → 3x = 15 → x = 5'},
  {t:'Свойства степеней', f:['aᵐ · aⁿ = aᵐ⁺ⁿ','(aᵐ)ⁿ = aᵐⁿ'], ex:'2³ · 2⁴ = 2⁷ = 128'},
  {t:'Квадратные корни', f:['√(a · b) = √a · √b','(√a)² = a'], ex:'√50 = √(25·2) = 5√2'},
- {t:'Квадратное уравнение', f:['ax² + bx + c = 0','D = b² − 4ac','x = (−b ± √D) / (2a)'], ex:'x² − 5x + 6 = 0\nD = 25 − 24 = 1\nx = (5 ± 1)/2 = 2 или 3'}
+ {t:'Квадратное уравнение', f:['ax² + bx + c = 0','D = b² − 4ac','x₁,₂ = (−b ± √D) / (2a)'], ex:'x² − 5x + 6 = 0\nD = 25 − 24 = 1\nx₁ = (5 + 1)/2 = 3\nx₂ = (5 − 1)/2 = 2'},
+ {t:'Теорема Виета', f:['x₁ + x₂ = −b/a','x₁ · x₂ = c/a'], ex:'x² − 5x + 6 = 0\nx₁ + x₂ = 5\nx₁ · x₂ = 6'}
 ],
 geo:[
  {t:'Площади фигур', f:['S(кв) = a²','S(прямоуг) = a · b','S(треуг) = ½ · a · h'], ex:'Треугольник: a=10, h=6\nS = ½ · 10 · 6 = 30'},
@@ -770,7 +879,6 @@ geo:[
 ]
 };
 
-// Добавляем текст про Дискриминант (Коробка с конфетами) + объяснение минусов
 const candyTheoryHTML = `
 <div class="candy-theory">
   <h3>Дискриминант — это просто!</h3>
@@ -779,7 +887,6 @@ const candyTheoryHTML = `
   <p>Дискриминант считают по формуле:</p>
   <div class="formula">D = b² - 4ac</div>
   <p>То есть берём число b, возводим в квадрат, потом вычитаем 4 × a × c.</p>
-  
   <p><b>Как пятилетнему:</b></p>
   <p>Представь, что уравнение — это коробка с конфетами. Дискриминант говорит:</p>
   <ul>
@@ -787,19 +894,23 @@ const candyTheoryHTML = `
     <li>D = 0 — в коробке одна конфета (одно решение)</li>
     <li>D < 0 — конфет нет (решений нет)</li>
   </ul>
-  <p>Всё! Дискриминант — это просто счётчик конфет.</p>
-  
-  <p><b>Как считать этот D и что делать с ебучим минусом:</b></p>
-  <p>Формула: <code>D = b² - 4ac</code>. Представь, что это два шага: сначала считаем <code>b²</code>, потом считаем <code>4·a·c</code>, и из первого вычитаем второе.</p>
-  <p>Самое главное правило: <b>Если в уравнении перед числом стоит минус, то это число отрицательное.</b> Например, в уравнении <code>1x² + 1x - 5 = 0</code>:<br>
-  a = 1, b = 1, c = -5.</p>
-  <p>Считаем:</p>
-  <ul>
-    <li>Шаг 1: b² = 1² = <b>1</b>.</li>
-    <li>Шаг 2: 4ac = 4 · 1 · (-5) = <b>-20</b>.</li>
-    <li>Шаг 3: Из первого вычитаем второе: 1 - (-20).</li>
-  </ul>
-  <p>Вот тут вступает правило <b>«минус на минус даёт плюс»</b>. Вычитать отрицательное число — это всё равно что прибавлять его! То есть <code>1 - (-20)</code> превращается в <code>1 + 20 = <b>21</b></code>. Ответ: 21.</p>
+  <p><b>Пример:</b></p>
+  <p>x² + 5x + 6 = 0</p>
+  <p>a = 1, b = 5, c = 6.</p>
+  <p>D = 5² - 4·1·6 = 25 - 24 = 1</p>
+  <p>D = 1 > 0 → два корня: x₁ = (−5 + 1)/2 = −2, x₂ = (−5 − 1)/2 = −3.</p>
+</div>
+`;
+
+const vietaTheoryHTML = `
+<div class="candy-theory" style="border-top-color: var(--acc2);">
+  <h3 style="color: var(--acc2);">Теорема Виета</h3>
+  <p>Для приведённого уравнения <code>x² + px + q = 0</code>:</p>
+  <div class="formula" style="color: var(--acc2);">x₁ + x₂ = −p<br>x₁ · x₂ = q</div>
+  <p>Для общего случая <code>ax² + bx + c = 0</code>:</p>
+  <div class="formula" style="color: var(--acc2);">x₁ + x₂ = −b/a<br>x₁ · x₂ = c/a</div>
+  <p><b>Зачем это нужно?</b> Зная сумму и произведение корней, можно подобрать сами корни или проверить уже найденные.</p>
+  <p><b>Пример:</b> x² − 5x + 6 = 0. Сумма = 5, произведение = 6 → корни 2 и 3.</p>
 </div>
 `;
 
@@ -818,7 +929,7 @@ function renderTheory(){
       <div class="ex"><div class="ex-label">Пример</div>${c.ex}</div>
     </div>`).join('');
     
-  if (state.subject === 'alg') html += candyTheoryHTML;
+  if (state.subject === 'alg') html += candyTheoryHTML + vietaTheoryHTML;
 
   el('theoryBox').innerHTML = html;
   el('theoryTitle').textContent = (state.subject==='alg' ? 'Алгебра' : 'Геометрия') + ' — теория';
@@ -827,15 +938,25 @@ function renderTheory(){
 }
 
 /* ================= ПРАКТИКА ================= */
+let _pracQ = null;
 function newPractice(){
   let pool = poolFor(state.subject,'all');
   const g = pick(pool);
   const q = g.gen(1);
+  _pracQ = q;
   
   let canvasHtml = '';
   if (q.draw) {
     canvasHtml = `<canvas id="pracGeoCanvas" class="geo-canvas" width="300" height="200"></canvas>`;
   }
+  
+  const isMulti = Array.isArray(q.ans);
+  const labels = q.labels || ['x₁ =', 'x₂ ='];
+  const inputHtml = isMulti
+    ? `<div class="multi-inputs">
+         ${q.ans.map((_,i)=>`<input class="answerInput" id="pracInput${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="${labels[i]}">`).join('')}
+       </div>`
+    : `<input class="answerInput" id="pracInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Введи ответ…">`;
   
   el('practiceBox').innerHTML = `
     <h3>Практика</h3>
@@ -844,9 +965,9 @@ function newPractice(){
       <div class="qtext">${escapeHtml(q.q)}</div>
       ${canvasHtml}
     </div>
-    <form onsubmit="return checkPractice(event, ${q.a})" style="margin-top:20px; padding-top:20px; border-top:1px dashed var(--line);">
+    <form onsubmit="return checkPractice(event)" style="margin-top:20px; padding-top:20px; border-top:1px dashed var(--line);">
       <label class="sol-label">Твоё решение:</label>
-      <input class="answerInput" id="pracInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Введи ответ…">
+      ${inputHtml}
       <button class="btn primary wide" type="submit">Проверить</button>
     </form>
     <div id="pracFb" class="feedback"></div>
@@ -856,13 +977,27 @@ function newPractice(){
   if (q.draw) drawGeometry('pracGeoCanvas', q.draw.type, q.draw.params, false);
 }
 
-function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function checkPractice(e, ans){
+function checkPractice(e){
   e.preventDefault();
-  const v = parseFloat(el('pracInput').value.replace(/,/g,'.'));
+  const q = _pracQ;
   const fb = el('pracFb');
-  if(!isNaN(v) && Math.abs(v-ans) < 0.011){ fb.className='feedback good'; fb.textContent='Верно!'; playSound('good'); } 
-  else { fb.className='feedback bad'; fb.textContent='Неверно. Правильный ответ: '+fmt(ans); playSound('bad'); }
+  let ok;
+  if (Array.isArray(q.ans)) {
+    const values = q.ans.map((_,i) => parseAns(el('pracInput'+i).value));
+    const us = [...values].sort((a,b)=>a-b);
+    const cs = [...q.ans].sort((a,b)=>a-b);
+    ok = us.every((v,i) => !isNaN(v) && Math.abs(v - cs[i]) < 0.011);
+  } else {
+    const v = parseAns(el('pracInput').value);
+    ok = !isNaN(v) && Math.abs(v - q.a) < 0.011;
+  }
+  if (ok) { fb.className='feedback good'; fb.textContent='Верно!'; playSound('good'); }
+  else {
+    fb.className='feedback bad';
+    const correct = Array.isArray(q.ans) ? q.ans.join(' и ') : fmt(q.a);
+    fb.textContent = 'Неверно. Правильный ответ: ' + correct;
+    playSound('bad');
+  }
   return false;
 }
 
@@ -928,9 +1063,29 @@ function makeOptions(ans){
   return shuffle([...set]);
 }
 
+function fmtPair(sortedVals){
+  return 'x₁=' + fmt(sortedVals[0]) + ', x₂=' + fmt(sortedVals[1]);
+}
+function sortedPair(arr){ return [...arr].sort((a,b)=>a-b); }
+function correctMultiStr(ans){ return fmtPair(sortedPair(ans)); }
+
+function makeMultiOptions(ans){
+  const options = new Set([correctMultiStr(ans)]);
+  const offsets = [1,2,-1,-2,3,-3];
+  let guard = 0;
+  while(options.size < 4 && guard++ < 200){
+    const v1 = ans[0] + pick(offsets);
+    const v2 = ans[1] + pick(offsets);
+    if(Math.abs(v1 - v2) < 0.01) continue;
+    options.add(fmtPair(sortedPair([v1, v2])));
+  }
+  return shuffle([...options]);
+}
+
 function renderQuestion(){
   const q = state.questions[state.idx];
   state.answered = false;
+  const isMulti = Array.isArray(q.ans);
 
   el('feedback').className = 'feedback'; el('feedback').textContent = '';
   el('nextBtn').style.display = 'none';
@@ -946,15 +1101,24 @@ function renderQuestion(){
   el('qText').textContent = q.q;
   el('hintArea').style.display = 'none'; el('hintBtn').style.display = 'inline-block'; el('hintArea').textContent = q.hint;
 
-  // Графика
-  if (q.draw) {
-    drawGeometry('geoCanvas', q.draw.type, q.draw.params, state.diff === 0);
-  } else {
-    el('geoCanvas').style.display = 'none';
-  }
+  if (q.draw) drawGeometry('geoCanvas', q.draw.type, q.draw.params, state.diff === 0);
+  else el('geoCanvas').style.display = 'none';
 
   const area = el('answerArea'); area.innerHTML = '';
-  if(state.answerMode === 'input'){
+
+  // Для многоответных задач всегда даём поля ввода, чтобы не плодить кнопки-простыни
+  if (isMulti) {
+    const labels = q.labels || ['x₁ =', 'x₂ ='];
+    area.innerHTML = `
+      <label class="sol-label">Твоё решение:</label>
+      <form id="ansForm" onsubmit="return submitInput(event)">
+        <div class="multi-inputs">
+          ${q.ans.map((_,i)=>`<input class="answerInput" id="ansInput${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="${labels[i]}">`).join('')}
+        </div>
+        <button class="btn primary wide" type="submit">Проверить</button>
+      </form>`;
+    setTimeout(()=>{ const i = el('ansInput0'); if(i) i.focus(); }, 60);
+  } else if (state.answerMode === 'input') {
     area.innerHTML = `
       <label class="sol-label">Твоё решение:</label>
       <form id="ansForm" onsubmit="return submitInput(event)">
@@ -986,8 +1150,34 @@ function startTimer(){
   }, 1000);
 }
 
-function submitInput(e){ e.preventDefault(); if(state.answered) return false; answerWith(parseFloat(el('ansInput').value.replace(/,/g,'.')), -1, false); return false; }
+function submitInput(e){
+  e.preventDefault();
+  if(state.answered) return false;
+  const q = state.questions[state.idx];
+  if (Array.isArray(q.ans)) {
+    const values = q.ans.map((_,i)=> parseAns(el('ansInput'+i).value));
+    answerWithMulti(values);
+  } else {
+    answerWith(parseAns(el('ansInput').value), -1, false);
+  }
+  return false;
+}
 function submitChoice(i){ if(!state.answered) answerWith(state.currentOpts[i], i, false); }
+
+function _finishAnswerCommon(ok){
+  if(ok){
+    playSound('good');
+    state.correct++; state.streak++;
+    if(state.streak > state.bestStreak) state.bestStreak = state.streak;
+    const gain = [10,20,30][state.diff] + (state.streak - 1) * 5;
+    state.score += gain;
+    return gain;
+  } else {
+    playSound('bad');
+    state.streak = 0; if(state.diff > 0) state.lives--;
+    return 0;
+  }
+}
 
 function answerWith(value, optIdx, timeout){
   if(state.answered) return; state.answered = true; clearInterval(state.timer);
@@ -1006,20 +1196,50 @@ function answerWith(value, optIdx, timeout){
   }
 
   if(ok){
-    playSound('good');
-    state.correct++; state.streak++;
-    if(state.streak > state.bestStreak) state.bestStreak = state.streak;
-    const gain = [10,20,30][state.diff] + (state.streak - 1) * 5;
-    state.score += gain;
+    const gain = _finishAnswerCommon(true);
     el('feedback').className = 'feedback good';
     el('feedback').textContent = `Верно! +${gain}` + (state.streak > 1 ? ` (серия ${state.streak})` : '');
   } else {
-    playSound('bad');
+    _finishAnswerCommon(false);
     state.mistakes.push({...q, userAnswer: value});
-    state.streak = 0; if(state.diff > 0) state.lives--;
     el('feedback').className = 'feedback bad';
     let fbText = (timeout ? 'Время вышло. ' : 'Неверно. ') + 'Правильный ответ: ' + fmt(q.a);
-    if (q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">Решение: ${q.sol}</span>`;
+    if (q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
+    el('feedback').innerHTML = fbText;
+    if(state.diff > 0) el('qLives').textContent = 'жизни: ' + Math.max(0, state.lives);
+  }
+
+  el('qScore').textContent = String(state.score);
+  const isLast = (state.lives <= 0) || (state.idx + 1 >= state.count);
+  el('nextBtn').style.display = 'block';
+  el('nextBtn').textContent = isLast ? 'К результатам' : 'Дальше';
+  el('nextBtn').focus();
+}
+
+function answerWithMulti(values){
+  if(state.answered) return; state.answered = true; clearInterval(state.timer);
+  const q = state.questions[state.idx];
+
+  const us = [...values].sort((a,b)=>a-b);
+  const cs = [...q.ans].sort((a,b)=>a-b);
+  const ok = us.length === cs.length &&
+             us.every((v,i) => !isNaN(v) && Math.abs(v - cs[i]) < 0.011);
+
+  q.ans.forEach((_,i)=>{ const inp = el('ansInput'+i); if(inp) inp.disabled = true; });
+  const subBtn = document.querySelector('#ansForm button'); if(subBtn) subBtn.disabled = true;
+
+  if(ok){
+    const gain = _finishAnswerCommon(true);
+    el('feedback').className = 'feedback good';
+    el('feedback').innerHTML = `Верно! +${gain}` +
+      (state.streak > 1 ? ` (серия ${state.streak})` : '') +
+      (q.sol ? `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>` : '');
+  } else {
+    _finishAnswerCommon(false);
+    state.mistakes.push({...q, userAnswer: values});
+    el('feedback').className = 'feedback bad';
+    let fbText = 'Неверно. Правильный ответ: ' + q.ans.join(' и ');
+    if(q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
     el('feedback').innerHTML = fbText;
     if(state.diff > 0) el('qLives').textContent = 'жизни: ' + Math.max(0, state.lives);
   }
@@ -1060,18 +1280,29 @@ function finish(){
     <div class="witem"><span>Серия</span><b>${state.bestStreak}</b></div>`;
   el('recordInfo').innerHTML = isRecord ? 'Новый рекорд. Прошлый: ' + prevBest : 'Рекорд: <b>' + s.best + '</b> · Всего: <b>' + s.total + '</b>';
 
-  // Разбор ошибок
   if (state.mistakes.length > 0) {
     el('reviewBox').style.display = 'block';
-    el('reviewList').innerHTML = state.mistakes.map(m => `
-      <div style="background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px;">
-        <div style="font-size: 13px; color: var(--dim); margin-bottom: 4px;">${m.topic}</div>
-        <div style="font-weight: 600; margin-bottom: 8px;">${escapeHtml(m.q.split('\n')[0])}...</div>
-        <div style="font-size: 14px; color: var(--good);">Правильно: ${fmt(m.a)}</div>
-        <div style="font-size: 14px; color: var(--bad);">Твой ответ: ${isNaN(m.userAnswer) ? 'Нет' : fmt(m.userAnswer)}</div>
-        ${m.sol ? `<div style="font-size: 13px; color: var(--acc); margin-top: 6px;">${m.sol}</div>` : ''}
-      </div>
-    `).join('');
+    el('reviewList').innerHTML = state.mistakes.map(m => {
+      const correctAns = Array.isArray(m.ans) ? m.ans.join(' и ') : fmt(m.a);
+      let userAns;
+      if (Array.isArray(m.userAnswer)) {
+        userAns = m.userAnswer.map(v => isNaN(v) ? '?' : fmt(v)).join(' и ');
+      } else if (typeof m.userAnswer === 'string') {
+        userAns = m.userAnswer;
+      } else {
+        userAns = isNaN(m.userAnswer) ? 'Нет' : fmt(m.userAnswer);
+      }
+      const sol = m.sol ? m.sol.replace(/\n/g, '<br>') : '';
+      return `
+        <div style="background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px;">
+          <div style="font-size: 13px; color: var(--dim); margin-bottom: 4px;">${m.topic}</div>
+          <div style="font-weight: 600; margin-bottom: 8px;">${escapeHtml(m.q.split('\n')[0])}...</div>
+          <div style="font-size: 14px; color: var(--good);">Правильно: ${correctAns}</div>
+          <div style="font-size: 14px; color: var(--bad);">Твой ответ: ${userAns}</div>
+          ${sol ? `<div style="font-size: 13px; color: var(--acc); margin-top: 6px;">${sol}</div>` : ''}
+        </div>
+      `;
+    }).join('');
   } else {
     el('reviewBox').style.display = 'none';
   }
