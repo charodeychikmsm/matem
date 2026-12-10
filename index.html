@@ -122,6 +122,42 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .opt.wrong { border-color: var(--bad); background: rgba(248, 113, 113, 0.1); color: var(--bad); }
 .opt .num { position: absolute; top: 4px; left: 8px; font-size: 10px; font-weight: 700; color: var(--dim); opacity: 0.6; }
 
+/* === МАТЕМАТИЧЕСКАЯ КЛАВИАТУРА === */
+.math-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  background: var(--panel);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.mk-row { display: flex; gap: 6px; }
+.mk-btn {
+  flex: 1;
+  background: var(--panel2);
+  border: 1px solid var(--line2);
+  color: var(--txt);
+  padding: 12px 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .1s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-btn:hover:not(:disabled) { background: var(--line2); }
+.mk-btn:active:not(:disabled) { transform: scale(0.92); background: var(--acc); color: var(--bg); }
+.mk-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.mk-del { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.3); color: var(--bad); }
+.mk-del:active:not(:disabled) { background: var(--bad); color: var(--bg); }
+.mk-clear { background: rgba(252, 211, 77, 0.1); border-color: rgba(252, 211, 77, 0.3); color: #fcd34d; }
+.mk-clear:active:not(:disabled) { background: #fcd34d; color: var(--bg); }
+
 .feedback { margin-top: 14px; font-size: 14.5px; font-weight: 600; line-height: 1.6; }
 .feedback.good { background: rgba(74, 222, 128, 0.1); border: 1px solid #1e5a3e; color: var(--good); padding: 12px 16px; border-radius: 10px; }
 .feedback.bad { background: rgba(248, 113, 113, 0.1); border: 1px solid #5a2020; color: var(--bad); padding: 12px 16px; border-radius: 10px; }
@@ -133,7 +169,6 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .tcard .ex { padding-left: 12px; border-left: 2px solid var(--acc); font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; font-size: 14px; color: var(--acc); white-space: pre-wrap; line-height: 1.6; }
 .tcard .ex-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 6px; font-family: 'Inter', sans-serif; font-weight: 700; }
 
-/* === НОВОЕ: расширенная теория === */
 .tcard .sub-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; margin: 14px 0 8px; font-weight: 700; }
 .tcard .how-list { list-style: decimal; padding-left: 24px; display: block; margin: 0 0 14px 0; }
 .tcard .how-list li { display: list-item; border-left: none; padding: 0; margin: 0 0 6px 0; font-family: inherit; font-size: 14px; line-height: 1.55; white-space: normal; color: var(--txt); }
@@ -145,13 +180,6 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .tcard .candy-box p { font-size: 14px; margin-bottom: 8px; line-height: 1.55; color: var(--txt); font-family: inherit; }
 .tcard .candy-box ul { padding-left: 20px; margin-bottom: 8px; display: block; }
 .tcard .candy-box ul li { list-style: disc; border: none; padding: 0; margin-bottom: 4px; font-size: 14px; font-family: inherit; color: var(--txt); white-space: normal; }
-
-.candy-theory { margin-top: 30px; padding-top: 20px; border-top: 2px dashed var(--line2); }
-.candy-theory h3 { color: #fcd34d; font-size: 16px; margin-bottom: 16px; text-transform: none; letter-spacing: 0; }
-.candy-theory p { font-size: 15px; margin-bottom: 12px; line-height: 1.6; color: var(--txt); }
-.candy-theory ul { padding-left: 20px; margin-bottom: 16px; }
-.candy-theory li { background: none; border: none; padding: 0; margin-bottom: 8px; list-style-type: disc; color: var(--txt); font-family: inherit; }
-.candy-theory .formula { text-align: center; font-size: 18px; font-weight: bold; margin: 16px 0; color: var(--acc); }
 
 .practice { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--line); }
 .practice h3 { font-size: 16px; margin-bottom: 14px; color: var(--txt); }
@@ -404,6 +432,100 @@ function show(id){
 }
 function sortedPair(arr){ return [...arr].sort((a,b)=>a-b); }
 function fmtPair(pair){ return 'x₁=' + fmt(pair[0]) + ', x₂=' + fmt(pair[1]); }
+
+/* ================= МАТЕМАТИЧЕСКАЯ КЛАВИАТУРА ================= */
+let activeMathInput = null;
+
+document.addEventListener('focusin', (e) => {
+  if (e.target.classList.contains('answerInput') || e.target.id === 'textCanvas') {
+    activeMathInput = e.target;
+  }
+});
+
+function insertMath(char) {
+  let target = activeMathInput;
+  if (!target || target.disabled) {
+    target = document.querySelector('.answerInput:not([disabled])') || el('textCanvas');
+  }
+  if (!target) return;
+
+  const startPos = target.selectionStart || 0;
+  const endPos = target.selectionEnd || 0;
+  const text = target.value;
+
+  target.value = text.substring(0, startPos) + char + text.substring(endPos, text.length);
+  target.selectionStart = target.selectionEnd = startPos + char.length;
+  target.focus();
+}
+
+function handleMathBackspace() {
+  let target = activeMathInput;
+  if (!target || target.disabled) {
+    target = document.querySelector('.answerInput:not([disabled])') || el('textCanvas');
+  }
+  if (!target) return;
+
+  const startPos = target.selectionStart || 0;
+  const endPos = target.selectionEnd || 0;
+
+  if (startPos === endPos && startPos > 0) {
+    target.value = target.value.substring(0, startPos - 1) + target.value.substring(startPos);
+    target.selectionStart = target.selectionEnd = startPos - 1;
+  } else if (startPos !== endPos) {
+    target.value = target.value.substring(0, startPos) + target.value.substring(endPos);
+    target.selectionStart = target.selectionEnd = startPos;
+  }
+  target.focus();
+}
+
+function clearMathInput() {
+  let target = activeMathInput;
+  if (!target || target.disabled) {
+    target = document.querySelector('.answerInput:not([disabled])') || el('textCanvas');
+  }
+  if (!target) return;
+  target.value = '';
+  target.focus();
+}
+
+function getMathKeyboardHTML() {
+  return `
+    <div class="math-keyboard">
+      <div class="mk-row">
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('²')">x²</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('³')">x³</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('√')">√</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('x')">x</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('(')">(</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath(')')">)</button>
+      </div>
+      <div class="mk-row">
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('+')">+</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('−')">−</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('·')">·</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('/')">/</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('=')">=</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath(',')">,</button>
+      </div>
+      <div class="mk-row">
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('1')">1</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('2')">2</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('3')">3</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('4')">4</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('5')">5</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('6')">6</button>
+      </div>
+      <div class="mk-row">
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('7')">7</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('8')">8</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('9')">9</button>
+        <button type="button" class="mk-btn" onmousedown="event.preventDefault()" onclick="insertMath('0')">0</button>
+        <button type="button" class="mk-btn mk-del" onmousedown="event.preventDefault()" onclick="handleMathBackspace()">⌫</button>
+        <button type="button" class="mk-btn mk-clear" onmousedown="event.preventDefault()" onclick="clearMathInput()">C</button>
+      </div>
+    </div>
+  `;
+}
 
 /* ================= ОТРИСОВКА ГЕОМЕТРИИ ================= */
 function drawGeometry(canvasId, type, params) {
@@ -928,107 +1050,65 @@ function poolFor(subject, grade){
   return p.length ? p : GEN.filter(g => g.sub===subject);
 }
 
-/* ================= ТЕОРИЯ (полная — по всем темам из теста) ================= */
+/* ================= ТЕОРИЯ ================= */
 const THEORY = {
 alg:[
 {t:'Порядок действий',
- how:[
-  'Сначала — всё, что в скобках',
-  'Потом — степени и корни',
-  'Затем — умножение и деление (слева направо)',
-  'В самом конце — сложение и вычитание'
- ],
+ how:['Сначала — всё, что в скобках','Потом — степени и корни','Затем — умножение и деление (слева направо)','В самом конце — сложение и вычитание'],
  f:['( ) → aⁿ, √ → · и : → + и −'],
  ex:'2 + 3 · 4 = 2 + 12 = 14\n(2 + 3) · 4 = 5 · 4 = 20\n2 + 3² = 2 + 9 = 11',
  tip:'Если сомневаешься — расставь скобки явно и реши по шагам. Лучше медленно и правильно, чем быстро и мимо.'
 },
 {t:'Проценты',
- how:[
-  'Раздели процент на 100 — получишь десятичную дробь',
-  'Умножь число на эту дробь'
- ],
+ how:['Раздели процент на 100 — получишь десятичную дробь','Умножь число на эту дробь'],
  f:['p% = p / 100','p% от n = n · p / 100'],
  ex:'20% от 150 = 150 · 20/100 = 150 · 0,2 = 30\n5% от 200 = 200 · 0,05 = 10\n120% от 50 = 50 · 1,2 = 60',
  tip:'Быстрые проценты:\n10% — подели на 10\n50% — подели на 2\n25% — подели на 4\n20% — подели на 5\n1% — подели на 100'
 },
 {t:'Дроби',
- how:[
-  'Одинаковые знаменатели — складывай/вычитай только числители, знаменатель не трогай',
-  'Разные знаменатели — сначала приведи к общему (НОК или просто произведение)',
-  'Что умножил знаменатель, на то умножь и числитель'
- ],
+ how:['Одинаковые знаменатели — складывай/вычитай только числители, знаменатель не трогай','Разные знаменатели — сначала приведи к общему (НОК или просто произведение)','Что умножил знаменатель, на то умножь и числитель'],
  f:['a/c ± b/c = (a ± b)/c','a/b + c/d = (ad + bc)/(bd)','a/b · c/d = (a·c)/(b·d)'],
  ex:'2/5 + 1/5 = 3/5\n1/2 + 1/3 = 3/6 + 2/6 = 5/6\n2/3 · 4/5 = 8/15',
  tip:'Общий знаменатель = произведение знаменателей. Не всегда минимальный, но всегда работает. Для 1/2 + 1/3 это 6 — не ошибёшься.'
 },
 {t:'Степени',
- how:[
-  'aⁿ = a · a · ... · a (n раз)',
-  'При умножении степеней с одинаковым основанием — складывай показатели',
-  'При делении — вычитай показатели'
- ],
+ how:['aⁿ = a · a · ... · a (n раз)','При умножении степеней с одинаковым основанием — складывай показатели','При делении — вычитай показатели'],
  f:['a² = a · a','aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ / aⁿ = aᵐ⁻ⁿ'],
  ex:'2³ = 2·2·2 = 8\n3² · 3⁴ = 3⁶ = 729\nx² / y · x³ / y = x⁵ / y²',
  tip:'Умножение → степени складывай. Деление → вычитай. Не путай!'
 },
 {t:'Формулы сокращённого умножения',
- how:[
-  'Квадрат суммы/разности — раскрой как три слагаемых',
-  'Разность квадратов — произведение суммы на разность',
-  'Можно и в обратную сторону — свернуть выражение'
- ],
+ how:['Квадрат суммы/разности — раскрой как три слагаемых','Разность квадратов — произведение суммы на разность','Можно и в обратную сторону — свернуть выражение'],
  f:['(a+b)² = a² + 2ab + b²','(a−b)² = a² − 2ab + b²','a² − b² = (a−b)(a+b)'],
  ex:'(20−3)² = 400 − 120 + 9 = 289\n25² − 4² = (25−4)(25+4) = 21 · 29 = 609\n(x+5)² = x² + 10x + 25',
  tip:'Разность квадратов — самый частый трюк для устного счёта. 99·101 = (100−1)(100+1) = 10000 − 1 = 9999.'
 },
 {t:'Линейные уравнения',
- how:[
-  'Собери все числа без x в правой части (знак меняется!)',
-  'Собери все x в левой',
-  'Раздели обе части на коэффициент перед x'
- ],
+ how:['Собери все числа без x в правой части (знак меняется!)','Собери все x в левой','Раздели обе части на коэффициент перед x'],
  f:['ax + b = c  →  ax = c − b  →  x = (c − b) / a'],
  ex:'3x + 5 = 20\n3x = 20 − 5 = 15\nx = 15 / 3 = 5',
  tip:'Переносишь через «=» — меняешь знак. Это единственное правило, которое нужно запомнить.'
 },
 {t:'Линейная функция',
- how:[
-  'Подставь значение x вместо буквы x',
-  'Посчитай как обычный пример'
- ],
+ how:['Подставь значение x вместо буквы x','Посчитай как обычный пример'],
  f:['y = kx + b','k — наклон (угол наклона прямой)','b — где прямая пересекает ось y'],
  ex:'y = 2x + 3, x = 5\ny = 2·5 + 3 = 10 + 3 = 13\n\ny = 2x + 3, x = −2\ny = 2·(−2) + 3 = −4 + 3 = −1',
  tip:'Просто подставляй и считай. Никаких формул учить не надо.'
 },
 {t:'Неравенства',
- how:[
-  'Решай как обычное уравнение',
-  'При умножении/делении на отрицательное число — знак переворачивается (> становится <)',
-  'В конце запиши x > число или x < число'
- ],
+ how:['Решай как обычное уравнение','При умножении/делении на отрицательное число — знак переворачивается (> становится <)','В конце запиши x > число или x < число'],
  f:['ax + b > c  →  x > (c − b) / a (если a > 0)','ax + b > c  →  x < (c − b) / a (если a < 0)'],
  ex:'3x + 5 > 20\n3x > 15\nx > 5\n\n−2x > 6\nx < −3 (знак перевернулся, т.к. делили на −2)',
  tip:'Главное правило: если делишь на «−», переверни знак. Если не делишь — не переворачивай.'
 },
 {t:'Квадратные корни',
- how:[
-  'Найди число, которое в квадрате даёт подкоренное выражение',
-  'Или вынеси полный квадрат: ищи среди множителей',
-  'Например, √50 = √(25·2) = 5√2'
- ],
+ how:['Найди число, которое в квадрате даёт подкоренное выражение','Или вынеси полный квадрат: ищи среди множителей','Например, √50 = √(25·2) = 5√2'],
  f:['√(a²) = a (для a ≥ 0)','√(a · b) = √a · √b'],
  ex:'√144 = 12 (т.к. 12² = 144)\n√50 = √(25·2) = 5√2\n√49 = 7',
  tip:'Запомни квадраты до 20²:\n11²=121, 12²=144, 13²=169, 14²=196, 15²=225,\n16²=256, 17²=289, 18²=324, 19²=361, 20²=400'
 },
 {t:'Квадратное уравнение и дискриминант',
- how:[
-  'Выпиши коэффициенты a, b, c из уравнения ax² + bx + c = 0',
-  'Посчитай D = b² − 4ac',
-  'Если D > 0 — два корня',
-  'Если D = 0 — один корень',
-  'Если D < 0 — корней нет',
-  'Корни: x = (−b ± √D) / (2a)'
- ],
+ how:['Выпиши коэффициенты a, b, c из уравнения ax² + bx + c = 0','Посчитай D = b² − 4ac','Если D > 0 — два корня','Если D = 0 — один корень','Если D < 0 — корней нет','Корни: x = (−b ± √D) / (2a)'],
  f:['ax² + bx + c = 0','D = b² − 4ac','x₁,₂ = (−b ± √D) / (2a)'],
  ex:'x² − 5x + 6 = 0\na=1, b=−5, c=6\nD = (−5)² − 4·1·6 = 25 − 24 = 1\nx₁ = (5 + 1)/2 = 3\nx₂ = (5 − 1)/2 = 2\nОтвет: x₁=2, x₂=3',
  tip:'Если D считать лень — попробуй подобрать корни по Виете. Часто быстрее.',
@@ -1046,12 +1126,7 @@ alg:[
  `
 },
 {t:'Теорема Виета',
- how:[
-  'Приведи уравнение к виду x² + px + q = 0 (если a ≠ 1 — раздели всё на a)',
-  'Сумма корней = −p',
-  'Произведение корней = q',
-  'Подбери два числа, которые дают эту сумму и произведение'
- ],
+ how:['Приведи уравнение к виду x² + px + q = 0 (если a ≠ 1 — раздели всё на a)','Сумма корней = −p','Произведение корней = q','Подбери два числа, которые дают эту сумму и произведение'],
  f:['Для x² + px + q = 0:','x₁ + x₂ = −p','x₁ · x₂ = q','Для ax² + bx + c = 0:','x₁ + x₂ = −b/a','x₁ · x₂ = c/a'],
  ex:'x² − 5x + 6 = 0\nСумма = 5, произведение = 6\nЧисла 2 и 3: 2+3=5, 2·3=6\nОтвет: x₁=2, x₂=3',
  tip:'Проще всего подбирать в уме. Произведение положительное → корни одного знака; отрицательное → разных.'
@@ -1089,11 +1164,7 @@ geo:[
  tip:'Сложи два основания, раздели на 2, умножь на высоту. Всё.'
 },
 {t:'Теорема Пифагора',
- how:[
-  'Найди гипотенузу — самая длинная сторона, напротив прямого угла',
-  'Если ищешь гипотенузу: c² = a² + b²',
-  'Если ищешь катет: b² = c² − a²'
- ],
+ how:['Найди гипотенузу — самая длинная сторона, напротив прямого угла','Если ищешь гипотенузу: c² = a² + b²','Если ищешь катет: b² = c² − a²'],
  f:['a² + b² = c²','c — гипотенуза','a, b — катеты'],
  ex:'Катеты 3 и 4:\nc² = 9 + 16 = 25\nc = 5\n\nГипотенуза 13, катет 5:\nb² = 169 − 25 = 144\nb = 12',
  tip:'Запомни классические тройки: 3-4-5, 6-8-10, 5-12-13, 8-15-17. Если видишь такие числа в задаче — это прямоугольный треугольник, и считать почти не надо.'
@@ -1164,6 +1235,7 @@ function newPractice(){
     <form onsubmit="return checkPractice(event)" style="margin-top:20px; padding-top:20px; border-top:1px dashed var(--line);">
       <label class="sol-label">Твоё решение:</label>
       ${inputHtml}
+      ${getMathKeyboardHTML()}
       <button class="btn primary wide" type="submit">Проверить</button>
     </form>
     <div id="pracFb" class="feedback"></div>
@@ -1186,6 +1258,10 @@ function checkPractice(e){
     const v = parseAns(el('pracInput').value);
     ok = !isNaN(v) && Math.abs(v - q.a) < 0.011;
   }
+  
+  document.querySelectorAll('.mk-btn').forEach(b => b.disabled = true);
+  document.querySelectorAll('.answerInput').forEach(inp => inp.disabled = true);
+
   if (ok) { fb.className='feedback good'; fb.textContent='Верно!'; playSound('good', 1); }
   else {
     fb.className='feedback bad';
@@ -1323,6 +1399,7 @@ function renderQuestion(){
         <div class="multi-inputs">
           ${q.ans.map((_,i)=>`<input class="answerInput" id="ansInput${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="${labels[i]}">`).join('')}
         </div>
+        ${getMathKeyboardHTML()}
         <button class="btn primary wide" type="submit">Проверить</button>
       </form>`;
     setTimeout(()=>{ const i = el('ansInput0'); if(i) i.focus(); }, 60);
@@ -1331,6 +1408,7 @@ function renderQuestion(){
       <label class="sol-label">Твоё решение:</label>
       <form id="ansForm" onsubmit="return submitInput(event)">
         <input class="answerInput" id="ansInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Введи ответ…">
+        ${getMathKeyboardHTML()}
         <button class="btn primary wide" type="submit">Проверить</button>
       </form>`;
     setTimeout(()=>{ const i = el('ansInput'); if(i) i.focus(); }, 60);
@@ -1448,6 +1526,7 @@ function answerWith(value, optIdx, timeout){
   document.querySelectorAll('.opt').forEach(b => b.disabled = true);
   const inp = el('ansInput'); if(inp) inp.disabled = true;
   const subBtn = document.querySelector('#ansForm button'); if(subBtn) subBtn.disabled = true;
+  document.querySelectorAll('.mk-btn').forEach(b => b.disabled = true);
 
   if(state.answerMode === 'choice') _highlightChoiceSingle(q, optIdx);
 
@@ -1477,6 +1556,7 @@ function answerWithMulti(values, optIdx, timeout){
   document.querySelectorAll('.opt').forEach(b => b.disabled = true);
   q.ans.forEach((_,i)=>{ const inp = el('ansInput'+i); if(inp) inp.disabled = true; });
   const subBtn = document.querySelector('#ansForm button'); if(subBtn) subBtn.disabled = true;
+  document.querySelectorAll('.mk-btn').forEach(b => b.disabled = true);
 
   if(state.answerMode === 'choice' && optIdx >= 0) _highlightChoiceMulti(q, optIdx);
 
