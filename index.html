@@ -73,6 +73,11 @@ body {
 .chipbtn:hover { border-color: var(--line2); background: var(--panel2); transform: translateX(4px); box-shadow: -4px 0 0 -2px var(--acc); }
 .chipbtn small { display: block; color: var(--dim); font-size: 12.5px; margin-top: 4px; font-weight: 400; }
 
+.wiz-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 22px; }
+.wiz-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line2); transition: all .25s; }
+.wiz-dot.done { background: var(--acc); opacity: 0.55; }
+.wiz-dot.active { background: var(--acc); width: 28px; border-radius: 5px; }
+
 .qtop { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .ghost { background: none; border: none; color: var(--dim); font-size: 18px; cursor: pointer; font-family: inherit; padding: 4px 8px; border-radius: 8px; }
 .ghost:hover { color: var(--bad); background: rgba(248, 113, 113, .1); }
@@ -83,16 +88,19 @@ body {
 .qmeta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; min-height: 28px; }
 .chip { font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); color: var(--dim); padding: 5px 10px; border-radius: 6px; display: inline-block; letter-spacing: .3px; font-weight: 500; }
 .chip.lives { border-color: #4a2b2b; color: var(--bad); background: rgba(248, 113, 113, 0.1); }
-.chip.timer { border-color: #4a3a1b; color: #fcd34d; background: rgba(252, 211, 77, 0.1); }
+.chip.timer { border-color: #4a3a1b; color: #fcd34d; background: rgba(252, 211, 77, 0.1); transition: all .3s; }
+.chip.timer.warn { color: var(--bad); border-color: #5a2020; background: rgba(248, 113, 113, 0.15); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
 .chip.diff-easy { border-color: #1e5a3e; color: var(--good); background: rgba(74, 222, 128, 0.1); }
 .chip.diff-med { border-color: #4a3a1b; color: #fcd34d; background: rgba(252, 211, 77, 0.1); }
 .chip.diff-hard { border-color: #4a2020; color: var(--bad); background: rgba(248, 113, 113, 0.1); }
+.chip.streak-chip { border-color: #4a3a1b; color: #fcd34d; background: rgba(252, 211, 77, 0.1); font-weight: 700; }
 
 .qtext-container { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: none; display: flex; flex-direction: column; align-items: center; }
 .qtext { font-size: 16px; line-height: 1.65; white-space: pre-wrap; font-weight: 500; font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; text-align: center; width: 100%; }
 canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 
-.hint-bar { display: flex; justify-content: flex-end; align-items: center; background: var(--panel); border: 1px solid var(--line); border-top: none; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; padding: 8px 16px; margin-bottom: 16px; }
+.hint-bar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-top: none; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; padding: 8px 16px; margin-bottom: 16px; }
 .hint-btn { background: transparent; border: none; color: #fcd34d; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.15s; padding: 4px 8px; border-radius: 6px; }
 .hint-btn:hover { background: rgba(252, 211, 77, 0.1); }
 .hint-area { display: none; margin-top: 0; margin-bottom: 16px; padding: 14px 16px; background: rgba(252, 211, 77, 0.1); border: 1px solid #4a3a1b; border-radius: 10px; color: #fcd34d; font-size: 14.5px; font-weight: 500; line-height: 1.5; animation: fade .2s ease-out; }
@@ -108,10 +116,11 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media(max-width: 460px) { .options { grid-template-columns: 1fr; } }
-.opt { padding: 16px; font-size: 15px; font-weight: 600; border-radius: 12px; font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; color: var(--txt); background: var(--panel); border: 1px solid var(--line); cursor: pointer; transition: .15s; }
+.opt { position: relative; padding: 16px; font-size: 15px; font-weight: 600; border-radius: 12px; font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; color: var(--txt); background: var(--panel); border: 1px solid var(--line); cursor: pointer; transition: .15s; }
 .opt:hover:not(:disabled) { background: var(--panel2); border-color: var(--line2); transform: translateY(-1px); }
 .opt.correct { border-color: var(--good); background: rgba(74, 222, 128, 0.1); color: var(--good); }
 .opt.wrong { border-color: var(--bad); background: rgba(248, 113, 113, 0.1); color: var(--bad); }
+.opt .num { position: absolute; top: 4px; left: 8px; font-size: 10px; font-weight: 700; color: var(--dim); opacity: 0.6; }
 
 .feedback { margin-top: 14px; font-size: 14.5px; font-weight: 600; line-height: 1.6; }
 .feedback.good { background: rgba(74, 222, 128, 0.1); border: 1px solid #1e5a3e; color: var(--good); padding: 12px 16px; border-radius: 10px; }
@@ -123,6 +132,19 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .tcard li { font-size: 14.5px; color: var(--txt); padding-left: 12px; border-left: 2px solid var(--line2); font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; white-space: pre-wrap; line-height: 1.6; }
 .tcard .ex { padding-left: 12px; border-left: 2px solid var(--acc); font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; font-size: 14px; color: var(--acc); white-space: pre-wrap; line-height: 1.6; }
 .tcard .ex-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 6px; font-family: 'Inter', sans-serif; font-weight: 700; }
+
+/* === НОВОЕ: расширенная теория === */
+.tcard .sub-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; margin: 14px 0 8px; font-weight: 700; }
+.tcard .how-list { list-style: decimal; padding-left: 24px; display: block; margin: 0 0 14px 0; }
+.tcard .how-list li { display: list-item; border-left: none; padding: 0; margin: 0 0 6px 0; font-family: inherit; font-size: 14px; line-height: 1.55; white-space: normal; color: var(--txt); }
+.tcard .tip-box { margin-top: 16px; padding: 12px 14px; background: rgba(252, 211, 77, 0.08); border: 1px solid rgba(252, 211, 77, 0.3); border-radius: 10px; }
+.tcard .tip-label { display: inline-block; font-size: 11px; color: #fcd34d; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 6px; font-weight: 700; }
+.tcard .tip-text { font-size: 14px; color: var(--txt); line-height: 1.55; white-space: pre-wrap; font-family: inherit; }
+.tcard .candy-box { margin-top: 16px; padding: 14px 16px; background: rgba(252, 211, 77, 0.05); border-left: 3px solid #fcd34d; border-radius: 0 10px 10px 0; }
+.tcard .candy-box h4 { color: #fcd34d; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; }
+.tcard .candy-box p { font-size: 14px; margin-bottom: 8px; line-height: 1.55; color: var(--txt); font-family: inherit; }
+.tcard .candy-box ul { padding-left: 20px; margin-bottom: 8px; display: block; }
+.tcard .candy-box ul li { list-style: disc; border: none; padding: 0; margin-bottom: 4px; font-size: 14px; font-family: inherit; color: var(--txt); white-space: normal; }
 
 .candy-theory { margin-top: 30px; padding-top: 20px; border-top: 2px dashed var(--line2); }
 .candy-theory h3 { color: #fcd34d; font-size: 16px; margin-bottom: 16px; text-transform: none; letter-spacing: 0; }
@@ -153,6 +175,10 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .scratch-content { position: relative; }
 #drawCanvas { display: block; width: 100%; height: 220px; cursor: crosshair; background: var(--bg); }
 .scratch-textarea { display: none; width: 100%; height: 220px; background: var(--bg); border: none; color: var(--txt); padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; resize: vertical; outline: none; }
+
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+.conf-piece { position: absolute; width: 8px; height: 14px; border-radius: 2px; animation: fall 2.5s ease-in forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -160,6 +186,7 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
   <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Сменить тему">🌙</button>
   <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Звук">🔊</button>
 </div>
+<div id="confetti"></div>
 
 <div class="app">
 <section id="s-home" class="screen active">
@@ -218,6 +245,7 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 <section id="s-wiz" class="screen">
   <button class="back" onclick="wizBack()">← Назад</button>
   <h2 class="h2" id="wizTitle"></h2>
+  <div class="wiz-dots" id="wizDots"></div>
   <div class="chips" id="wizOptions"></div>
 </section>
 
@@ -231,6 +259,7 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
     <span class="chip" id="qTopic"></span>
     <span class="chip" id="qDiff"></span>
     <span class="chip lives" id="qLives"></span>
+    <span class="chip streak-chip" id="qStreak" style="display:none"></span>
     <span class="chip timer" id="qTimer"></span>
   </div>
   
@@ -294,33 +323,38 @@ let audioCtx;
 
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
 }
-function playSound(type) {
+function playSound(type, streak) {
   if (!soundEnabled) return;
-  initAudio();
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  
-  if (type === 'click') {
-    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
-    osc.start(); osc.stop(audioCtx.currentTime + 0.1);
-  } else if (type === 'good') {
-    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
-    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
-  } else if (type === 'bad') {
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(200, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.2);
-    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
-  }
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const t = audioCtx.currentTime;
+    
+    if (type === 'click') {
+      osc.frequency.setValueAtTime(400, t);
+      gain.gain.setValueAtTime(0.05, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      osc.start(t); osc.stop(t + 0.1);
+    } else if (type === 'good') {
+      const base = 600 + Math.min((streak || 1) - 1, 6) * 60;
+      osc.frequency.setValueAtTime(base, t);
+      osc.frequency.exponentialRampToValueAtTime(base + 200, t + 0.12);
+      gain.gain.setValueAtTime(0.1, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      osc.start(t); osc.stop(t + 0.3);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, t);
+      osc.frequency.exponentialRampToValueAtTime(140, t + 0.22);
+      gain.gain.setValueAtTime(0.05, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      osc.start(t); osc.stop(t + 0.3);
+    }
+  } catch(e) {}
 }
 function toggleSound() {
   soundEnabled = !soundEnabled;
@@ -334,6 +368,7 @@ function toggleTheme() {
   const isLight = root.classList.contains('light-theme');
   el('themeBtn').textContent = isLight ? '☀️' : '🌙';
   localStorage.setItem('matesha_theme', isLight ? 'light' : 'dark');
+  if (ctx && canvas) updatePenStyle();
 }
 if (localStorage.getItem('matesha_theme') === 'light') {
   document.documentElement.classList.add('light-theme');
@@ -347,6 +382,7 @@ const pick = arr => arr[rnd(0,arr.length-1)];
 const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
 const SUP = {2:'²',3:'³',4:'⁴',5:'⁵'};
 const sgn = n => n<0 ? `− ${Math.abs(n)}` : `+ ${n}`;
+const gcd = (a,b) => { while(b){ [a,b]=[b,a%b]; } return Math.abs(a); };
 function fmt(n){
   if(Number.isInteger(n)) return String(n);
   return (Math.round(n*100)/100).toString().replace('.',',');
@@ -366,9 +402,11 @@ function show(id){
   el(id).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function sortedPair(arr){ return [...arr].sort((a,b)=>a-b); }
+function fmtPair(pair){ return 'x₁=' + fmt(pair[0]) + ', x₂=' + fmt(pair[1]); }
 
-/* ================= ОТРИСОВКА ГЕОМЕТРИИ НА CANVAS ================= */
-function drawGeometry(canvasId, type, params, showMarks) {
+/* ================= ОТРИСОВКА ГЕОМЕТРИИ ================= */
+function drawGeometry(canvasId, type, params) {
   const canvas = el(canvasId);
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -379,16 +417,11 @@ function drawGeometry(canvasId, type, params, showMarks) {
   const colorText   = isLight ? '#111827' : '#e6e9ee';
   const colorAccent = isLight ? '#ef4444' : '#f87171';
   
-  canvas.width = 300;
-  canvas.height = 200;
+  canvas.width = 300; canvas.height = 200;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = colorLine;
-  ctx.fillStyle = colorLine;
+  ctx.lineWidth = 2; ctx.strokeStyle = colorLine; ctx.fillStyle = colorLine;
   ctx.font = '12px "JetBrains Mono", monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   
   const W = canvas.width, H = canvas.height;
   const pad = 40;
@@ -396,14 +429,10 @@ function drawGeometry(canvasId, type, params, showMarks) {
   
   function rightAngleMark(x, y, size, dirX, dirY) {
     ctx.save();
-    ctx.strokeStyle = colorAccent;
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = colorAccent; ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(x + dirX*size, y);
-    ctx.lineTo(x + dirX*size, y + dirY*size);
-    ctx.lineTo(x, y + dirY*size);
-    ctx.stroke();
-    ctx.restore();
+    ctx.moveTo(x + dirX*size, y); ctx.lineTo(x + dirX*size, y + dirY*size); ctx.lineTo(x, y + dirY*size);
+    ctx.stroke(); ctx.restore();
   }
   
   if (type === 'triangle' && params.base && params.height) {
@@ -416,77 +445,125 @@ function drawGeometry(canvasId, type, params, showMarks) {
     const baseL = cx - bPx/2, baseR = cx + bPx/2;
     
     ctx.beginPath();
-    ctx.moveTo(cx, apexY);
-    ctx.lineTo(baseL, baseY);
-    ctx.lineTo(baseR, baseY);
-    ctx.closePath();
-    ctx.stroke();
+    ctx.moveTo(cx, apexY); ctx.lineTo(baseL, baseY); ctx.lineTo(baseR, baseY); ctx.closePath(); ctx.stroke();
     
-    ctx.save();
-    ctx.setLineDash([4,4]);
-    ctx.strokeStyle = colorAccent;
-    ctx.beginPath();
-    ctx.moveTo(cx, apexY);
-    ctx.lineTo(cx, baseY);
-    ctx.stroke();
-    ctx.restore();
-    
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
+    ctx.beginPath(); ctx.moveTo(cx, apexY); ctx.lineTo(cx, baseY); ctx.stroke(); ctx.restore();
     rightAngleMark(cx, baseY, 8, 1, -1);
     
-    ctx.fillStyle = colorText;
-    ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.fillStyle = colorText; ctx.font = 'bold 12px "JetBrains Mono", monospace';
     ctx.fillText('A', cx, apexY - 12);
     ctx.fillText('B', baseL - 12, baseY + 12);
     ctx.fillText('C', baseR + 12, baseY + 12);
     
     ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillStyle = colorLine;
-    ctx.fillText('a = ' + base, cx, baseY + 16);
-    ctx.fillStyle = colorAccent;
-    ctx.fillText('h = ' + height, cx + 34, (apexY + baseY)/2);
+    ctx.fillStyle = colorLine; ctx.fillText('a = ' + base, cx, baseY + 16);
+    ctx.fillStyle = colorAccent; ctx.fillText('h = ' + height, cx + 34, (apexY + baseY)/2);
   }
   else if (type === 'rect') {
     const a = params.a || 6, b = params.b || 4;
     const scale = Math.min(drawW/a, drawH/b) * 0.85;
     const wPx = a*scale, hPx = b*scale;
     const x = (W - wPx)/2, y = (H - hPx)/2;
-    
     ctx.strokeRect(x, y, wPx, hPx);
     rightAngleMark(x, y + hPx, 10, 1, -1);
     
-    ctx.fillStyle = colorText;
-    ctx.font = 'bold 12px "JetBrains Mono", monospace';
-    ctx.fillText('A', x - 8, y - 6);
-    ctx.fillText('B', x + wPx + 8, y - 6);
-    ctx.fillText('C', x + wPx + 8, y + hPx + 8);
-    ctx.fillText('D', x - 8, y + hPx + 8);
+    ctx.fillStyle = colorText; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.fillText('A', x - 8, y - 6); ctx.fillText('B', x + wPx + 8, y - 6);
+    ctx.fillText('C', x + wPx + 8, y + hPx + 8); ctx.fillText('D', x - 8, y + hPx + 8);
     
-    ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillStyle = colorLine;
+    ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = colorLine;
     ctx.fillText(a, x + wPx/2, y - 10);
-    ctx.fillText(a, x + wPx/2, y + hPx + 16);
     ctx.fillText(b, x - 16, y + hPx/2);
-    ctx.fillText(b, x + wPx + 16, y + hPx/2);
   }
   else if (type === 'sq') {
     const a = params.a || 5;
     const sidePx = Math.min(drawW, drawH) * 0.8;
     const x = (W - sidePx)/2, y = (H - sidePx)/2;
-    
     ctx.strokeRect(x, y, sidePx, sidePx);
     rightAngleMark(x, y + sidePx, 10, 1, -1);
     
-    ctx.fillStyle = colorText;
-    ctx.font = 'bold 12px "JetBrains Mono", monospace';
-    ctx.fillText('A', x - 8, y - 6);
-    ctx.fillText('B', x + sidePx + 8, y - 6);
-    ctx.fillText('C', x + sidePx + 8, y + sidePx + 8);
-    ctx.fillText('D', x - 8, y + sidePx + 8);
+    ctx.fillStyle = colorText; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+    ctx.fillText('A', x - 8, y - 6); ctx.fillText('B', x + sidePx + 8, y - 6);
+    ctx.fillText('C', x + sidePx + 8, y + sidePx + 8); ctx.fillText('D', x - 8, y + sidePx + 8);
     
-    ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillStyle = colorLine;
+    ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = colorLine;
     ctx.fillText('a = ' + a, x + sidePx/2, y - 12);
-    ctx.fillText('a = ' + a, x - 22, y + sidePx/2);
+  }
+  else if (type === 'parallelogram') {
+    const a = params.a || 6, h = params.h || 4;
+    const scale = Math.min(drawW/(a+1), drawH/h) * 0.85;
+    const bPx = a*scale, hPx = h*scale;
+    const slant = bPx * 0.2;
+    const x = (W - bPx - slant)/2, y = (H - hPx)/2;
+    ctx.beginPath();
+    ctx.moveTo(x + slant, y); ctx.lineTo(x + slant + bPx, y);
+    ctx.lineTo(x + bPx, y + hPx); ctx.lineTo(x, y + hPx); ctx.closePath(); ctx.stroke();
+    
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
+    ctx.beginPath(); ctx.moveTo(x + slant, y); ctx.lineTo(x + slant, y + hPx); ctx.stroke(); ctx.restore();
+    rightAngleMark(x + slant, y + hPx, 8, 1, -1);
+    
+    ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillText('a = ' + a, x + slant + bPx/2, y + hPx + 14);
+    ctx.fillStyle = colorAccent; ctx.fillText('h = ' + h, x + slant + 26, y + hPx/2);
+  }
+  else if (type === 'trapezoid') {
+    const a = params.a || 8, b = params.b || 4, h = params.h || 4;
+    const scale = Math.min(drawW/a, drawH/h) * 0.85;
+    const aPx = a*scale, bPx = b*scale, hPx = h*scale;
+    const cx = W/2;
+    const topY = (H - hPx)/2, botY = topY + hPx;
+    ctx.beginPath();
+    ctx.moveTo(cx - bPx/2, topY); ctx.lineTo(cx + bPx/2, topY);
+    ctx.lineTo(cx + aPx/2, botY); ctx.lineTo(cx - aPx/2, botY); ctx.closePath(); ctx.stroke();
+    
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
+    ctx.beginPath(); ctx.moveTo(cx + bPx/2, topY); ctx.lineTo(cx + bPx/2, botY); ctx.stroke(); ctx.restore();
+    
+    ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillText('a = ' + a, cx, botY + 14);
+    ctx.fillText('b = ' + b, cx, topY - 8);
+    ctx.fillStyle = colorAccent; ctx.fillText('h = ' + h, cx + bPx/2 + 26, (topY + botY)/2);
+  }
+  else if (type === 'rhombus') {
+    const d1 = params.d1 || 6, d2 = params.d2 || 4;
+    const scale = Math.min(drawW/d1, drawH/d2) * 0.85;
+    const d1Px = d1*scale, d2Px = d2*scale;
+    const cx = W/2, cy = H/2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - d2Px/2); ctx.lineTo(cx + d1Px/2, cy);
+    ctx.lineTo(cx, cy + d2Px/2); ctx.lineTo(cx - d1Px/2, cy); ctx.closePath(); ctx.stroke();
+    
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
+    ctx.beginPath();
+    ctx.moveTo(cx - d1Px/2, cy); ctx.lineTo(cx + d1Px/2, cy);
+    ctx.moveTo(cx, cy - d2Px/2); ctx.lineTo(cx, cy + d2Px/2);
+    ctx.stroke(); ctx.restore();
+    
+    ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillText('d₁ = ' + d1, cx, cy + d2Px/2 + 14);
+    ctx.fillText('d₂ = ' + d2, cx + d1Px/2 + 30, cy);
+  }
+  else if (type === 'pythagoras') {
+    const a = params.a || 3, b = params.b || 4;
+    const scale = Math.min(drawW/(a+b*0.3), drawH/b) * 0.7;
+    const aPx = a*scale, bPx = b*scale;
+    const x = (W - aPx)/2 - 10, y = (H - bPx)/2 + 10;
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, y + bPx);
+    ctx.lineTo(x + aPx, y + bPx);
+    ctx.closePath();
+    ctx.stroke();
+    rightAngleMark(x, y + bPx, 10, 1, -1);
+    
+    ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillText('a = ' + a, x - 16, y + bPx/2);
+    ctx.fillText('b = ' + b, x + aPx/2, y + bPx + 14);
+    ctx.fillStyle = colorAccent;
+    ctx.fillText('c = ?', x + aPx/2 + 20, y + bPx/2 - 10);
   }
   
   canvas.style.display = 'block';
@@ -494,31 +571,23 @@ function drawGeometry(canvasId, type, params, showMarks) {
 
 /* ================= ЧЕРНОВИК ================= */
 let canvas, ctx;
-let isDrawing = false;
-let currentTool = 'pen';
-let shiftPressed = false;
-let lastX = 0, lastY = 0;
+let isDrawing = false, currentTool = 'pen', shiftPressed = false, lastX = 0, lastY = 0;
 
 function initCanvas() {
   canvas = el('drawCanvas');
   ctx = canvas.getContext('2d');
-  
   const resizeCanvas = () => {
     const rect = canvas.parentElement.getBoundingClientRect();
     if (rect.width > 0 && canvas.width !== rect.width) {
-      const tempCanvas = document.createElement('canvas');
-      tempCanvas.width = canvas.width;
-      tempCanvas.height = canvas.height;
-      tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
-      canvas.width = rect.width;
-      canvas.height = 220;
-      ctx.drawImage(tempCanvas, 0, 0, canvas.width, canvas.height);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+      const temp = document.createElement('canvas');
+      temp.width = canvas.width; temp.height = canvas.height;
+      temp.getContext('2d').drawImage(canvas, 0, 0);
+      canvas.width = rect.width; canvas.height = 220;
+      ctx.drawImage(temp, 0, 0, canvas.width, canvas.height);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       updatePenStyle();
     }
   };
-
   window.addEventListener('resize', resizeCanvas);
   setTimeout(resizeCanvas, 100);
 
@@ -526,17 +595,8 @@ function initCanvas() {
   canvas.addEventListener('mousemove', draw);
   canvas.addEventListener('mouseup', stopDrawing);
   canvas.addEventListener('mouseout', stopDrawing);
-
-  canvas.addEventListener('touchstart', (e) => {
-    e.preventDefault();
-    const touch = e.touches[0];
-    startDrawing({ clientX: touch.clientX, clientY: touch.clientY });
-  });
-  canvas.addEventListener('touchmove', (e) => {
-    e.preventDefault();
-    const touch = e.touches[0];
-    draw({ clientX: touch.clientX, clientY: touch.clientY });
-  });
+  canvas.addEventListener('touchstart', (e)=>{ e.preventDefault(); const t=e.touches[0]; startDrawing({clientX:t.clientX, clientY:t.clientY}); });
+  canvas.addEventListener('touchmove', (e)=>{ e.preventDefault(); const t=e.touches[0]; draw({clientX:t.clientX, clientY:t.clientY}); });
   canvas.addEventListener('touchend', stopDrawing);
 
   window.addEventListener('keydown', e => { if (e.key === 'Shift') shiftPressed = true; });
@@ -544,6 +604,7 @@ function initCanvas() {
 }
 
 function updatePenStyle() {
+  if (!ctx) return;
   const isLight = document.documentElement.classList.contains('light-theme');
   if (currentTool === 'pen') {
     ctx.globalCompositeOperation = 'source-over';
@@ -554,40 +615,29 @@ function updatePenStyle() {
     ctx.lineWidth = 15;
   }
 }
-
 function startDrawing(e) {
   if (el('drawCanvas').style.display === 'none') return;
   isDrawing = true;
   const rect = canvas.getBoundingClientRect();
-  lastX = e.clientX - rect.left;
-  lastY = e.clientY - rect.top;
-  ctx.beginPath();
-  ctx.moveTo(lastX, lastY);
+  lastX = e.clientX - rect.left; lastY = e.clientY - rect.top;
+  ctx.beginPath(); ctx.moveTo(lastX, lastY);
 }
-
 function draw(e) {
   if (!isDrawing) return;
   const rect = canvas.getBoundingClientRect();
   let curX = e.clientX - rect.left;
   let curY = e.clientY - rect.top;
-  
   if (shiftPressed && currentTool === 'pen') {
-    const dx = curX - lastX;
-    const dy = curY - lastY;
+    const dx = curX - lastX, dy = curY - lastY;
     const angle = Math.atan2(dy, dx);
     const snappedAngle = Math.round(angle / (Math.PI / 4)) * (Math.PI / 4);
     const length = Math.sqrt(dx*dx + dy*dy);
     curX = lastX + Math.cos(snappedAngle) * length;
     curY = lastY + Math.sin(snappedAngle) * length;
   }
-  
-  ctx.lineTo(curX, curY);
-  ctx.stroke();
-  if (!shiftPressed) {
-    lastX = curX; lastY = curY;
-  }
+  ctx.lineTo(curX, curY); ctx.stroke();
+  if (!shiftPressed) { lastX = curX; lastY = curY; }
 }
-
 function stopDrawing() { isDrawing = false; }
 
 function setScratchTool(tool) {
@@ -596,7 +646,6 @@ function setScratchTool(tool) {
   el('btnModeDraw').classList.toggle('active', tool === 'pen');
   updatePenStyle();
 }
-
 function setScratchMode(mode) {
   if (mode === 'draw') {
     el('drawCanvas').style.display = 'block';
@@ -613,25 +662,16 @@ function setScratchMode(mode) {
     el('textCanvas').focus();
   }
 }
-
 function toggleScratchpad() {
   const c = el('scratchContainer');
   const isOpen = c.classList.contains('open');
-  if (isOpen) {
-    c.classList.remove('open');
-    el('scratchChevron').textContent = '▼';
-  } else {
-    c.classList.add('open');
-    el('scratchChevron').textContent = '▲';
-    setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
-  }
+  if (isOpen) { c.classList.remove('open'); el('scratchChevron').textContent = '▼'; }
+  else { c.classList.add('open'); el('scratchChevron').textContent = '▲'; setTimeout(()=>window.dispatchEvent(new Event('resize')), 50); }
 }
-
 function clearScratchpad() {
   if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
   el('textCanvas').value = '';
 }
-
 window.addEventListener('DOMContentLoaded', initCanvas);
 
 /* ================= ХРАНИЛИЩЕ ================= */
@@ -658,84 +698,81 @@ const state = {
 
 /* ================= БАНК ЗАДАЧ ================= */
 const GEN = [
-/* ---------- АЛГЕБРА ---------- */
 {id:'lin', sub:'alg', topic:'Линейные уравнения', grades:[5,6,7,8], hint:'Перенеси число без x в правую часть (поменяв знак) и раздели обе части на коэффициент перед x.',
  gen(d){
    let a=rnd(2,5), x=rnd(1,9), b=rnd(1,15);
    if(d===1){ a=rnd(2,9); x=pick([-9,-5,-3,-1,1,3,5,9]); b=rnd(-15,15); }
    if(d===2){ a=rnd(3,12); x=rnd(-15,15); b=rnd(-30,30); }
-   return {
-     q:`${a}x ${sgn(b)} = ${a*x+b}`, 
-     a:x,
-     sol:`${a}x = ${a*x+b} ${sgn(-b)}\n${a}x = ${a*x}\nx = ${x}`
-   };
+   return { q:`${a}x ${sgn(b)} = ${a*x+b}`, a:x, sol:`${a}x = ${a*x+b} ${sgn(-b)}\n${a}x = ${a*x}\nx = ${x}` };
  }},
 {id:'percent', sub:'alg', topic:'Проценты', grades:[5,6,7,8], hint:'Переведи проценты в дробь (раздели на 100) и умножь на число.',
  gen(d){
    let p=pick([10,20,25,50]), n=rnd(1,10)*100;
    if(d===1){ p=pick([5,15,30,40,60]); n=rnd(1,20)*50; }
-   return {
-     q:`Сколько составляет ${p}% от ${n}?`, 
-     a:p*n/100,
-     sol:`${p}% = ${p/100}\n${n} · ${p/100} = ${p*n/100}`
-   };
+   return { q:`Сколько составляет ${p}% от ${n}?`, a:p*n/100, sol:`${p}% = ${p/100}\n${n} · ${p/100} = ${p*n/100}` };
  }},
 {id:'ops', sub:'alg', topic:'Порядок действий', grades:[5,6,7,8], hint:'Сначала действия в скобках, потом умножение/деление, затем сложение/вычитание.',
  gen(d){
    let a=rnd(2,9), b=rnd(2,9), c=rnd(2,9);
-   if(d===1) return {
-     q:`(${a} + ${b}) · ${c}`, 
-     a:(a+b)*c,
-     sol:`1) ${a} + ${b} = ${a+b}\n2) ${a+b} · ${c} = ${(a+b)*c}`
-   };
-   return {
-     q:`${a} + ${b} · ${c}`, 
-     a:a+b*c,
-     sol:`1) ${b} · ${c} = ${b*c}\n2) ${a} + ${b*c} = ${a+b*c}`
-   };
+   if(d===1) return { q:`(${a} + ${b}) · ${c}`, a:(a+b)*c, sol:`1) ${a} + ${b} = ${a+b}\n2) ${a+b} · ${c} = ${(a+b)*c}` };
+   return { q:`${a} + ${b} · ${c}`, a:a+b*c, sol:`1) ${b} · ${c} = ${b*c}\n2) ${a} + ${b*c} = ${a+b*c}` };
  }},
 {id:'pow', sub:'alg', topic:'Степени', grades:[7,8], hint:'Степень числа — это умножение числа самого на себя.',
- gen(d){
-   let b=rnd(2,6);
-   return {q:`${b}${SUP[2]}`, a:b*b, sol:`${b} · ${b} = ${b*b}`};
- }},
-{id:'powmul', sub:'alg', topic:'Свойства степеней', grades:[7,8], hint:'aᵐ · aⁿ = aᵐ⁺ⁿ (при умножении степени складываются)',
+ gen(d){ let b=rnd(2,6); return {q:`${b}${SUP[2]}`, a:b*b, sol:`${b} · ${b} = ${b*b}`}; }},
+{id:'powmul', sub:'alg', topic:'Свойства степеней', grades:[7,8], hint:'aᵐ · aⁿ = aᵐ⁺ⁿ',
  gen(d){
    let base = pick([2,3]);
    let m = rnd(2,3), n = rnd(2,3);
-   return {
-     q:`${base}${SUP[m]} · ${base}${SUP[n]}`, 
-     a: Math.pow(base, m+n),
-     sol:`${base}${SUP[m]} · ${base}${SUP[n]} = ${base}${SUP[m+n]}\n${base}${SUP[m+n]} = ${Math.pow(base, m+n)}`
-   };
+   return { q:`${base}${SUP[m]} · ${base}${SUP[n]}`, a: Math.pow(base, m+n), sol:`${base}${SUP[m]} · ${base}${SUP[n]} = ${base}${SUP[m+n]}\n${base}${SUP[m+n]} = ${Math.pow(base, m+n)}` };
  }},
 {id:'fracadd', sub:'alg', topic:'Дроби', grades:[5,6,7,8], hint:'При сложении дробей с одинаковыми знаменателями, складываем только числители.',
  gen(d){
    let den = pick([5, 6, 8, 10]);
    let n1 = rnd(1, den-2), n2 = rnd(1, den-n1-1);
    let num = n1+n2;
+   return { q:`${n1}/${den} + ${n2}/${den}`, a: num/den, sol:`(${n1} + ${n2}) / ${den} = ${num}/${den} = ${fmt(num/den)}` };
+ }},
+{id:'fracdiff', sub:'alg', topic:'Дроби', grades:[6,7,8], hint:'Приведи дроби к общему знаменателю (НОК), затем сложи числители.',
+ gen(d){
+   const combos = [[2,3],[3,4],[2,5],[3,5],[4,5],[2,4],[3,6],[4,6]];
+   const [d1, d2] = pick(combos);
+   const n1 = rnd(1, d1-1);
+   const n2 = rnd(1, d2-1);
+   const common = d1 * d2 / gcd(d1, d2);
+   const k1 = common/d1, k2 = common/d2;
+   const num = n1 * k1 + n2 * k2;
    return {
-     q:`${n1}/${den} + ${n2}/${den}`, 
-     a: num/den,
-     sol:`(${n1} + ${n2}) / ${den} = ${num}/${den} = ${fmt(num/den)}`
+     q:`${n1}/${d1} + ${n2}/${d2}`,
+     a: num/common,
+     sol:`Общий знаменатель: ${common}\n${n1}/${d1} = ${n1*k1}/${common}\n${n2}/${d2} = ${n2*k2}/${common}\n(${n1*k1} + ${n2*k2})/${common} = ${num}/${common} = ${fmt(num/common)}`
    };
  }},
 {id:'fsum', sub:'alg', topic:'Формулы сокращ. умножения', grades:[7,8], hint:'(a+b)² = a²+2ab+b², a²-b² = (a-b)(a+b).',
  gen(d){
    let a=rnd(2,4)*10, b=rnd(1,4);
+   return { q:`(${a} − ${b})${SUP[2]}`, a:(a-b)**2, sol:`${a}² − 2·${a}·${b} + ${b}² = ${(a-b)**2}` };
+ }},
+{id:'sqdiff', sub:'alg', topic:'Разность квадратов', grades:[7,8], hint:'a² − b² = (a − b)(a + b). Можно считать в уме.',
+ gen(d){
+   let a = rnd(10, 30), b = rnd(2, 9);
    return {
-     q:`(${a} − ${b})${SUP[2]}`, 
-     a:(a-b)**2, 
-     sol:`${a}² − 2·${a}·${b} + ${b}² = ${(a-b)**2}`
+     q:`${a}² − ${b}²`,
+     a: a*a - b*b,
+     sol:`${a}² − ${b}² = (${a} − ${b})(${a} + ${b}) = ${a-b} · ${a+b} = ${a*a-b*b}`
+   };
+ }},
+{id:'linfunc', sub:'alg', topic:'Линейная функция', grades:[7,8], hint:'Подставь x в формулу y = kx + b.',
+ gen(d){
+   let k = rnd(-4,4) || 2, b = rnd(-5,5) || 3, x = rnd(-3,3) || 1;
+   const y = k*x + b;
+   return {
+     q:`Функция: y = ${k}x ${sgn(b)}\nНайди y, если x = ${x}`,
+     a: y,
+     sol:`y = ${k} · ${x} ${sgn(b)} = ${k*x} ${sgn(b)} = ${y}`
    };
  }},
 {id:'sqrtp', sub:'alg', topic:'Квадратные корни', grades:[8], hint:'Корень из квадрата числа равен самому числу.',
- gen(d){ 
-   let n=rnd(2,15); 
-   return {q:`√${n*n}`, a:n, sol:`√${n*n} = ${n} (так как ${n}² = ${n*n})`}; 
- }},
-
-/* ---------- ДИСКРИМИНАНТ ---------- */
+ gen(d){ let n=rnd(2,15); return {q:`√${n*n}`, a:n, sol:`√${n*n} = ${n} (так как ${n}² = ${n*n})`}; }},
 {id:'disc', sub:'alg', topic:'Дискриминант', grades:[8],
  hint:'D = b² − 4ac. Если D ≥ 0: x₁,₂ = (−b ± √D) / (2a).',
  gen(d){
@@ -755,8 +792,6 @@ const GEN = [
      sol: `D = ${b}² − 4·${a}·${c} = ${D}\nx₁,₂ = (${-b} ± √${D}) / ${2*a}\nx₁ = ${x1}, x₂ = ${x2}`
    };
  }},
-
-/* ---------- ТЕОРЕМА ВИЕТА ---------- */
 {id:'vieta', sub:'alg', topic:'Теорема Виета', grades:[8],
  hint:'Для ax² + bx + c = 0: x₁ + x₂ = −b/a, x₁ · x₂ = c/a.',
  gen(d){
@@ -775,10 +810,7 @@ const GEN = [
      sol: `x₁ + x₂ = −b/a = ${-b/a}\nx₁ · x₂ = c/a = ${c/a}`
    };
  }},
-
-/* ---------- НЕРАВЕНСТВА ---------- */
-{id:'ineq', sub:'alg', topic:'Неравенства', grades:[8], 
- hint:'Перенеси число без x в правую часть (поменяв знак), затем раздели обе части на коэффициент перед x.',
+{id:'ineq', sub:'alg', topic:'Неравенства', grades:[8], hint:'Перенеси число без x в правую часть (поменяв знак), затем раздели обе части на коэффициент перед x.',
  gen(d){
    let a=rnd(2,4), x0=rnd(1,6), b=rnd(1,10);
    return {
@@ -787,28 +819,22 @@ const GEN = [
      sol: `${a}x > ${a*x0+b} ${sgn(-b)}\n${a}x > ${a*x0}\nx > ${x0}`
    };
  }},
-
-/* ---------- ГЕОМЕТРИЯ ---------- */
 {id:'rect', sub:'geo', topic:'Прямоугольник', grades:[5,6,7,8], hint:'Площадь S = a · b. Периметр P = 2(a + b).',
  gen(d){
    let a=rnd(3,9), b=rnd(3,9);
    let isArea = rnd(0,1)===0;
    let isMissing = d>0 && rnd(0,1)===0;
-   
    if (isMissing) {
      let S = a*b;
      return {
        q:`Прямоугольник.\nПлощадь = ${S}\nСторона a = ${a}\nНайди сторону b.`,
-       a: b,
-       draw: {type:'rect', params:{a:a, b:b}},
+       a: b, draw: {type:'rect', params:{a:a, b:b}},
        sol: `S = a · b\n${S} = ${a} · b\nb = ${S} / ${a} = ${b}`
      };
    }
-
    return {
      q:`Прямоугольник.\nСтороны: ${a} и ${b}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
-     a: isArea ? a*b : 2*(a+b),
-     draw: {type:'rect', params:{a:a, b:b}},
+     a: isArea ? a*b : 2*(a+b), draw: {type:'rect', params:{a:a, b:b}},
      sol: isArea ? `S = ${a} · ${b} = ${a*b}` : `P = 2·(${a} + ${b}) = 2·${a+b} = ${2*(a+b)}`
    };
  }},
@@ -818,8 +844,7 @@ const GEN = [
    const isArea = rnd(0,1)===0;
    return {
      q:`Квадрат.\nСторона = ${a}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
-     a: isArea ? a*a : 4*a,
-     draw: {type:'sq', params:{a:a}},
+     a: isArea ? a*a : 4*a, draw: {type:'sq', params:{a:a}},
      sol: isArea ? `S = ${a}² = ${a*a}` : `P = 4·${a} = ${4*a}`
    };
  }},
@@ -827,22 +852,73 @@ const GEN = [
  gen(d){
    let h=rnd(2,6), a=2*rnd(2,6);
    let isMissing = d>0 && rnd(0,1)===0;
-   
    if (isMissing) {
      let S = a*h/2;
      return {
        q:`Треугольник.\nПлощадь = ${S}\nОснование = ${a}\nНайди высоту.`,
-       a: h,
-       draw: {type:'triangle', params:{base:a, height:h}},
+       a: h, draw: {type:'triangle', params:{base:a, height:h}},
        sol: `S = ½ · a · h\n${S} = ½ · ${a} · h\nh = (2·${S}) / ${a} = ${h}`
      };
    }
-
    return {
      q:`Треугольник.\nОснование = ${a}\nВысота = ${h}\nНайди площадь.`,
-     a: a*h/2,
-     draw: {type:'triangle', params:{base:a, height:h}},
+     a: a*h/2, draw: {type:'triangle', params:{base:a, height:h}},
      sol: `S = ½ · ${a} · ${h} = ${a*h/2}`
+   };
+ }},
+{id:'tri_perim', sub:'geo', topic:'Периметр треугольника', grades:[5,6,7,8], hint:'P = a + b + c.',
+ gen(d){
+   let a = rnd(3, 9), b = rnd(3, 9);
+   let c = rnd(Math.abs(a-b)+1, a+b-1);
+   return {
+     q:`Треугольник.\nСтороны: ${a}, ${b}, ${c}\nНайди периметр.`,
+     a: a+b+c,
+     sol: `P = ${a} + ${b} + ${c} = ${a+b+c}`
+   };
+ }},
+{id:'pythagoras', sub:'geo', topic:'Теорема Пифагора', grades:[8], hint:'c² = a² + b², где c — гипотенуза, a и b — катеты.',
+ gen(d){
+   const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[10,24,26]];
+   const t = pick(triples);
+   const [a, b, c] = t;
+   if (rnd(0,1) === 0) {
+     return {
+       q:`Прямоугольный треугольник.\nКатеты: ${a} и ${b}\nНайди гипотенузу c.`,
+       a: c, draw: {type:'pythagoras', params:{a:a, b:b}},
+       sol: `c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}\nc = √${c*c} = ${c}`
+     };
+   }
+   return {
+     q:`Прямоугольный треугольник.\nГипотенуза c = ${c}\nКатет a = ${a}\nНайди второй катет b.`,
+     a: b, draw: {type:'pythagoras', params:{a:a, b:b}},
+     sol: `a² + b² = c²\n${a}² + b² = ${c}²\nb² = ${c*c} − ${a*a} = ${b*b}\nb = ${b}`
+   };
+ }},
+{id:'parallelogram', sub:'geo', topic:'Параллелограмм', grades:[8], hint:'Площадь S = a · h.',
+ gen(d){
+   let a = rnd(4, 12), h = rnd(3, 8);
+   return {
+     q:`Параллелограмм.\nСторона a = ${a}\nВысота h = ${h}\nНайди площадь.`,
+     a: a*h, draw: {type:'parallelogram', params:{a:a, h:h}},
+     sol: `S = ${a} · ${h} = ${a*h}`
+   };
+ }},
+{id:'trapezoid', sub:'geo', topic:'Трапеция', grades:[8], hint:'S = (a + b)/2 · h.',
+ gen(d){
+   let a = 2*rnd(2,6), b = 2*rnd(2,6), h = rnd(3,7);
+   return {
+     q:`Трапеция.\nОснования: ${a} и ${b}\nВысота: ${h}\nНайди площадь.`,
+     a: (a+b)/2*h, draw: {type:'trapezoid', params:{a:a, b:b, h:h}},
+     sol: `S = (${a} + ${b})/2 · ${h} = ${a+b}/2 · ${h} = ${(a+b)/2*h}`
+   };
+ }},
+{id:'rhombus', sub:'geo', topic:'Ромб', grades:[8], hint:'S = (d₁ · d₂) / 2.',
+ gen(d){
+   let d1 = 2*rnd(2,6), d2 = 2*rnd(2,6);
+   return {
+     q:`Ромб.\nДиагонали: ${d1} и ${d2}\nНайди площадь.`,
+     a: d1*d2/2, draw: {type:'rhombus', params:{d1:d1, d2:d2}},
+     sol: `S = (${d1} · ${d2})/2 = ${d1*d2}/2 = ${d1*d2/2}`
    };
  }}
 ];
@@ -852,50 +928,178 @@ function poolFor(subject, grade){
   return p.length ? p : GEN.filter(g => g.sub===subject);
 }
 
-/* ================= ТЕОРИЯ ================= */
+/* ================= ТЕОРИЯ (полная — по всем темам из теста) ================= */
 const THEORY = {
 alg:[
- {t:'Дроби', f:['a/c ± b/c = (a ± b)/c','a/b · c/d = (a·c)/(b·d)'], ex:'2/5 + 1/5 = 3/5\n2/3 · 4/5 = 8/15'},
- {t:'Свойства степеней', f:['aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ / aⁿ = aᵐ⁻ⁿ','(a/b)ⁿ = aⁿ / bⁿ'], ex:'x²/y · x³/y = x⁵/y²\n2³ · 2⁴ = 2⁷ = 128'},
- {t:'Линейные уравнения', f:['ax + b = c  →  x = (c − b) / a'], ex:'3x + 5 = 20 → 3x = 15 → x = 5'},
- {t:'Квадратные корни', f:['√(a · b) = √a · √b','(√a)² = a'], ex:'√50 = √(25·2) = 5√2'},
- {t:'Квадратное уравнение', f:['ax² + bx + c = 0','D = b² − 4ac','x₁,₂ = (−b ± √D) / (2a)'], ex:'x² − 5x + 6 = 0\nD = 25 − 24 = 1\nx₁ = (5 + 1)/2 = 3\nx₂ = (5 − 1)/2 = 2'},
- {t:'Теорема Виета', f:['x₁ + x₂ = −b/a','x₁ · x₂ = c/a'], ex:'x² − 5x + 6 = 0\nx₁ + x₂ = 5\nx₁ · x₂ = 6'}
+{t:'Порядок действий',
+ how:[
+  'Сначала — всё, что в скобках',
+  'Потом — степени и корни',
+  'Затем — умножение и деление (слева направо)',
+  'В самом конце — сложение и вычитание'
+ ],
+ f:['( ) → aⁿ, √ → · и : → + и −'],
+ ex:'2 + 3 · 4 = 2 + 12 = 14\n(2 + 3) · 4 = 5 · 4 = 20\n2 + 3² = 2 + 9 = 11',
+ tip:'Если сомневаешься — расставь скобки явно и реши по шагам. Лучше медленно и правильно, чем быстро и мимо.'
+},
+{t:'Проценты',
+ how:[
+  'Раздели процент на 100 — получишь десятичную дробь',
+  'Умножь число на эту дробь'
+ ],
+ f:['p% = p / 100','p% от n = n · p / 100'],
+ ex:'20% от 150 = 150 · 20/100 = 150 · 0,2 = 30\n5% от 200 = 200 · 0,05 = 10\n120% от 50 = 50 · 1,2 = 60',
+ tip:'Быстрые проценты:\n10% — подели на 10\n50% — подели на 2\n25% — подели на 4\n20% — подели на 5\n1% — подели на 100'
+},
+{t:'Дроби',
+ how:[
+  'Одинаковые знаменатели — складывай/вычитай только числители, знаменатель не трогай',
+  'Разные знаменатели — сначала приведи к общему (НОК или просто произведение)',
+  'Что умножил знаменатель, на то умножь и числитель'
+ ],
+ f:['a/c ± b/c = (a ± b)/c','a/b + c/d = (ad + bc)/(bd)','a/b · c/d = (a·c)/(b·d)'],
+ ex:'2/5 + 1/5 = 3/5\n1/2 + 1/3 = 3/6 + 2/6 = 5/6\n2/3 · 4/5 = 8/15',
+ tip:'Общий знаменатель = произведение знаменателей. Не всегда минимальный, но всегда работает. Для 1/2 + 1/3 это 6 — не ошибёшься.'
+},
+{t:'Степени',
+ how:[
+  'aⁿ = a · a · ... · a (n раз)',
+  'При умножении степеней с одинаковым основанием — складывай показатели',
+  'При делении — вычитай показатели'
+ ],
+ f:['a² = a · a','aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ / aⁿ = aᵐ⁻ⁿ'],
+ ex:'2³ = 2·2·2 = 8\n3² · 3⁴ = 3⁶ = 729\nx² / y · x³ / y = x⁵ / y²',
+ tip:'Умножение → степени складывай. Деление → вычитай. Не путай!'
+},
+{t:'Формулы сокращённого умножения',
+ how:[
+  'Квадрат суммы/разности — раскрой как три слагаемых',
+  'Разность квадратов — произведение суммы на разность',
+  'Можно и в обратную сторону — свернуть выражение'
+ ],
+ f:['(a+b)² = a² + 2ab + b²','(a−b)² = a² − 2ab + b²','a² − b² = (a−b)(a+b)'],
+ ex:'(20−3)² = 400 − 120 + 9 = 289\n25² − 4² = (25−4)(25+4) = 21 · 29 = 609\n(x+5)² = x² + 10x + 25',
+ tip:'Разность квадратов — самый частый трюк для устного счёта. 99·101 = (100−1)(100+1) = 10000 − 1 = 9999.'
+},
+{t:'Линейные уравнения',
+ how:[
+  'Собери все числа без x в правой части (знак меняется!)',
+  'Собери все x в левой',
+  'Раздели обе части на коэффициент перед x'
+ ],
+ f:['ax + b = c  →  ax = c − b  →  x = (c − b) / a'],
+ ex:'3x + 5 = 20\n3x = 20 − 5 = 15\nx = 15 / 3 = 5',
+ tip:'Переносишь через «=» — меняешь знак. Это единственное правило, которое нужно запомнить.'
+},
+{t:'Линейная функция',
+ how:[
+  'Подставь значение x вместо буквы x',
+  'Посчитай как обычный пример'
+ ],
+ f:['y = kx + b','k — наклон (угол наклона прямой)','b — где прямая пересекает ось y'],
+ ex:'y = 2x + 3, x = 5\ny = 2·5 + 3 = 10 + 3 = 13\n\ny = 2x + 3, x = −2\ny = 2·(−2) + 3 = −4 + 3 = −1',
+ tip:'Просто подставляй и считай. Никаких формул учить не надо.'
+},
+{t:'Неравенства',
+ how:[
+  'Решай как обычное уравнение',
+  'При умножении/делении на отрицательное число — знак переворачивается (> становится <)',
+  'В конце запиши x > число или x < число'
+ ],
+ f:['ax + b > c  →  x > (c − b) / a (если a > 0)','ax + b > c  →  x < (c − b) / a (если a < 0)'],
+ ex:'3x + 5 > 20\n3x > 15\nx > 5\n\n−2x > 6\nx < −3 (знак перевернулся, т.к. делили на −2)',
+ tip:'Главное правило: если делишь на «−», переверни знак. Если не делишь — не переворачивай.'
+},
+{t:'Квадратные корни',
+ how:[
+  'Найди число, которое в квадрате даёт подкоренное выражение',
+  'Или вынеси полный квадрат: ищи среди множителей',
+  'Например, √50 = √(25·2) = 5√2'
+ ],
+ f:['√(a²) = a (для a ≥ 0)','√(a · b) = √a · √b'],
+ ex:'√144 = 12 (т.к. 12² = 144)\n√50 = √(25·2) = 5√2\n√49 = 7',
+ tip:'Запомни квадраты до 20²:\n11²=121, 12²=144, 13²=169, 14²=196, 15²=225,\n16²=256, 17²=289, 18²=324, 19²=361, 20²=400'
+},
+{t:'Квадратное уравнение и дискриминант',
+ how:[
+  'Выпиши коэффициенты a, b, c из уравнения ax² + bx + c = 0',
+  'Посчитай D = b² − 4ac',
+  'Если D > 0 — два корня',
+  'Если D = 0 — один корень',
+  'Если D < 0 — корней нет',
+  'Корни: x = (−b ± √D) / (2a)'
+ ],
+ f:['ax² + bx + c = 0','D = b² − 4ac','x₁,₂ = (−b ± √D) / (2a)'],
+ ex:'x² − 5x + 6 = 0\na=1, b=−5, c=6\nD = (−5)² − 4·1·6 = 25 − 24 = 1\nx₁ = (5 + 1)/2 = 3\nx₂ = (5 − 1)/2 = 2\nОтвет: x₁=2, x₂=3',
+ tip:'Если D считать лень — попробуй подобрать корни по Виете. Часто быстрее.',
+ extra:`
+  <div class="candy-box">
+    <h4>🖍️ Как пятилетнему</h4>
+    <p>Уравнение — это коробка с конфетами. Дискриминант говорит, сколько там конфет:</p>
+    <ul>
+      <li>D > 0 — две конфеты (два решения)</li>
+      <li>D = 0 — одна конфета (одно решение)</li>
+      <li>D < 0 — конфет нет (решений нет)</li>
+    </ul>
+    <p style="color: var(--dim); font-size: 13px;">Поэтому сначала всегда считай D — он сразу скажет, искать корни или нет.</p>
+  </div>
+ `
+},
+{t:'Теорема Виета',
+ how:[
+  'Приведи уравнение к виду x² + px + q = 0 (если a ≠ 1 — раздели всё на a)',
+  'Сумма корней = −p',
+  'Произведение корней = q',
+  'Подбери два числа, которые дают эту сумму и произведение'
+ ],
+ f:['Для x² + px + q = 0:','x₁ + x₂ = −p','x₁ · x₂ = q','Для ax² + bx + c = 0:','x₁ + x₂ = −b/a','x₁ · x₂ = c/a'],
+ ex:'x² − 5x + 6 = 0\nСумма = 5, произведение = 6\nЧисла 2 и 3: 2+3=5, 2·3=6\nОтвет: x₁=2, x₂=3',
+ tip:'Проще всего подбирать в уме. Произведение положительное → корни одного знака; отрицательное → разных.'
+}
 ],
 geo:[
- {t:'Площади фигур', f:['S(кв) = a²','S(прямоуг) = a · b','S(треуг) = ½ · a · h'], ex:'Треугольник: a=10, h=6\nS = ½ · 10 · 6 = 30'}
+{t:'Квадрат',
+ f:['S = a²','P = 4a'],
+ ex:'Квадрат со стороной 5:\nS = 5² = 25\nP = 4·5 = 20',
+ tip:'Все стороны равны. Площадь — сторона в квадрате.'
+},
+{t:'Прямоугольник',
+ f:['S = a · b','P = 2(a + b)'],
+ ex:'Прямоугольник 5×3:\nS = 5 · 3 = 15\nP = 2·(5 + 3) = 16',
+ tip:'Периметр — «забор вокруг», площадь — «сколько внутри». Если путаешь — представь забор и поле.'
+},
+{t:'Треугольник',
+ f:['S = ½ · a · h','P = a + b + c'],
+ ex:'Треугольник: a=10, h=6\nS = ½ · 10 · 6 = 30\n\nСтороны 3, 4, 5:\nP = 3 + 4 + 5 = 12',
+ tip:'Площадь — половина произведения основания на высоту. Не забудь про ½!'
+},
+{t:'Параллелограмм',
+ f:['S = a · h'],
+ ex:'a = 8, h = 5\nS = 8 · 5 = 40',
+ tip:'Это «наклонный прямоугольник». Формула почти та же, только берём высоту, а не вторую сторону.'
+},
+{t:'Ромб',
+ f:['S = (d₁ · d₂) / 2'],
+ ex:'d₁ = 6, d₂ = 8\nS = (6 · 8) / 2 = 24',
+ tip:'Ромб — это «квадрат, который растянули». Площадь через диагонали — как у дельтоида.'
+},
+{t:'Трапеция',
+ f:['S = (a + b)/2 · h','a, b — основания (параллельные стороны)','h — высота между ними'],
+ ex:'a = 8, b = 4, h = 5\nS = (8 + 4)/2 · 5 = 6 · 5 = 30',
+ tip:'Сложи два основания, раздели на 2, умножь на высоту. Всё.'
+},
+{t:'Теорема Пифагора',
+ how:[
+  'Найди гипотенузу — самая длинная сторона, напротив прямого угла',
+  'Если ищешь гипотенузу: c² = a² + b²',
+  'Если ищешь катет: b² = c² − a²'
+ ],
+ f:['a² + b² = c²','c — гипотенуза','a, b — катеты'],
+ ex:'Катеты 3 и 4:\nc² = 9 + 16 = 25\nc = 5\n\nГипотенуза 13, катет 5:\nb² = 169 − 25 = 144\nb = 12',
+ tip:'Запомни классические тройки: 3-4-5, 6-8-10, 5-12-13, 8-15-17. Если видишь такие числа в задаче — это прямоугольный треугольник, и считать почти не надо.'
+}
 ]
 };
-
-const candyTheoryHTML = `
-<div class="candy-theory">
-  <h3>Дискриминант — это просто!</h3>
-  <p>Квадратное уравнение выглядит так: <code>ax² + bx + c = 0</code></p>
-  <p>Дискриминант считают по формуле:</p>
-  <div class="formula">D = b² - 4ac</div>
-  <p><b>Как пятилетнему:</b></p>
-  <p>Представь, что уравнение — это коробка с конфетами. Дискриминант говорит:</p>
-  <ul>
-    <li>D > 0 — в коробке две конфеты (два решения)</li>
-    <li>D = 0 — в коробке одна конфета (одно решение)</li>
-    <li>D < 0 — конфет нет (решений нет)</li>
-  </ul>
-  <p><b>Пример:</b> x² + 5x + 6 = 0</p>
-  <p>D = 5² - 4·1·6 = 1</p>
-  <p>D = 1 > 0 → два корня: x₁ = (−5 + 1)/2 = −2, x₂ = (−5 − 1)/2 = −3.</p>
-</div>
-`;
-
-const vietaTheoryHTML = `
-<div class="candy-theory" style="border-top-color: var(--acc2);">
-  <h3 style="color: var(--acc2);">Теорема Виета</h3>
-  <p>Для приведённого уравнения <code>x² + px + q = 0</code>:</p>
-  <div class="formula" style="color: var(--acc2);">x₁ + x₂ = −p<br>x₁ · x₂ = q</div>
-  <p>Для общего случая <code>ax² + bx + c = 0</code>:</p>
-  <div class="formula" style="color: var(--acc2);">x₁ + x₂ = −b/a<br>x₁ · x₂ = c/a</div>
-  <p><b>Пример:</b> x² − 5x + 6 = 0. Сумма = 5, произведение = 6 → корни 2 и 3.</p>
-</div>
-`;
 
 /* ================= НАВИГАЦИЯ ================= */
 function goHome(){ clearInterval(state.timer); renderWallet(); show('s-home'); }
@@ -905,18 +1109,31 @@ function openTheory(withPractice){ state.practiceOn = withPractice; renderTheory
 
 function renderTheory(){
   const data = THEORY[state.subject];
-  let html = data.map(c=>`
+  const subjectName = state.subject === 'alg' ? 'Алгебра' : 'Геометрия';
+  const introHtml = `
+    <div class="tcard" style="border-left: 3px solid var(--acc);">
+      <h3 style="margin-bottom: 12px;">📚 Как учить</h3>
+      <p style="font-size: 14.5px; line-height: 1.6; margin-bottom: 10px;">Все темы ниже соответствуют заданиям в тесте. Если что-то непонятно — читай по порядку.</p>
+      <p style="font-size: 14.5px; line-height: 1.6; margin-bottom: 10px;">В каждой теме: <b>формулы</b> → <b>как решать</b> → <b>пример</b> → <b>лайфхак</b>.</p>
+      <p style="font-size: 14.5px; line-height: 1.6; color: var(--dim);">Совет: не пытайся запомнить всё сразу. Возьми 1–2 темы, прочитай, потом сразу переходи в «Тест» — так закрепляется лучше всего.</p>
+    </div>
+  `;
+  const cards = data.map(c => `
     <div class="tcard">
       <h3>${c.t}</h3>
+      <div class="sub-label">Формулы</div>
       <ul>${c.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+      ${c.how ? `
+        <div class="sub-label">Как решать</div>
+        <ol class="how-list">${c.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+      ` : ''}
       <div class="ex"><div class="ex-label">Пример</div>${c.ex}</div>
-    </div>`).join('');
-    
-  if (state.subject === 'alg') html += candyTheoryHTML + vietaTheoryHTML;
-
-  el('theoryBox').innerHTML = html;
-  el('theoryTitle').textContent = (state.subject==='alg' ? 'Алгебра' : 'Геометрия') + ' — теория';
-  
+      ${c.tip ? `<div class="tip-box"><div class="tip-label">💡 Лайфхак</div><div class="tip-text">${c.tip}</div></div>` : ''}
+      ${c.extra || ''}
+    </div>
+  `).join('');
+  el('theoryBox').innerHTML = introHtml + cards;
+  el('theoryTitle').textContent = subjectName + ' — теория';
   if(state.practiceOn){ el('practiceBox').style.display='block'; newPractice(); } else { el('practiceBox').style.display='none'; }
 }
 
@@ -928,11 +1145,7 @@ function newPractice(){
   const q = g.gen(1);
   _pracQ = q;
   
-  let canvasHtml = '';
-  if (q.draw) {
-    canvasHtml = `<canvas id="pracGeoCanvas" class="geo-canvas" width="300" height="200"></canvas>`;
-  }
-  
+  let canvasHtml = q.draw ? `<canvas id="pracGeoCanvas" class="geo-canvas" width="300" height="200"></canvas>` : '';
   const isMulti = Array.isArray(q.ans);
   const labels = q.labels || ['x₁ =', 'x₂ ='];
   const inputHtml = isMulti
@@ -956,8 +1169,7 @@ function newPractice(){
     <div id="pracFb" class="feedback"></div>
     <button class="btn wide" onclick="newPractice()">Другой пример →</button>
   `;
-  
-  if (q.draw) drawGeometry('pracGeoCanvas', q.draw.type, q.draw.params, false);
+  if (q.draw) drawGeometry('pracGeoCanvas', q.draw.type, q.draw.params);
 }
 
 function checkPractice(e){
@@ -974,7 +1186,7 @@ function checkPractice(e){
     const v = parseAns(el('pracInput').value);
     ok = !isNaN(v) && Math.abs(v - q.a) < 0.011;
   }
-  if (ok) { fb.className='feedback good'; fb.textContent='Верно!'; playSound('good'); }
+  if (ok) { fb.className='feedback good'; fb.textContent='Верно!'; playSound('good', 1); }
   else {
     fb.className='feedback bad';
     const correct = Array.isArray(q.ans) ? q.ans.join(' и ') : fmt(q.a);
@@ -997,6 +1209,9 @@ const WIZ = [
 function renderWiz(){
   const step = WIZ[wizIndex];
   el('wizTitle').textContent = step.title;
+  el('wizDots').innerHTML = WIZ.map((_, i) => 
+    `<div class="wiz-dot ${i < wizIndex ? 'done' : ''} ${i === wizIndex ? 'active' : ''}"></div>`
+  ).join('');
   el('wizOptions').innerHTML = step.options.map((o, i)=>`
     <button class="chipbtn" onclick="wizPickIndex(${i})">${o.l}</button>`).join('');
 }
@@ -1031,7 +1246,6 @@ function startTest(){
   el('scratchContainer').classList.remove('open');
   el('scratchChevron').textContent = '▼';
   setScratchMode('draw');
-
   show('s-quiz');
   renderQuestion();
 }
@@ -1047,23 +1261,20 @@ function makeOptions(ans){
   return shuffle([...set]);
 }
 
-function fmtPair(sortedVals){
-  return 'x₁=' + fmt(sortedVals[0]) + ', x₂=' + fmt(sortedVals[1]);
-}
-function sortedPair(arr){ return [...arr].sort((a,b)=>a-b); }
-function correctMultiStr(ans){ return fmtPair(sortedPair(ans)); }
-
 function makeMultiOptions(ans){
-  const options = new Set([correctMultiStr(ans)]);
+  const correct = sortedPair(ans);
+  const options = [correct];
   const offsets = [1,2,-1,-2,3,-3];
   let guard = 0;
-  while(options.size < 4 && guard++ < 200){
+  while(options.length < 4 && guard++ < 200){
     const v1 = ans[0] + pick(offsets);
     const v2 = ans[1] + pick(offsets);
-    if(Math.abs(v1 - v2) < 0.01) continue;
-    options.add(fmtPair(sortedPair([v1, v2])));
+    const pair = sortedPair([v1, v2]);
+    if(Math.abs(pair[0] - pair[1]) < 0.01) continue;
+    const isDup = options.some(o => Math.abs(o[0]-pair[0])<0.01 && Math.abs(o[1]-pair[1])<0.01);
+    if(!isDup) options.push(pair);
   }
-  return shuffle([...options]);
+  return shuffle(options);
 }
 
 function renderQuestion(){
@@ -1079,18 +1290,32 @@ function renderQuestion(){
   
   el('qDiff').textContent = ['Легко','Средне','Сложно'][state.diff];
   el('qDiff').className = 'chip ' + ['diff-easy','diff-med','diff-hard'][state.diff];
+  
   if(state.diff === 0){ el('qLives').style.display = 'none'; } 
   else { el('qLives').style.display = 'inline-block'; el('qLives').textContent = 'жизни: ' + state.lives; }
+  
+  if(state.streak >= 2){ el('qStreak').style.display = 'inline-block'; el('qStreak').textContent = '🔥 серия: ' + state.streak; }
+  else el('qStreak').style.display = 'none';
 
   el('qText').textContent = q.q;
   el('hintArea').style.display = 'none'; el('hintBtn').style.display = 'inline-block'; el('hintArea').textContent = q.hint;
 
-  if (q.draw) drawGeometry('geoCanvas', q.draw.type, q.draw.params, state.diff === 0);
+  if (q.draw) drawGeometry('geoCanvas', q.draw.type, q.draw.params);
   else el('geoCanvas').style.display = 'none';
 
   const area = el('answerArea'); area.innerHTML = '';
 
-  if (isMulti) {
+  if (isMulti && state.answerMode === 'choice') {
+    state.currentOpts = makeMultiOptions(q.ans);
+    const box = document.createElement('div'); box.className = 'options';
+    state.currentOpts.forEach((pair, i)=>{
+      const b = document.createElement('button'); b.className = 'opt';
+      b.innerHTML = `<span class="num">${i+1}</span>${fmtPair(pair)}`;
+      b.onclick = () => submitChoice(i);
+      box.appendChild(b);
+    });
+    area.appendChild(box);
+  } else if (isMulti) {
     const labels = q.labels || ['x₁ =', 'x₂ ='];
     area.innerHTML = `
       <label class="sol-label">Твоё решение:</label>
@@ -1113,8 +1338,10 @@ function renderQuestion(){
     state.currentOpts = makeOptions(q.a);
     const box = document.createElement('div'); box.className = 'options';
     state.currentOpts.forEach((o,i)=>{
-      const b = document.createElement('button'); b.className = 'opt'; b.textContent = fmt(o);
-      b.onclick = () => submitChoice(i); box.appendChild(b);
+      const b = document.createElement('button'); b.className = 'opt';
+      b.innerHTML = `<span class="num">${i+1}</span>${fmt(o)}`;
+      b.onclick = () => submitChoice(i);
+      box.appendChild(b);
     });
     area.appendChild(box);
   }
@@ -1122,15 +1349,28 @@ function renderQuestion(){
 }
 
 function showHint(){ el('hintArea').style.display = 'block'; el('hintBtn').style.display = 'none'; }
+
 function startTimer(){
   clearInterval(state.timer);
   const box = el('qTimer');
-  if(state.diff !== 2){ box.style.display = 'none'; return; }
-  box.style.display = 'inline-block'; state.timeLeft = 40; box.textContent = 'время: 40';
+  box.classList.remove('warn');
+  if(state.diff === 0){ box.style.display = 'none'; return; }
+  const limit = state.diff === 2 ? 40 : 90;
+  state.timeLeft = limit;
+  box.style.display = 'inline-block';
+  box.textContent = '⏱ ' + limit;
   state.timer = setInterval(()=>{
-    state.timeLeft--; box.textContent = 'время: ' + Math.max(0, state.timeLeft);
-    if(state.timeLeft <= 0){ clearInterval(state.timer); answerWith(NaN, -1, true); }
+    state.timeLeft--;
+    box.textContent = '⏱ ' + Math.max(0, state.timeLeft);
+    if(state.timeLeft <= 10) box.classList.add('warn');
+    if(state.timeLeft <= 0){ clearInterval(state.timer); timeoutAnswer(); }
   }, 1000);
+}
+
+function timeoutAnswer(){
+  const q = state.questions[state.idx];
+  if (Array.isArray(q.ans)) answerWithMulti([NaN, NaN], -1, true);
+  else answerWith(NaN, -1, true);
 }
 
 function submitInput(e){
@@ -1139,17 +1379,26 @@ function submitInput(e){
   const q = state.questions[state.idx];
   if (Array.isArray(q.ans)) {
     const values = q.ans.map((_,i)=> parseAns(el('ansInput'+i).value));
-    answerWithMulti(values);
+    answerWithMulti(values, -1, false);
   } else {
     answerWith(parseAns(el('ansInput').value), -1, false);
   }
   return false;
 }
-function submitChoice(i){ if(!state.answered) answerWith(state.currentOpts[i], i, false); }
+
+function submitChoice(i){
+  if(state.answered) return;
+  const q = state.questions[state.idx];
+  if (Array.isArray(q.ans)) {
+    answerWithMulti(state.currentOpts[i], i, false);
+  } else {
+    answerWith(state.currentOpts[i], i, false);
+  }
+}
 
 function _finishAnswerCommon(ok){
   if(ok){
-    playSound('good');
+    playSound('good', state.streak + 1);
     state.correct++; state.streak++;
     if(state.streak > state.bestStreak) state.bestStreak = state.streak;
     const gain = [10,20,30][state.diff] + (state.streak - 1) * 5;
@@ -1162,6 +1411,35 @@ function _finishAnswerCommon(ok){
   }
 }
 
+function _highlightChoiceSingle(q, optIdx){
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    if(Math.abs(state.currentOpts[i] - q.a) < 0.011) b.classList.add('correct');
+    else if(i === optIdx) b.classList.add('wrong');
+  });
+}
+
+function _highlightChoiceMulti(q, optIdx){
+  const cs = sortedPair(q.ans);
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    const pair = state.currentOpts[i];
+    const isCorrect = Math.abs(pair[0] - cs[0]) < 0.011 && Math.abs(pair[1] - cs[1]) < 0.011;
+    if(isCorrect) b.classList.add('correct');
+    else if(i === optIdx) b.classList.add('wrong');
+  });
+}
+
+function _finalizeAnswer(ok, gain, q, solHtml){
+  el('qScore').textContent = String(state.score);
+  if(state.streak >= 2){ el('qStreak').style.display = 'inline-block'; el('qStreak').textContent = '🔥 серия: ' + state.streak; }
+  else el('qStreak').style.display = 'none';
+  if(state.diff > 0) el('qLives').textContent = 'жизни: ' + Math.max(0, state.lives);
+  
+  const isLast = (state.lives <= 0) || (state.idx + 1 >= state.count);
+  el('nextBtn').style.display = 'block';
+  el('nextBtn').textContent = isLast ? 'К результатам' : 'Дальше → (Enter)';
+  setTimeout(()=>el('nextBtn').focus(), 50);
+}
+
 function answerWith(value, optIdx, timeout){
   if(state.answered) return; state.answered = true; clearInterval(state.timer);
   const q = state.questions[state.idx];
@@ -1171,12 +1449,7 @@ function answerWith(value, optIdx, timeout){
   const inp = el('ansInput'); if(inp) inp.disabled = true;
   const subBtn = document.querySelector('#ansForm button'); if(subBtn) subBtn.disabled = true;
 
-  if(state.answerMode === 'choice'){
-    document.querySelectorAll('.opt').forEach((b,i)=>{
-      if(Math.abs(state.currentOpts[i] - q.a) < 0.011) b.classList.add('correct');
-      else if(i === optIdx) b.classList.add('wrong');
-    });
-  }
+  if(state.answerMode === 'choice') _highlightChoiceSingle(q, optIdx);
 
   if(ok){
     const gain = _finishAnswerCommon(true);
@@ -1189,27 +1462,23 @@ function answerWith(value, optIdx, timeout){
     let fbText = (timeout ? 'Время вышло. ' : 'Неверно. ') + 'Правильный ответ: ' + fmt(q.a);
     if (q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
     el('feedback').innerHTML = fbText;
-    if(state.diff > 0) el('qLives').textContent = 'жизни: ' + Math.max(0, state.lives);
   }
-
-  el('qScore').textContent = String(state.score);
-  const isLast = (state.lives <= 0) || (state.idx + 1 >= state.count);
-  el('nextBtn').style.display = 'block';
-  el('nextBtn').textContent = isLast ? 'К результатам' : 'Дальше';
-  el('nextBtn').focus();
+  _finalizeAnswer(ok, 0, q);
 }
 
-function answerWithMulti(values){
+function answerWithMulti(values, optIdx, timeout){
   if(state.answered) return; state.answered = true; clearInterval(state.timer);
   const q = state.questions[state.idx];
 
   const us = [...values].sort((a,b)=>a-b);
   const cs = [...q.ans].sort((a,b)=>a-b);
-  const ok = us.length === cs.length &&
-             us.every((v,i) => !isNaN(v) && Math.abs(v - cs[i]) < 0.011);
+  const ok = us.length === cs.length && us.every((v,i) => !isNaN(v) && Math.abs(v - cs[i]) < 0.011);
 
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
   q.ans.forEach((_,i)=>{ const inp = el('ansInput'+i); if(inp) inp.disabled = true; });
   const subBtn = document.querySelector('#ansForm button'); if(subBtn) subBtn.disabled = true;
+
+  if(state.answerMode === 'choice' && optIdx >= 0) _highlightChoiceMulti(q, optIdx);
 
   if(ok){
     const gain = _finishAnswerCommon(true);
@@ -1221,25 +1490,71 @@ function answerWithMulti(values){
     _finishAnswerCommon(false);
     state.mistakes.push({...q, userAnswer: values});
     el('feedback').className = 'feedback bad';
-    let fbText = 'Неверно. Правильный ответ: ' + q.ans.join(' и ');
+    let fbText = (timeout ? 'Время вышло. ' : 'Неверно. ') + 'Правильный ответ: ' + q.ans.join(' и ');
     if(q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
     el('feedback').innerHTML = fbText;
-    if(state.diff > 0) el('qLives').textContent = 'жизни: ' + Math.max(0, state.lives);
   }
-
-  el('qScore').textContent = String(state.score);
-  const isLast = (state.lives <= 0) || (state.idx + 1 >= state.count);
-  el('nextBtn').style.display = 'block';
-  el('nextBtn').textContent = isLast ? 'К результатам' : 'Дальше';
-  el('nextBtn').focus();
+  _finalizeAnswer(ok, 0, q);
 }
 
 function nextQ(){
   if(state.lives <= 0 || state.idx + 1 >= state.count){ finish(); return; }
-  clearScratchpad(); el('scratchContainer').classList.remove('open'); el('scratchChevron').textContent = '▼';
+  clearScratchpad();
+  el('scratchContainer').classList.remove('open');
+  el('scratchChevron').textContent = '▼';
   state.idx++; renderQuestion();
 }
 function quitQuiz(){ clearInterval(state.timer); goHome(); }
+
+/* ================= КЛАВИАТУРА ================= */
+document.addEventListener('keydown', (e) => {
+  if (!el('s-quiz').classList.contains('active')) return;
+  const target = e.target;
+  const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA';
+  
+  if (e.key === 'Enter') {
+    if (el('nextBtn').style.display === 'block' && !isTyping) {
+      e.preventDefault(); nextQ();
+    }
+    return;
+  }
+  
+  if (isTyping) return;
+  
+  if (state.answerMode === 'choice' && !state.answered) {
+    const num = parseInt(e.key);
+    if (num >= 1 && num <= 4) {
+      const opts = document.querySelectorAll('.opt');
+      if (opts[num - 1]) {
+        e.preventDefault();
+        opts[num - 1].click();
+      }
+    }
+  }
+  
+  if ((e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') && el('hintBtn').style.display !== 'none') {
+    showHint();
+  }
+});
+
+/* ================= КОНФЕТТИ ================= */
+function confetti(){
+  const box = el('confetti');
+  box.innerHTML = '';
+  const colors = ['#5eead4', '#22d3ee', '#4ade80', '#fcd34d', '#f87171', '#a78bfa'];
+  for (let i = 0; i < 90; i++) {
+    const p = document.createElement('div');
+    p.className = 'conf-piece';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = '-30px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDelay = (Math.random() * 0.6) + 's';
+    p.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+    p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+    box.appendChild(p);
+  }
+  setTimeout(() => { box.innerHTML = ''; }, 5000);
+}
 
 /* ================= РЕЗУЛЬТАТ ================= */
 function finish(){
@@ -1254,14 +1569,14 @@ function finish(){
   store.set(s);
 
   let big = pct+'%', title = 'Стоит повторить теорию';
-  if(pct === 100) title='Идеально'; else if(pct >= 80) title='Отличная работа'; else if(pct >= 60) title='Неплохо';
+  if(pct === 100) title='Идеально! 🎉'; else if(pct >= 80) title='Отличная работа'; else if(pct >= 60) title='Неплохо';
 
   el('resEmoji').textContent = big; el('resTitle').textContent = title;
   el('resGrid').innerHTML = `
     <div class="witem"><span>Верно</span><b>${correct}/${total}</b></div>
     <div class="witem"><span>Очки</span><b>${state.score}</b></div>
     <div class="witem"><span>Серия</span><b>${state.bestStreak}</b></div>`;
-  el('recordInfo').innerHTML = isRecord ? 'Новый рекорд. Прошлый: ' + prevBest : 'Рекорд: <b>' + s.best + '</b> · Всего: <b>' + s.total + '</b>';
+  el('recordInfo').innerHTML = isRecord ? '🏆 Новый рекорд. Прошлый: ' + prevBest : 'Рекорд: <b>' + s.best + '</b> · Всего: <b>' + s.total + '</b>';
 
   if (state.mistakes.length > 0) {
     el('reviewBox').style.display = 'block';
@@ -1270,14 +1585,10 @@ function finish(){
       let userAns;
       if (Array.isArray(m.userAnswer)) {
         userAns = m.userAnswer.map(v => isNaN(v) ? '?' : fmt(v)).join(' и ');
-      } else if (typeof m.userAnswer === 'string') {
-        userAns = m.userAnswer;
       } else {
         userAns = isNaN(m.userAnswer) ? 'Нет' : fmt(m.userAnswer);
       }
       const sol = m.sol ? m.sol.replace(/\n/g, '<br>') : '';
-      
-      // ТУТ ДОБАВЛЕНА КНОПКА "ПОКАЗАТЬ РЕШЕНИЕ"
       return `
         <div style="background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px;">
           <div style="font-size: 13px; color: var(--dim); margin-bottom: 4px;">${m.topic}</div>
@@ -1298,6 +1609,7 @@ function finish(){
   }
 
   show('s-result');
+  if (pct === 100) confetti();
 }
 
 function replay(){ startTest(); }
