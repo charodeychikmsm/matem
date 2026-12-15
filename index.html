@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>матеша (черепок)</title>
+<title>zombies M=0,3gii</title>
 <style>
 :root {
   --bg: #0a0c0f; --panel: #12161b; --panel2: #181d24;
@@ -37,9 +37,10 @@ body {
 .icon-btn { background: var(--panel); border: 1px solid var(--line); color: var(--txt); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: .2s; }
 .icon-btn:hover { background: var(--panel2); border-color: var(--line2); }
 
-.logo { font-size: 34px; font-weight: 900; letter-spacing: -1.5px; text-align: center; margin-bottom: 4px; }
-.logo .sub { color: var(--dim); font-weight: 400; font-size: 20px; letter-spacing: -.5px; }
-.tagline { text-align: center; color: var(--dim); font-size: 13px; margin-bottom: 26px; }
+.logo { font-size: 30px; font-weight: 900; letter-spacing: -1.2px; text-align: center; margin-bottom: 4px; }
+.logo .sub { color: var(--acc); font-weight: 700; font-size: 22px; letter-spacing: -.5px; }
+.tagline { text-align: center; color: var(--dim); font-size: 13.5px; margin-bottom: 26px; line-height: 1.7; }
+.tagline-punch { display: block; margin-top: 10px; color: var(--acc); font-style: italic; font-weight: 600; font-size: 14px; }
 
 .wallet { display: flex; gap: 8px; margin-bottom: 24px; }
 .witem { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; transition: background 0.3s; }
@@ -49,11 +50,11 @@ body {
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media(max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
 
-.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; cursor: pointer; color: var(--txt); font-family: inherit; text-align: left; transition: all .18s ease; overflow: hidden; }
+.card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px; cursor: pointer; color: var(--txt); font-family: inherit; text-align: left; transition: all .18s ease; overflow: hidden; }
 .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--acc), var(--acc2)); opacity: .6; transition: .18s; }
 .card:hover::before { opacity: 1; }
 .card:hover { background: var(--panel2); border-color: var(--line2); transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(94, 234, 212, .25); }
-.card .ttl { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.card .ttl { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
 .card .desc { font-size: 12.5px; color: var(--dim); font-weight: 400; line-height: 1.4; }
 
 .btn { background: var(--panel); border: 1px solid var(--line); color: var(--txt); padding: 14px 18px; border-radius: 12px; font-size: 15px; font-family: inherit; font-weight: 600; cursor: pointer; transition: .15s; }
@@ -122,41 +123,14 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .opt.wrong { border-color: var(--bad); background: rgba(248, 113, 113, 0.1); color: var(--bad); }
 .opt .num { position: absolute; top: 4px; left: 8px; font-size: 10px; font-weight: 700; color: var(--dim); opacity: 0.6; }
 
-/* === МАТЕМАТИЧЕСКАЯ КЛАВИАТУРА === */
-.math-keyboard {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 12px;
-  margin-bottom: 4px;
-  background: var(--panel);
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-}
+.math-keyboard { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; margin-bottom: 4px; background: var(--panel); padding: 10px; border-radius: 12px; border: 1px solid var(--line); }
 .mk-row { display: flex; gap: 6px; }
-.mk-btn {
-  flex: 1;
-  background: var(--panel2);
-  border: 1px solid var(--line2);
-  color: var(--txt);
-  padding: 12px 0;
-  border-radius: 8px;
-  font-size: 16px;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .1s;
-  user-select: none;
-  -webkit-user-select: none;
-}
+.mk-btn { flex: 1; background: var(--panel2); border: 1px solid var(--line2); color: var(--txt); padding: 12px 0; border-radius: 8px; font-size: 16px; font-family: 'JetBrains Mono', monospace; font-weight: 600; cursor: pointer; transition: all .1s; user-select: none; -webkit-user-select: none; }
 .mk-btn:hover:not(:disabled) { background: var(--line2); }
 .mk-btn:active:not(:disabled) { transform: scale(0.92); background: var(--acc); color: var(--bg); }
 .mk-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .mk-del { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.3); color: var(--bad); }
-.mk-del:active:not(:disabled) { background: var(--bad); color: var(--bg); }
 .mk-clear { background: rgba(252, 211, 77, 0.1); border-color: rgba(252, 211, 77, 0.3); color: #fcd34d; }
-.mk-clear:active:not(:disabled) { background: #fcd34d; color: var(--bg); }
 
 .feedback { margin-top: 14px; font-size: 14.5px; font-weight: 600; line-height: 1.6; }
 .feedback.good { background: rgba(74, 222, 128, 0.1); border: 1px solid #1e5a3e; color: var(--good); padding: 12px 16px; border-radius: 10px; }
@@ -168,7 +142,6 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .tcard li { font-size: 14.5px; color: var(--txt); padding-left: 12px; border-left: 2px solid var(--line2); font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; white-space: pre-wrap; line-height: 1.6; }
 .tcard .ex { padding-left: 12px; border-left: 2px solid var(--acc); font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace; font-size: 14px; color: var(--acc); white-space: pre-wrap; line-height: 1.6; }
 .tcard .ex-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 6px; font-family: 'Inter', sans-serif; font-weight: 700; }
-
 .tcard .sub-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; margin: 14px 0 8px; font-weight: 700; }
 .tcard .how-list { list-style: decimal; padding-left: 24px; display: block; margin: 0 0 14px 0; }
 .tcard .how-list li { display: list-item; border-left: none; padding: 0; margin: 0 0 6px 0; font-family: inherit; font-size: 14px; line-height: 1.55; white-space: normal; color: var(--txt); }
@@ -200,6 +173,10 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 .scratch-btn { background: transparent; border: 1px solid transparent; color: var(--dim); padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-family: inherit; font-weight: 600; transition: .15s; }
 .scratch-btn:hover { background: rgba(150, 150, 150, 0.1); color: var(--txt); }
 .scratch-btn.active { background: var(--bg); border-color: var(--line); color: var(--acc); }
+.scratch-colors { display: flex; gap: 6px; padding: 8px 12px; background: var(--panel2); border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
+.color-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line2); cursor: pointer; padding: 0; background: transparent; }
+.color-btn.active { border-color: var(--acc); transform: scale(1.12); }
+.color-btn[data-color="auto"] { background: conic-gradient(#5eead4, #22d3ee, #f87171, #fcd34d, #4ade80, #a78bfa, #5eead4); }
 .scratch-content { position: relative; }
 #drawCanvas { display: block; width: 100%; height: 220px; cursor: crosshair; background: var(--bg); }
 .scratch-textarea { display: none; width: 100%; height: 220px; background: var(--bg); border: none; color: var(--txt); padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; resize: vertical; outline: none; }
@@ -218,17 +195,32 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 
 <div class="app">
 <section id="s-home" class="screen active">
-  <div class="logo">матеша <span class="sub">(черепок)</span></div>
-  <p class="tagline">алгебра и геометрия — в виде игры</p>
+  <div class="logo">🧟 zombies <span class="sub">M=0,3gii</span></div>
+  <p class="tagline">
+    Чтоб мозги твои не съели,<br>
+    изучи за неделю<br>
+    все предметы тут, на сайте.<br>
+    Всё до сотых рассчитай —<br>
+    и зомбАм ты отвечай:<br>
+    <span class="tagline-punch">«Идите правила учите,<br>за мозгом позже заскочите»</span>
+  </p>
   <div class="wallet" id="wallet"></div>
   <div class="grid2">
     <button class="card" onclick="chooseSubject('alg')">
       <div class="ttl">Алгебра</div>
-      <div class="desc">Дроби, уравнения, корни, дискриминант, Виета</div>
+      <div class="desc">Дроби, уравнения, степени, дискриминант, Виета</div>
     </button>
     <button class="card" onclick="chooseSubject('geo')">
       <div class="ttl">Геометрия</div>
-      <div class="desc">Площади, стороны, фигуры</div>
+      <div class="desc">Площади, периметры, фигуры</div>
+    </button>
+    <button class="card" onclick="chooseSubject('rus')">
+      <div class="ttl">Русский язык</div>
+      <div class="desc">Орфография, ударения, пунктуация, 5–8 класс</div>
+    </button>
+    <button class="card" onclick="chooseSubject('phys')">
+      <div class="ttl">Физика</div>
+      <div class="desc">Механика, теплота, электричество</div>
     </button>
   </div>
 </section>
@@ -314,6 +306,17 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
       </div>
       <button class="scratch-btn" onclick="clearScratchpad()">🗑️ Очистить</button>
     </div>
+    <div class="scratch-colors" id="scratchColors">
+      <button type="button" class="color-btn active" data-color="auto" onclick="setScratchColor(null)" title="Авто"></button>
+      <button type="button" class="color-btn" data-color="#5eead4" onclick="setScratchColor('#5eead4')" style="background:#5eead4"></button>
+      <button type="button" class="color-btn" data-color="#22d3ee" onclick="setScratchColor('#22d3ee')" style="background:#22d3ee"></button>
+      <button type="button" class="color-btn" data-color="#4ade80" onclick="setScratchColor('#4ade80')" style="background:#4ade80"></button>
+      <button type="button" class="color-btn" data-color="#fcd34d" onclick="setScratchColor('#fcd34d')" style="background:#fcd34d"></button>
+      <button type="button" class="color-btn" data-color="#f87171" onclick="setScratchColor('#f87171')" style="background:#f87171"></button>
+      <button type="button" class="color-btn" data-color="#a78bfa" onclick="setScratchColor('#a78bfa')" style="background:#a78bfa"></button>
+      <button type="button" class="color-btn" data-color="#ffffff" onclick="setScratchColor('#ffffff')" style="background:#ffffff"></button>
+      <button type="button" class="color-btn" data-color="#111827" onclick="setScratchColor('#111827')" style="background:#111827"></button>
+    </div>
     <div class="scratch-content">
       <canvas id="drawCanvas"></canvas>
       <textarea id="textCanvas" class="scratch-textarea" placeholder="Пиши здесь вычисления..."></textarea>
@@ -348,7 +351,6 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 /* ================= ЗВУКИ ================= */
 let soundEnabled = true;
 let audioCtx;
-
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -361,7 +363,6 @@ function playSound(type, streak) {
     const gain = audioCtx.createGain();
     osc.connect(gain); gain.connect(audioCtx.destination);
     const t = audioCtx.currentTime;
-    
     if (type === 'click') {
       osc.frequency.setValueAtTime(400, t);
       gain.gain.setValueAtTime(0.05, t);
@@ -415,6 +416,10 @@ function fmt(n){
   if(Number.isInteger(n)) return String(n);
   return (Math.round(n*100)/100).toString().replace('.',',');
 }
+function formatVal(v){ return typeof v === 'string' ? v : fmt(v); }
+function normalizeStr(s){
+  return String(s).trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
+}
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function parseAns(s){
   return parseFloat(String(s).replace(/,/g, '.').replace(/[−–—]/g, '-').replace(/\s/g, ''));
@@ -435,39 +440,32 @@ function fmtPair(pair){ return 'x₁=' + fmt(pair[0]) + ', x₂=' + fmt(pair[1])
 
 /* ================= МАТЕМАТИЧЕСКАЯ КЛАВИАТУРА ================= */
 let activeMathInput = null;
-
 document.addEventListener('focusin', (e) => {
   if (e.target.classList.contains('answerInput') || e.target.id === 'textCanvas') {
     activeMathInput = e.target;
   }
 });
-
 function insertMath(char) {
   let target = activeMathInput;
   if (!target || target.disabled) {
     target = document.querySelector('.answerInput:not([disabled])') || el('textCanvas');
   }
   if (!target) return;
-
   const startPos = target.selectionStart || 0;
   const endPos = target.selectionEnd || 0;
   const text = target.value;
-
   target.value = text.substring(0, startPos) + char + text.substring(endPos, text.length);
   target.selectionStart = target.selectionEnd = startPos + char.length;
   target.focus();
 }
-
 function handleMathBackspace() {
   let target = activeMathInput;
   if (!target || target.disabled) {
     target = document.querySelector('.answerInput:not([disabled])') || el('textCanvas');
   }
   if (!target) return;
-
   const startPos = target.selectionStart || 0;
   const endPos = target.selectionEnd || 0;
-
   if (startPos === endPos && startPos > 0) {
     target.value = target.value.substring(0, startPos - 1) + target.value.substring(startPos);
     target.selectionStart = target.selectionEnd = startPos - 1;
@@ -477,7 +475,6 @@ function handleMathBackspace() {
   }
   target.focus();
 }
-
 function clearMathInput() {
   let target = activeMathInput;
   if (!target || target.disabled) {
@@ -487,7 +484,6 @@ function clearMathInput() {
   target.value = '';
   target.focus();
 }
-
 function getMathKeyboardHTML() {
   return `
     <div class="math-keyboard">
@@ -527,28 +523,24 @@ function getMathKeyboardHTML() {
   `;
 }
 
-/* ================= ОТРИСОВКА ГЕОМЕТРИИ ================= */
+/* ================= ГЕОМЕТРИЯ НА CANVAS ================= */
 function drawGeometry(canvasId, type, params) {
   const canvas = el(canvasId);
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const isLight = document.documentElement.classList.contains('light-theme');
   params = params || {};
-  
   const colorLine   = isLight ? '#0d9488' : '#5eead4';
   const colorText   = isLight ? '#111827' : '#e6e9ee';
   const colorAccent = isLight ? '#ef4444' : '#f87171';
-  
   canvas.width = 300; canvas.height = 200;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.lineWidth = 2; ctx.strokeStyle = colorLine; ctx.fillStyle = colorLine;
   ctx.font = '12px "JetBrains Mono", monospace';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  
   const W = canvas.width, H = canvas.height;
   const pad = 40;
   const drawW = W - pad*2, drawH = H - pad*2;
-  
   function rightAngleMark(x, y, size, dirX, dirY) {
     ctx.save();
     ctx.strokeStyle = colorAccent; ctx.lineWidth = 1.5;
@@ -556,7 +548,6 @@ function drawGeometry(canvasId, type, params) {
     ctx.moveTo(x + dirX*size, y); ctx.lineTo(x + dirX*size, y + dirY*size); ctx.lineTo(x, y + dirY*size);
     ctx.stroke(); ctx.restore();
   }
-  
   if (type === 'triangle' && params.base && params.height) {
     const base = params.base, height = params.height;
     const scale = Math.min(drawW/base, drawH/height) * 0.85;
@@ -565,19 +556,15 @@ function drawGeometry(canvasId, type, params) {
     const baseY = (H + hPx)/2;
     const apexY = baseY - hPx;
     const baseL = cx - bPx/2, baseR = cx + bPx/2;
-    
     ctx.beginPath();
     ctx.moveTo(cx, apexY); ctx.lineTo(baseL, baseY); ctx.lineTo(baseR, baseY); ctx.closePath(); ctx.stroke();
-    
     ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
     ctx.beginPath(); ctx.moveTo(cx, apexY); ctx.lineTo(cx, baseY); ctx.stroke(); ctx.restore();
     rightAngleMark(cx, baseY, 8, 1, -1);
-    
     ctx.fillStyle = colorText; ctx.font = 'bold 12px "JetBrains Mono", monospace';
     ctx.fillText('A', cx, apexY - 12);
     ctx.fillText('B', baseL - 12, baseY + 12);
     ctx.fillText('C', baseR + 12, baseY + 12);
-    
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillStyle = colorLine; ctx.fillText('a = ' + base, cx, baseY + 16);
     ctx.fillStyle = colorAccent; ctx.fillText('h = ' + height, cx + 34, (apexY + baseY)/2);
@@ -589,11 +576,9 @@ function drawGeometry(canvasId, type, params) {
     const x = (W - wPx)/2, y = (H - hPx)/2;
     ctx.strokeRect(x, y, wPx, hPx);
     rightAngleMark(x, y + hPx, 10, 1, -1);
-    
     ctx.fillStyle = colorText; ctx.font = 'bold 12px "JetBrains Mono", monospace';
     ctx.fillText('A', x - 8, y - 6); ctx.fillText('B', x + wPx + 8, y - 6);
     ctx.fillText('C', x + wPx + 8, y + hPx + 8); ctx.fillText('D', x - 8, y + hPx + 8);
-    
     ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = colorLine;
     ctx.fillText(a, x + wPx/2, y - 10);
     ctx.fillText(b, x - 16, y + hPx/2);
@@ -604,11 +589,9 @@ function drawGeometry(canvasId, type, params) {
     const x = (W - sidePx)/2, y = (H - sidePx)/2;
     ctx.strokeRect(x, y, sidePx, sidePx);
     rightAngleMark(x, y + sidePx, 10, 1, -1);
-    
     ctx.fillStyle = colorText; ctx.font = 'bold 12px "JetBrains Mono", monospace';
     ctx.fillText('A', x - 8, y - 6); ctx.fillText('B', x + sidePx + 8, y - 6);
     ctx.fillText('C', x + sidePx + 8, y + sidePx + 8); ctx.fillText('D', x - 8, y + sidePx + 8);
-    
     ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = colorLine;
     ctx.fillText('a = ' + a, x + sidePx/2, y - 12);
   }
@@ -621,11 +604,9 @@ function drawGeometry(canvasId, type, params) {
     ctx.beginPath();
     ctx.moveTo(x + slant, y); ctx.lineTo(x + slant + bPx, y);
     ctx.lineTo(x + bPx, y + hPx); ctx.lineTo(x, y + hPx); ctx.closePath(); ctx.stroke();
-    
     ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
     ctx.beginPath(); ctx.moveTo(x + slant, y); ctx.lineTo(x + slant, y + hPx); ctx.stroke(); ctx.restore();
     rightAngleMark(x + slant, y + hPx, 8, 1, -1);
-    
     ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillText('a = ' + a, x + slant + bPx/2, y + hPx + 14);
     ctx.fillStyle = colorAccent; ctx.fillText('h = ' + h, x + slant + 26, y + hPx/2);
@@ -639,10 +620,8 @@ function drawGeometry(canvasId, type, params) {
     ctx.beginPath();
     ctx.moveTo(cx - bPx/2, topY); ctx.lineTo(cx + bPx/2, topY);
     ctx.lineTo(cx + aPx/2, botY); ctx.lineTo(cx - aPx/2, botY); ctx.closePath(); ctx.stroke();
-    
     ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
     ctx.beginPath(); ctx.moveTo(cx + bPx/2, topY); ctx.lineTo(cx + bPx/2, botY); ctx.stroke(); ctx.restore();
-    
     ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillText('a = ' + a, cx, botY + 14);
     ctx.fillText('b = ' + b, cx, topY - 8);
@@ -656,44 +635,22 @@ function drawGeometry(canvasId, type, params) {
     ctx.beginPath();
     ctx.moveTo(cx, cy - d2Px/2); ctx.lineTo(cx + d1Px/2, cy);
     ctx.lineTo(cx, cy + d2Px/2); ctx.lineTo(cx - d1Px/2, cy); ctx.closePath(); ctx.stroke();
-    
     ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = colorAccent;
     ctx.beginPath();
     ctx.moveTo(cx - d1Px/2, cy); ctx.lineTo(cx + d1Px/2, cy);
     ctx.moveTo(cx, cy - d2Px/2); ctx.lineTo(cx, cy + d2Px/2);
     ctx.stroke(); ctx.restore();
-    
     ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillText('d₁ = ' + d1, cx, cy + d2Px/2 + 14);
     ctx.fillText('d₂ = ' + d2, cx + d1Px/2 + 30, cy);
   }
-  else if (type === 'pythagoras') {
-    const a = params.a || 3, b = params.b || 4;
-    const scale = Math.min(drawW/(a+b*0.3), drawH/b) * 0.7;
-    const aPx = a*scale, bPx = b*scale;
-    const x = (W - aPx)/2 - 10, y = (H - bPx)/2 + 10;
-    
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x, y + bPx);
-    ctx.lineTo(x + aPx, y + bPx);
-    ctx.closePath();
-    ctx.stroke();
-    rightAngleMark(x, y + bPx, 10, 1, -1);
-    
-    ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillText('a = ' + a, x - 16, y + bPx/2);
-    ctx.fillText('b = ' + b, x + aPx/2, y + bPx + 14);
-    ctx.fillStyle = colorAccent;
-    ctx.fillText('c = ?', x + aPx/2 + 20, y + bPx/2 - 10);
-  }
-  
   canvas.style.display = 'block';
 }
 
 /* ================= ЧЕРНОВИК ================= */
 let canvas, ctx;
 let isDrawing = false, currentTool = 'pen', shiftPressed = false, lastX = 0, lastY = 0;
+let scratchColor = null;
 
 function initCanvas() {
   canvas = el('drawCanvas');
@@ -712,7 +669,6 @@ function initCanvas() {
   };
   window.addEventListener('resize', resizeCanvas);
   setTimeout(resizeCanvas, 100);
-
   canvas.addEventListener('mousedown', startDrawing);
   canvas.addEventListener('mousemove', draw);
   canvas.addEventListener('mouseup', stopDrawing);
@@ -720,22 +676,28 @@ function initCanvas() {
   canvas.addEventListener('touchstart', (e)=>{ e.preventDefault(); const t=e.touches[0]; startDrawing({clientX:t.clientX, clientY:t.clientY}); });
   canvas.addEventListener('touchmove', (e)=>{ e.preventDefault(); const t=e.touches[0]; draw({clientX:t.clientX, clientY:t.clientY}); });
   canvas.addEventListener('touchend', stopDrawing);
-
   window.addEventListener('keydown', e => { if (e.key === 'Shift') shiftPressed = true; });
   window.addEventListener('keyup', e => { if (e.key === 'Shift') shiftPressed = false; });
 }
-
 function updatePenStyle() {
   if (!ctx) return;
   const isLight = document.documentElement.classList.contains('light-theme');
   if (currentTool === 'pen') {
     ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = isLight ? '#0d9488' : '#5eead4';
+    ctx.strokeStyle = scratchColor || (isLight ? '#0d9488' : '#5eead4');
     ctx.lineWidth = 2;
   } else {
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineWidth = 15;
   }
+}
+function setScratchColor(c) {
+  scratchColor = c;
+  document.querySelectorAll('.color-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.color === (c || 'auto'));
+  });
+  updatePenStyle();
+  el('textCanvas').style.color = c || '';
 }
 function startDrawing(e) {
   if (el('drawCanvas').style.display === 'none') return;
@@ -817,231 +779,355 @@ const state = {
   lives:3, timer:null, timeLeft:0, answered:false, currentOpts:[],
   mistakes:[]
 };
+const SUBJ_NAMES = { alg:'Алгебра', geo:'Геометрия', rus:'Русский язык', phys:'Физика' };
 
 /* ================= БАНК ЗАДАЧ ================= */
 const GEN = [
+/* ---------- АЛГЕБРА ---------- */
 {id:'lin', sub:'alg', topic:'Линейные уравнения', grades:[5,6,7,8], hint:'Перенеси число без x в правую часть (поменяв знак) и раздели обе части на коэффициент перед x.',
  gen(d){
-   let a=rnd(2,5), x=rnd(1,9), b=rnd(1,15);
-   if(d===1){ a=rnd(2,9); x=pick([-9,-5,-3,-1,1,3,5,9]); b=rnd(-15,15); }
-   if(d===2){ a=rnd(3,12); x=rnd(-15,15); b=rnd(-30,30); }
+   let a = d===0 ? rnd(3,9) : d===1 ? rnd(2,12) : rnd(3,15);
+   let x = d===0 ? rnd(2,12) : d===1 ? pick([-9,-5,-3,-1,1,3,5,9]) : rnd(-15,15);
+   let b = d===0 ? rnd(-20,30) : d===1 ? rnd(-25,25) : rnd(-40,40);
    return { q:`${a}x ${sgn(b)} = ${a*x+b}`, a:x, sol:`${a}x = ${a*x+b} ${sgn(-b)}\n${a}x = ${a*x}\nx = ${x}` };
+ }},
+{id:'lin2', sub:'alg', topic:'Уравнения со скобками', grades:[6,7,8], hint:'Раскрой скобки или перенеси слагаемые с x в одну сторону, числа — в другую.',
+ gen(d){
+   if(rnd(0,1)===0){
+     const a = rnd(2,5), b = rnd(-5,5), x = rnd(-5,8), c = a*(x+b);
+     return { q:`${a}(x ${sgn(b)}) = ${c}`, a:x, sol:`${a}x ${sgn(a*b)} = ${c}\n${a}x = ${c} ${sgn(-a*b)}\n${a}x = ${a*x}\nx = ${x}` };
+   } else {
+     const a = rnd(3,7), cc = rnd(1,a-1), x = rnd(-6,6), b = rnd(-10,10), d = (a-cc)*x + b;
+     return { q:`${a}x ${sgn(b)} = ${cc}x ${sgn(d)}`, a:x, sol:`${a-cc}x = ${d} ${sgn(-b)}\n${a-cc}x = ${d-b}\nx = ${x}` };
+   }
  }},
 {id:'percent', sub:'alg', topic:'Проценты', grades:[5,6,7,8], hint:'Переведи проценты в дробь (раздели на 100) и умножь на число.',
  gen(d){
-   let p=pick([10,20,25,50]), n=rnd(1,10)*100;
+   if(d>=1 && rnd(0,1)===0){
+     const price = rnd(2,20)*100, p = pick([5,10,15,20,25,30]);
+     const newPrice = price*(100-p)/100;
+     return { q:`Товар стоил ${price} руб. Скидка ${p}%.\nНайди новую цену.`, a:newPrice, sol:`${price} · (100 − ${p}) / 100 = ${newPrice}` };
+   }
+   let p=pick([10,20,25,50]), n=rnd(2,20)*50;
    if(d===1){ p=pick([5,15,30,40,60]); n=rnd(1,20)*50; }
    return { q:`Сколько составляет ${p}% от ${n}?`, a:p*n/100, sol:`${p}% = ${p/100}\n${n} · ${p/100} = ${p*n/100}` };
  }},
-{id:'ops', sub:'alg', topic:'Порядок действий', grades:[5,6,7,8], hint:'Сначала действия в скобках, потом умножение/деление, затем сложение/вычитание.',
+{id:'ops', sub:'alg', topic:'Порядок действий', grades:[5,6,7,8], hint:'Сначала скобки, потом умножение/деление, затем сложение/вычитание.',
  gen(d){
-   let a=rnd(2,9), b=rnd(2,9), c=rnd(2,9);
-   if(d===1) return { q:`(${a} + ${b}) · ${c}`, a:(a+b)*c, sol:`1) ${a} + ${b} = ${a+b}\n2) ${a+b} · ${c} = ${(a+b)*c}` };
-   return { q:`${a} + ${b} · ${c}`, a:a+b*c, sol:`1) ${b} · ${c} = ${b*c}\n2) ${a} + ${b*c} = ${a+b*c}` };
+   if(d===0){
+     const a=rnd(3,12), b=rnd(2,9), c=rnd(2,6), e=rnd(2,5);
+     return { q:`${a} + ${b} · ${c} − ${e}`, a:a+b*c-e, sol:`1) ${b} · ${c} = ${b*c}\n2) ${a} + ${b*c} = ${a+b*c}\n3) ${a+b*c} − ${e} = ${a+b*c-e}` };
+   } else if(d===1){
+     const a=rnd(2,8), b=rnd(2,8), c=rnd(2,6), e=rnd(2,5);
+     return { q:`(${a} + ${b}) · ${c} − ${e}`, a:(a+b)*c-e, sol:`1) ${a} + ${b} = ${a+b}\n2) ${a+b} · ${c} = ${(a+b)*c}\n3) ${(a+b)*c} − ${e} = ${(a+b)*c-e}` };
+   } else {
+     const a=rnd(2,9), b=rnd(2,9), c=rnd(2,9);
+     return { q:`${a} · (${b} + ${c}) − ${a*b}`, a:a*c, sol:`1) ${b} + ${c} = ${b+c}\n2) ${a} · ${b+c} = ${a*(b+c)}\n3) ${a*(b+c)} − ${a*b} = ${a*c}` };
+   }
+ }},
+{id:'word', sub:'alg', topic:'Текстовые задачи', grades:[5,6,7,8], hint:'Обозначь неизвестное за x, составь уравнение по условию и реши его.',
+ gen(d){
+   const type = rnd(0,3);
+   if(type===0){
+     const y = rnd(2,10), diff = rnd(1,8), x = y+diff, N = x+y;
+     return { q:`В двух ящиках вместе ${N} кг яблок.\nВ первом на ${diff} кг больше, чем во втором.\nСколько кг в первом ящике?`, a:x, sol:`Пусть во втором y кг, тогда в первом y + ${diff}.\ny + (y + ${diff}) = ${N}\n2y = ${N-diff}\ny = ${y}\nВ первом: ${y} + ${diff} = ${x} кг` };
+   } else if(type===1){
+     const a = rnd(2,6), price = rnd(15,60), p = rnd(30,100), S = a*price + p;
+     return { q:`За ${a} одинаковых тетрадей и пенал за ${p} руб.\nзаплатили ${S} руб.\nСколько стоит одна тетрадь?`, a:price, sol:`${a} тетрадей стоят ${S} − ${p} = ${S-p} руб.\nОдна тетрадь: ${S-p} / ${a} = ${price} руб.` };
+   } else if(type===2){
+     const a = rnd(3,12), b = rnd(3,12), P = 2*(a+b);
+     return { q:`Периметр прямоугольника равен ${P} см.\nОдна сторона равна ${a} см.\nНайди другую сторону.`, a:b, sol:`P = 2(a + b)\n${P} = 2(${a} + b)\n${P}/2 = ${a} + b\n${P/2} = ${a} + b\nb = ${b} см` };
+   } else {
+     const v = rnd(10,30), t = rnd(2,6), S = v*t;
+     return { q:`Турист прошёл ${S} км со скоростью ${v} км/ч.\nСколько времени он был в пути?`, a:t, sol:`t = S / v = ${S} / ${v} = ${t} ч` };
+   }
  }},
 {id:'pow', sub:'alg', topic:'Степени', grades:[7,8], hint:'Степень числа — это умножение числа самого на себя.',
- gen(d){ let b=rnd(2,6); return {q:`${b}${SUP[2]}`, a:b*b, sol:`${b} · ${b} = ${b*b}`}; }},
+ gen(d){ const b=rnd(2,6); return {q:`${b}${SUP[2]}`, a:b*b, sol:`${b} · ${b} = ${b*b}`}; }},
 {id:'powmul', sub:'alg', topic:'Свойства степеней', grades:[7,8], hint:'aᵐ · aⁿ = aᵐ⁺ⁿ',
  gen(d){
-   let base = pick([2,3]);
-   let m = rnd(2,3), n = rnd(2,3);
+   const base = pick([2,3]), m = rnd(2,3), n = rnd(2,3);
    return { q:`${base}${SUP[m]} · ${base}${SUP[n]}`, a: Math.pow(base, m+n), sol:`${base}${SUP[m]} · ${base}${SUP[n]} = ${base}${SUP[m+n]}\n${base}${SUP[m+n]} = ${Math.pow(base, m+n)}` };
  }},
-{id:'fracadd', sub:'alg', topic:'Дроби', grades:[5,6,7,8], hint:'При сложении дробей с одинаковыми знаменателями, складываем только числители.',
+{id:'fracadd', sub:'alg', topic:'Дроби', grades:[5,6,7,8], hint:'Одинаковые знаменатели — складывай числители.',
  gen(d){
-   let den = pick([5, 6, 8, 10]);
-   let n1 = rnd(1, den-2), n2 = rnd(1, den-n1-1);
-   let num = n1+n2;
+   const den = pick([5,6,8,10]), n1 = rnd(1,den-2), n2 = rnd(1,den-n1-1), num = n1+n2;
    return { q:`${n1}/${den} + ${n2}/${den}`, a: num/den, sol:`(${n1} + ${n2}) / ${den} = ${num}/${den} = ${fmt(num/den)}` };
  }},
 {id:'fracdiff', sub:'alg', topic:'Дроби', grades:[6,7,8], hint:'Приведи дроби к общему знаменателю (НОК), затем сложи числители.',
  gen(d){
    const combos = [[2,3],[3,4],[2,5],[3,5],[4,5],[2,4],[3,6],[4,6]];
-   const [d1, d2] = pick(combos);
-   const n1 = rnd(1, d1-1);
-   const n2 = rnd(1, d2-1);
-   const common = d1 * d2 / gcd(d1, d2);
-   const k1 = common/d1, k2 = common/d2;
-   const num = n1 * k1 + n2 * k2;
-   return {
-     q:`${n1}/${d1} + ${n2}/${d2}`,
-     a: num/common,
-     sol:`Общий знаменатель: ${common}\n${n1}/${d1} = ${n1*k1}/${common}\n${n2}/${d2} = ${n2*k2}/${common}\n(${n1*k1} + ${n2*k2})/${common} = ${num}/${common} = ${fmt(num/common)}`
-   };
+   const [d1,d2] = pick(combos);
+   const n1 = rnd(1,d1-1), n2 = rnd(1,d2-1);
+   const common = d1*d2/gcd(d1,d2), k1 = common/d1, k2 = common/d2, num = n1*k1 + n2*k2;
+   return { q:`${n1}/${d1} + ${n2}/${d2}`, a: num/common, sol:`Общий знаменатель: ${common}\n${n1}/${d1} = ${n1*k1}/${common}\n${n2}/${d2} = ${n2*k2}/${common}\n(${n1*k1} + ${n2*k2})/${common} = ${num}/${common} = ${fmt(num/common)}` };
  }},
 {id:'fsum', sub:'alg', topic:'Формулы сокращ. умножения', grades:[7,8], hint:'(a+b)² = a²+2ab+b², a²-b² = (a-b)(a+b).',
  gen(d){
-   let a=rnd(2,4)*10, b=rnd(1,4);
+   const a=rnd(2,4)*10, b=rnd(1,4);
    return { q:`(${a} − ${b})${SUP[2]}`, a:(a-b)**2, sol:`${a}² − 2·${a}·${b} + ${b}² = ${(a-b)**2}` };
  }},
-{id:'sqdiff', sub:'alg', topic:'Разность квадратов', grades:[7,8], hint:'a² − b² = (a − b)(a + b). Можно считать в уме.',
+{id:'sqdiff', sub:'alg', topic:'Разность квадратов', grades:[7,8], hint:'a² − b² = (a − b)(a + b).',
  gen(d){
-   let a = rnd(10, 30), b = rnd(2, 9);
-   return {
-     q:`${a}² − ${b}²`,
-     a: a*a - b*b,
-     sol:`${a}² − ${b}² = (${a} − ${b})(${a} + ${b}) = ${a-b} · ${a+b} = ${a*a-b*b}`
-   };
+   const a = rnd(10,30), b = rnd(2,9);
+   return { q:`${a}² − ${b}²`, a:a*a-b*b, sol:`${a}² − ${b}² = (${a} − ${b})(${a} + ${b}) = ${a-b} · ${a+b} = ${a*a-b*b}` };
  }},
 {id:'linfunc', sub:'alg', topic:'Линейная функция', grades:[7,8], hint:'Подставь x в формулу y = kx + b.',
  gen(d){
-   let k = rnd(-4,4) || 2, b = rnd(-5,5) || 3, x = rnd(-3,3) || 1;
-   const y = k*x + b;
-   return {
-     q:`Функция: y = ${k}x ${sgn(b)}\nНайди y, если x = ${x}`,
-     a: y,
-     sol:`y = ${k} · ${x} ${sgn(b)} = ${k*x} ${sgn(b)} = ${y}`
-   };
+   const k = rnd(-4,4)||2, b = rnd(-5,5)||3, x = rnd(-3,3)||1, y = k*x+b;
+   return { q:`Функция: y = ${k}x ${sgn(b)}\nНайди y, если x = ${x}`, a:y, sol:`y = ${k} · ${x} ${sgn(b)} = ${k*x} ${sgn(b)} = ${y}` };
  }},
 {id:'sqrtp', sub:'alg', topic:'Квадратные корни', grades:[8], hint:'Корень из квадрата числа равен самому числу.',
- gen(d){ let n=rnd(2,15); return {q:`√${n*n}`, a:n, sol:`√${n*n} = ${n} (так как ${n}² = ${n*n})`}; }},
-{id:'disc', sub:'alg', topic:'Дискриминант', grades:[8],
- hint:'D = b² − 4ac. Если D ≥ 0: x₁,₂ = (−b ± √D) / (2a).',
+ gen(d){ const n=rnd(2,15); return {q:`√${n*n}`, a:n, sol:`√${n*n} = ${n} (так как ${n}² = ${n*n})`}; }},
+{id:'disc', sub:'alg', topic:'Дискриминант', grades:[8], hint:'D = b² − 4ac. Если D ≥ 0: x₁,₂ = (−b ± √D) / (2a).',
  gen(d){
-   let a = d===2 ? pick([1,1,2,3]) : 1;
+   const a = d===2 ? pick([1,1,2,3]) : 1;
    const range = d===0 ? 4 : 6;
-   let x1 = rnd(-range, range); if(x1===0) x1 = 1;
-   let x2 = rnd(-range, range);
-   if(x2===x1) x2 = x1 + (x1 < range ? 1 : -1);
-   if(x2===0) x2 = 2;
-   const b = -a*(x1 + x2);
-   const c = a*x1*x2;
-   const D = b*b - 4*a*c;
-   return {
-     q: `Реши уравнение:\n${formatQuadratic(a,b,c)}\nНайди корни x₁ и x₂`,
-     ans: [x1, x2],
-     labels: ['x₁ =', 'x₂ ='],
-     sol: `D = ${b}² − 4·${a}·${c} = ${D}\nx₁,₂ = (${-b} ± √${D}) / ${2*a}\nx₁ = ${x1}, x₂ = ${x2}`
-   };
+   let x1 = rnd(-range,range); if(x1===0) x1=1;
+   let x2 = rnd(-range,range); if(x2===x1) x2=x1+(x1<range?1:-1); if(x2===0) x2=2;
+   const b = -a*(x1+x2), c = a*x1*x2, D = b*b - 4*a*c;
+   return { q:`Реши уравнение:\n${formatQuadratic(a,b,c)}\nНайди корни x₁ и x₂`, ans:[x1,x2], labels:['x₁ =','x₂ ='], sol:`D = ${b}² − 4·${a}·${c} = ${D}\nx₁,₂ = (${-b} ± √${D}) / ${2*a}\nx₁ = ${x1}, x₂ = ${x2}` };
  }},
-{id:'vieta', sub:'alg', topic:'Теорема Виета', grades:[8],
- hint:'Для ax² + bx + c = 0: x₁ + x₂ = −b/a, x₁ · x₂ = c/a.',
+{id:'vieta', sub:'alg', topic:'Теорема Виета', grades:[8], hint:'Для ax² + bx + c = 0: x₁ + x₂ = −b/a, x₁ · x₂ = c/a.',
  gen(d){
-   let a = 1;
-   const range = d===0 ? 4 : 6;
-   let x1 = rnd(-range, range); if(x1===0) x1 = 1;
-   let x2 = rnd(-range, range);
-   if(x2===x1) x2 = x1 + (x1 < range ? 1 : -1);
-   if(x2===0) x2 = 2;
-   const b = -a*(x1 + x2);
-   const c = a*x1*x2;
-   return {
-     q: `Дано уравнение:\n${formatQuadratic(a,b,c)}\n\nПо теореме Виета найди:\nx₁ + x₂   и   x₁ · x₂`,
-     ans: [x1 + x2, x1 * x2],
-     labels: ['x₁ + x₂ =', 'x₁ · x₂ ='],
-     sol: `x₁ + x₂ = −b/a = ${-b/a}\nx₁ · x₂ = c/a = ${c/a}`
-   };
+   const a = 1, range = d===0 ? 4 : 6;
+   let x1 = rnd(-range,range); if(x1===0) x1=1;
+   let x2 = rnd(-range,range); if(x2===x1) x2=x1+(x1<range?1:-1); if(x2===0) x2=2;
+   const b = -a*(x1+x2), c = a*x1*x2;
+   return { q:`Дано уравнение:\n${formatQuadratic(a,b,c)}\n\nПо теореме Виета найди:\nx₁ + x₂   и   x₁ · x₂`, ans:[x1+x2, x1*x2], labels:['x₁ + x₂ =','x₁ · x₂ ='], sol:`x₁ + x₂ = −b/a = ${-b/a}\nx₁ · x₂ = c/a = ${c/a}` };
  }},
-{id:'ineq', sub:'alg', topic:'Неравенства', grades:[8], hint:'Перенеси число без x в правую часть (поменяв знак), затем раздели обе части на коэффициент перед x.',
+{id:'ineq', sub:'alg', topic:'Неравенства', grades:[8], hint:'Перенеси число без x в правую часть, затем раздели на коэффициент перед x.',
  gen(d){
-   let a=rnd(2,4), x0=rnd(1,6), b=rnd(1,10);
-   return {
-     q:`Реши неравенство:\n${a}x ${sgn(b)} > ${a*x0+b}\n\nВведи граничное значение для x (то, что получается после x > ?)`,
-     a: x0,
-     sol: `${a}x > ${a*x0+b} ${sgn(-b)}\n${a}x > ${a*x0}\nx > ${x0}`
-   };
+   const a=rnd(2,4), x0=rnd(1,6), b=rnd(1,10);
+   return { q:`Реши неравенство:\n${a}x ${sgn(b)} > ${a*x0+b}\n\nВведи граничное значение для x (x > ?)`, a:x0, sol:`${a}x > ${a*x0+b} ${sgn(-b)}\n${a}x > ${a*x0}\nx > ${x0}` };
  }},
+
+/* ---------- ГЕОМЕТРИЯ (без Пифагора) ---------- */
 {id:'rect', sub:'geo', topic:'Прямоугольник', grades:[5,6,7,8], hint:'Площадь S = a · b. Периметр P = 2(a + b).',
  gen(d){
-   let a=rnd(3,9), b=rnd(3,9);
-   let isArea = rnd(0,1)===0;
-   let isMissing = d>0 && rnd(0,1)===0;
-   if (isMissing) {
-     let S = a*b;
-     return {
-       q:`Прямоугольник.\nПлощадь = ${S}\nСторона a = ${a}\nНайди сторону b.`,
-       a: b, draw: {type:'rect', params:{a:a, b:b}},
-       sol: `S = a · b\n${S} = ${a} · b\nb = ${S} / ${a} = ${b}`
-     };
-   }
-   return {
-     q:`Прямоугольник.\nСтороны: ${a} и ${b}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
-     a: isArea ? a*b : 2*(a+b), draw: {type:'rect', params:{a:a, b:b}},
-     sol: isArea ? `S = ${a} · ${b} = ${a*b}` : `P = 2·(${a} + ${b}) = 2·${a+b} = ${2*(a+b)}`
-   };
+   const a=rnd(3,9), b=rnd(3,9), isArea = rnd(0,1)===0, isMissing = d>0 && rnd(0,1)===0;
+   if(isMissing){ const S=a*b; return { q:`Прямоугольник.\nПлощадь = ${S}\nСторона a = ${a}\nНайди сторону b.`, a:b, draw:{type:'rect',params:{a:a,b:b}}, sol:`S = a · b\n${S} = ${a} · b\nb = ${S} / ${a} = ${b}` }; }
+   return { q:`Прямоугольник.\nСтороны: ${a} и ${b}\n${isArea?'Найди площадь.':'Найди периметр.'}`, a:isArea?a*b:2*(a+b), draw:{type:'rect',params:{a:a,b:b}}, sol:isArea?`S = ${a} · ${b} = ${a*b}`:`P = 2·(${a} + ${b}) = ${2*(a+b)}` };
  }},
 {id:'sq', sub:'geo', topic:'Квадрат', grades:[5,6,7,8], hint:'Площадь S = a². Периметр P = 4a.',
  gen(d){
-   let a=rnd(3,9);
-   const isArea = rnd(0,1)===0;
-   return {
-     q:`Квадрат.\nСторона = ${a}\n${isArea ? 'Найди площадь.' : 'Найди периметр.'}`,
-     a: isArea ? a*a : 4*a, draw: {type:'sq', params:{a:a}},
-     sol: isArea ? `S = ${a}² = ${a*a}` : `P = 4·${a} = ${4*a}`
-   };
+   const a=rnd(3,9), isArea = rnd(0,1)===0;
+   return { q:`Квадрат.\nСторона = ${a}\n${isArea?'Найди площадь.':'Найди периметр.'}`, a:isArea?a*a:4*a, draw:{type:'sq',params:{a:a}}, sol:isArea?`S = ${a}² = ${a*a}`:`P = 4·${a} = ${4*a}` };
  }},
 {id:'tri_area', sub:'geo', topic:'Площадь треугольника', grades:[5,6,7,8], hint:'S = ½ · a · h.',
  gen(d){
-   let h=rnd(2,6), a=2*rnd(2,6);
-   let isMissing = d>0 && rnd(0,1)===0;
-   if (isMissing) {
-     let S = a*h/2;
-     return {
-       q:`Треугольник.\nПлощадь = ${S}\nОснование = ${a}\nНайди высоту.`,
-       a: h, draw: {type:'triangle', params:{base:a, height:h}},
-       sol: `S = ½ · a · h\n${S} = ½ · ${a} · h\nh = (2·${S}) / ${a} = ${h}`
-     };
-   }
-   return {
-     q:`Треугольник.\nОснование = ${a}\nВысота = ${h}\nНайди площадь.`,
-     a: a*h/2, draw: {type:'triangle', params:{base:a, height:h}},
-     sol: `S = ½ · ${a} · ${h} = ${a*h/2}`
-   };
+   const h=rnd(2,6), a=2*rnd(2,6), isMissing = d>0 && rnd(0,1)===0;
+   if(isMissing){ const S=a*h/2; return { q:`Треугольник.\nПлощадь = ${S}\nОснование = ${a}\nНайди высоту.`, a:h, draw:{type:'triangle',params:{base:a,height:h}}, sol:`S = ½ · a · h\n${S} = ½ · ${a} · h\nh = (2·${S}) / ${a} = ${h}` }; }
+   return { q:`Треугольник.\nОснование = ${a}\nВысота = ${h}\nНайди площадь.`, a:a*h/2, draw:{type:'triangle',params:{base:a,height:h}}, sol:`S = ½ · ${a} · ${h} = ${a*h/2}` };
  }},
 {id:'tri_perim', sub:'geo', topic:'Периметр треугольника', grades:[5,6,7,8], hint:'P = a + b + c.',
  gen(d){
-   let a = rnd(3, 9), b = rnd(3, 9);
-   let c = rnd(Math.abs(a-b)+1, a+b-1);
-   return {
-     q:`Треугольник.\nСтороны: ${a}, ${b}, ${c}\nНайди периметр.`,
-     a: a+b+c,
-     sol: `P = ${a} + ${b} + ${c} = ${a+b+c}`
-   };
- }},
-{id:'pythagoras', sub:'geo', topic:'Теорема Пифагора', grades:[8], hint:'c² = a² + b², где c — гипотенуза, a и b — катеты.',
- gen(d){
-   const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[10,24,26]];
-   const t = pick(triples);
-   const [a, b, c] = t;
-   if (rnd(0,1) === 0) {
-     return {
-       q:`Прямоугольный треугольник.\nКатеты: ${a} и ${b}\nНайди гипотенузу c.`,
-       a: c, draw: {type:'pythagoras', params:{a:a, b:b}},
-       sol: `c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}\nc = √${c*c} = ${c}`
-     };
-   }
-   return {
-     q:`Прямоугольный треугольник.\nГипотенуза c = ${c}\nКатет a = ${a}\nНайди второй катет b.`,
-     a: b, draw: {type:'pythagoras', params:{a:a, b:b}},
-     sol: `a² + b² = c²\n${a}² + b² = ${c}²\nb² = ${c*c} − ${a*a} = ${b*b}\nb = ${b}`
-   };
+   const a=rnd(3,9), b=rnd(3,9), c=rnd(Math.abs(a-b)+1,a+b-1);
+   return { q:`Треугольник.\nСтороны: ${a}, ${b}, ${c}\nНайди периметр.`, a:a+b+c, sol:`P = ${a} + ${b} + ${c} = ${a+b+c}` };
  }},
 {id:'parallelogram', sub:'geo', topic:'Параллелограмм', grades:[8], hint:'Площадь S = a · h.',
- gen(d){
-   let a = rnd(4, 12), h = rnd(3, 8);
-   return {
-     q:`Параллелограмм.\nСторона a = ${a}\nВысота h = ${h}\nНайди площадь.`,
-     a: a*h, draw: {type:'parallelogram', params:{a:a, h:h}},
-     sol: `S = ${a} · ${h} = ${a*h}`
-   };
- }},
+ gen(d){ const a=rnd(4,12), h=rnd(3,8); return { q:`Параллелограмм.\nСторона a = ${a}\nВысота h = ${h}\nНайди площадь.`, a:a*h, draw:{type:'parallelogram',params:{a:a,h:h}}, sol:`S = ${a} · ${h} = ${a*h}` }; }},
 {id:'trapezoid', sub:'geo', topic:'Трапеция', grades:[8], hint:'S = (a + b)/2 · h.',
- gen(d){
-   let a = 2*rnd(2,6), b = 2*rnd(2,6), h = rnd(3,7);
-   return {
-     q:`Трапеция.\nОснования: ${a} и ${b}\nВысота: ${h}\nНайди площадь.`,
-     a: (a+b)/2*h, draw: {type:'trapezoid', params:{a:a, b:b, h:h}},
-     sol: `S = (${a} + ${b})/2 · ${h} = ${a+b}/2 · ${h} = ${(a+b)/2*h}`
-   };
- }},
+ gen(d){ const a=2*rnd(2,6), b=2*rnd(2,6), h=rnd(3,7); return { q:`Трапеция.\nОснования: ${a} и ${b}\nВысота: ${h}\nНайди площадь.`, a:(a+b)/2*h, draw:{type:'trapezoid',params:{a:a,b:b,h:h}}, sol:`S = (${a} + ${b})/2 · ${h} = ${(a+b)/2*h}` }; }},
 {id:'rhombus', sub:'geo', topic:'Ромб', grades:[8], hint:'S = (d₁ · d₂) / 2.',
+ gen(d){ const d1=2*rnd(2,6), d2=2*rnd(2,6); return { q:`Ромб.\nДиагонали: ${d1} и ${d2}\nНайди площадь.`, a:d1*d2/2, draw:{type:'rhombus',params:{d1:d1,d2:d2}}, sol:`S = (${d1} · ${d2})/2 = ${d1*d2/2}` }; }},
+
+/* ---------- РУССКИЙ 5-7 ---------- */
+{id:'rus_root', sub:'rus', topic:'Безударные гласные', grades:[5,6,7], hint:'Подбери проверочное слово, чтобы гласная стала ударной.',
  gen(d){
-   let d1 = 2*rnd(2,6), d2 = 2*rnd(2,6);
-   return {
-     q:`Ромб.\nДиагонали: ${d1} и ${d2}\nНайди площадь.`,
-     a: d1*d2/2, draw: {type:'rhombus', params:{d1:d1, d2:d2}},
-     sol: `S = (${d1} · ${d2})/2 = ${d1*d2}/2 = ${d1*d2/2}`
-   };
+   const data=[['пр_красный','о','прекрасный','прекра́сен'],['л_сной','е','лесной','лес'],['в_да','о','вода','во́ды'],['гр_бы','и','грибы','гриб'],['с_сна','о','сосна','со́сны'],['з_лёный','е','зелёный','зе́лень'],['т_шина','и','тишина','ти́шь'],['м_ря','о','моря','мо́ре']];
+   const [word,correct,full,check]=pick(data);
+   const wrongs=shuffle(['а','о','е','и','я'].filter(x=>x!==correct)).slice(0,3);
+   return { q:`Вставь пропущенную букву:\n«${word}»`, a:correct, choices:shuffle([correct,...wrongs]), sol:`${full} — проверочное слово «${check}»` };
+ }},
+{id:'rus_zc', sub:'rus', topic:'Приставки на З/С', grades:[5,6,7], hint:'Перед глухими — С, перед звонкими — З.',
+ gen(d){
+   const data=[['бе...шумный','с','бесшумный (ш — глухая)'],['ра...бить','з','разбить (б — звонкая)'],['и...писать','с','исписать (п — глухая)'],['во...петь','с','воспеть (п — глухая)'],['бе...граничный','з','безграничный (г — звонкая)'],['ра...свет','с','рассвет (с — глухая, удвоение)'],['и...дать','з','издать (д — звонкая)'],['бе...полезный','с','бесполезный (п — глухая)']];
+   const [word,correct,full]=pick(data);
+   return { q:`Вставь букву на месте пропуска:\n«${word}»`, a:correct, choices:['з','с','сс','зз'], sol:full };
+ }},
+{id:'rus_tsya', sub:'rus', topic:'-ТСЯ и -ТЬСЯ', grades:[5,6,7], hint:'«что делать?» — ТЬСЯ, «что делает/делают?» — ТСЯ.',
+ gen(d){
+   const data=[['Он учит... в школе','тся','что делает? — учится'],['Надо учит...ся','ться','что делать? — учиться'],['Он не боит... темноты','тся','что делает? — боится'],['Не надо боят...ся','ться','что делать? — бояться'],['Ему нравит... здесь','тся','что делает? — нравится'],['Будет нравит...ся','ться','что делать? — нравиться'],['Они готовят... к рейду','тся','что делают? — готовятся'],['Пора готовит...ся','ться','что делать? — готовиться']];
+   const [phrase,correct,sol]=pick(data);
+   return { q:`Что пишется на месте пропуска?\n«${phrase}»`, a:correct, choices:['тся','ться','тца','тьца'], sol };
+ }},
+{id:'rus_nn', sub:'rus', topic:'Н и НН', grades:[6,7], hint:'-ан-/-ян-/-ин- → Н; -онн-/-енн- → НН.',
+ gen(d){
+   const data=[['кожа...ый','н','кожаный (-ан-)'],['стекля...ый','нн','стеклянный (исключение)'],['деревя...ый','нн','деревянный (исключение)'],['оловя...ый','нн','оловянный (исключение)'],['серебря...ый','н','серебряный (-ян-)'],['глиня...ый','н','глиняный (-ян-)'],['соломе...ый','нн','соломенный (-енн-)'],['клюкве...ый','нн','клюквенный (-енн-)'],['ветре...ый','н','ветреный (исключение)']];
+   const [word,correct,sol]=pick(data);
+   return { q:`Сколько Н пишется в слове?\n«${word}»`, a:correct, choices:['н','нн'], sol };
+ }},
+{id:'rus_udar', sub:'rus', topic:'Ударения', grades:[5,6,7], hint:'Запоминай правильное ударение в словах-ловушках.',
+ gen(d){
+   const pairs=[['звонИт','звОнит'],['тОрты','тортЫ'],['бАнты','бантЫ'],['крАны','кранЫ'],['дОговор','договОр'],['каталОг','катАлог'],['алфавИт','алфАвит'],['щавЕль','щАвель'],['срЕдства','средствА'],['красИвее','красивЕе']];
+   const [correct,wrong]=pick(pairs);
+   const allWrongs=[...new Set(pairs.map(p=>p[1]).filter(w=>w!==wrong&&w!==correct))];
+   return { q:`Выбери слово с правильным ударением:`, a:correct, choices:shuffle([correct,wrong,...shuffle(allWrongs).slice(0,2)]), sol:`Правильно: ${correct} (не ${wrong})` };
+ }},
+{id:'rus_punct', sub:'rus', topic:'Пунктуация', grades:[6,7], hint:'Однородные с одиночным И — без запятой. Две основы — запятая.',
+ gen(d){
+   const data=[['Он пришёл _ и сел отдыхать.','нет','Однородные сказуемые с одиночным И — запятая не нужна.'],['Солнце село _ и стало темно.','да','Две основы — нужна запятая.'],['Ветер дул _ и срывал листья.','нет','Однородные сказуемые — запятая не нужна.'],['Ветер дул _ и листья падали.','да','Две основы — нужна запятая.'],['Мама попросила _ чтобы я помыл посуду.','да','СПП с союзом «чтобы» — нужна запятая.'],['Он сказал _ что придёт.','да','СПП с союзом «что» — нужна запятая.'],['Мы увидели _ как всходит солнце.','да','СПП с союзом «как» — нужна запятая.'],['Когда стемнело _ мы зажгли костёр.','да','Придаточное времени — нужна запятая.']];
+   const [sentence,correct,sol]=pick(data);
+   return { q:`Нужна ли запятая на месте пропуска?\n«${sentence}»`, a:correct, choices:['да','нет'], sol };
+ }},
+{id:'rus_part', sub:'rus', topic:'Части речи', grades:[5,6,7], hint:'Задай вопрос к слову: кто? что? какой? что делать? где/как?',
+ gen(d){
+   const data=[['быстро','наречие'],['пять','числительное'],['он','местоимение'],['бежать','глагол'],['красный','прилагательное'],['дом','существительное'],['но','союз'],['из-за','предлог'],['ах','междометие'],['читающий','причастие'],['читая','деепричастие']];
+   const [word,correct]=pick(data);
+   const allCats=[...new Set(data.map(x=>x[1]))];
+   const wrongs=allCats.filter(c=>c!==correct);
+   return { q:`Определи часть речи слова «${word}»:`, a:correct, choices:shuffle([correct,...shuffle(wrongs).slice(0,3)]), sol:`«${word}» — ${correct}` };
+ }},
+{id:'rus_soft', sub:'rus', topic:'Ь после шипящих', grades:[5,6,7], hint:'Сущ. ж.р. — с Ь, м.р. — без. В глаголах Ь есть всегда.',
+ gen(d){
+   const data=[['мыш_','да','мышь (сущ. ж.р.)'],['врач_','нет','врач (сущ. м.р.)'],['ноч_','да','ночь (сущ. ж.р.)'],['мяч_','нет','мяч (сущ. м.р.)'],['печ_','да','печь (сущ. ж.р.)'],['ключ_','нет','ключ (сущ. м.р.)'],['рисуеш_','да','рисуешь (глагол 2 л.)'],['береч_','да','беречь (глагол)'],['доч_','да','дочь (сущ. ж.р.)'],['товарищ_','нет','товарищ (сущ. м.р.)'],['тиш_','да','тишь (сущ. ж.р.)'],['много туч_','нет','туч (род. п. мн. ч.)']];
+   const [word,correct,sol]=pick(data);
+   return { q:`Нужен ли мягкий знак на конце?\n«${word}»`, a:correct, choices:['да','нет'], sol };
+ }},
+
+/* ---------- РУССКИЙ 8 ---------- */
+{id:'rus_pred', sub:'rus', topic:'ПГС · СГС · СИС', grades:[8], hint:'ПГС — один глагол; СГС — вспомогательный + инфинитив; СИС — связка + именная часть.',
+ gen(d){
+   const data=[['Он читает книгу.','ПГС','ПГС: глагол в личной форме — читает.'],['Он начал читать книгу.','СГС','СГС: начал + читать (вспомогательный + инфинитив).'],['Он был учителем.','СИС','СИС: был + учителем (связка + именная часть).'],['День был солнечный.','СИС','СИС: был + солнечный.'],['Я хочу стать врачом.','СГС','СГС: хочу + стать.'],['Мы будем строить дом.','СГС','СГС: будем + строить.'],['Она улыбалась.','ПГС','ПГС: улыбалась.'],['Книга прочитана.','СИС','СИС: краткое причастие — именная часть.']];
+   const [sent,correct,sol]=pick(data);
+   return { q:`Определи тип сказуемого:\n«${sent}»`, a:correct, choices:['ПГС','СГС','СИС'], sol };
+ }},
+{id:'rus_verbforms', sub:'rus', topic:'Глагол и его формы', grades:[8], hint:'Наклонения: изъявительное (действие реально), повелительное (приказ), условное (с «бы»).',
+ gen(d){
+   const data=[
+     ['Определи форму глагола «читал»','изъявительное наклонение',['изъявительное наклонение','повелительное наклонение','условное наклонение','инфинитив'],'«читал» — изъявительное наклонение, прошедшее время.'],
+     ['Определи форму глагола «читай»','повелительное наклонение',['изъявительное наклонение','повелительное наклонение','условное наклонение','инфинитив'],'«читай» — повелительное наклонение.'],
+     ['Определи форму глагола «читал бы»','условное наклонение',['изъявительное наклонение','повелительное наклонение','условное наклонение','инфинитив'],'«читал бы» — условное наклонение.'],
+     ['Определи форму глагола «читать»','инфинитив',['изъявительное наклонение','повелительное наклонение','условное наклонение','инфинитив'],'«читать» — инфинитив (неопределённая форма).'],
+     ['Определи форму «читающий»','причастие',['причастие','деепричастие','глагол','инфинитив'],'«читающий» — причастие.'],
+     ['Определи форму «читая»','деепричастие',['причастие','деепричастие','глагол','инфинитив'],'«читая» — деепричастие.'],
+     ['Какой вид у глагола «прочитать»?','совершенный',['совершенный','несовершенный'],'«прочитать» — совершенный вид.'],
+     ['Какой вид у глагола «читать»?','несовершенный',['совершенный','несовершенный'],'«читать» — несовершенный вид.']
+   ];
+   const [q,correct,opts,sol]=pick(data);
+   return { q, a:correct, choices:shuffle([...opts]), sol };
+ }},
+{id:'rus_nar', sub:'rus', topic:'Наречие и служебные части', grades:[8], hint:'Наречие отвечает где? как? когда? Предлог, союз, частица — служебные.',
+ gen(d){
+   const data=[['вчера','наречие',['наречие','предлог','союз','частица']],['из-за','предлог',['наречие','предлог','союз','частица']],['но','союз',['наречие','предлог','союз','частица']],['не','частица',['наречие','предлог','союз','частица']],['бы','частица',['наречие','предлог','союз','частица']],['ах','междометие',['междометие','наречие','союз','предлог']],['быстро','наречие',['наречие','предлог','союз','частица']],['потому что','союз',['наречие','предлог','союз','частица']]];
+   const [word,correct,opts]=pick(data);
+   return { q:`Определи часть речи слова «${word}»:`, a:correct, choices:shuffle([...opts]), sol:`«${word}» — ${correct}` };
+ }},
+{id:'rus_text', sub:'rus', topic:'Текст и его признаки', grades:[8], hint:'Тема — о чём; идея — главная мысль; связность, цельность, завершённость.',
+ gen(d){
+   const data=[
+     ['Как называется то, о чём говорится в тексте?','тема',['тема','идея','план','конспект'],'Тема — то, о чём текст.'],
+     ['Как называется основная мысль текста?','идея',['тема','идея','план','конспект'],'Идея — главная мысль.'],
+     ['Что означает связность текста?','предложения связаны по смыслу',['предложения связаны по смыслу','все слова начинаются с одной буквы','текст состоит из одного предложения','в тексте много запятых'],'Связность — предложения связаны по смыслу.'],
+     ['Что означает завершённость текста?','мысль закончена',['мысль закончена','в тексте есть диалог','текст очень длинный','текст написан от руки'],'Завершённость — мысль доведена до конца.'],
+     ['Что НЕ является признаком текста?','случайный набор предложений',['связность','цельность','случайный набор предложений','завершённость'],'Случайный набор предложений — не текст.']
+   ];
+   const [q,correct,opts,sol]=pick(data);
+   return { q, a:correct, choices:shuffle([...opts]), sol };
+ }},
+{id:'rus_style', sub:'rus', topic:'Стили речи', grades:[8], hint:'Разговорный — общение; научный — термины; публицистический — призыв; официально-деловой — документы; художественный — образы.',
+ gen(d){
+   const styles=['разговорный','научный','публицистический','официально-деловой','художественный'];
+   const data=[
+     ['В газетной статье автор призывает беречь природу.','публицистический'],
+     ['В учебнике дано определение фотосинтеза.','научный'],
+     ['В заявлении директору прошу принять меня на работу.','официально-деловой'],
+     ['В рассказе описана осенняя природа, использованы эпитеты.','художественный'],
+     ['В беседе с другом мы обсудили планы на выходные.','разговорный']
+   ];
+   const [text,correct]=pick(data);
+   return { q:`Определи стиль речи:\n«${text}»`, a:correct, choices:shuffle([...styles]), sol:`Это ${correct} стиль.` };
+ }},
+{id:'rus_konspect', sub:'rus', topic:'Конспект', grades:[8], hint:'Конспект — краткая запись основного; тезис — краткое положение; план — перечень вопросов; выписка — дословно.',
+ gen(d){
+   const data=[
+     ['Что такое конспект?','краткая запись основного содержания',['краткая запись основного содержания','дословная часть текста','перечень вопросов','художественное описание']],
+     ['Что такое тезис?','кратко сформулированное основное положение',['кратко сформулированное основное положение','дословная часть текста','перечень вопросов','название текста']],
+     ['Что такое план?','перечень основных вопросов',['перечень основных вопросов','дословная часть текста','краткая запись основного содержания','вывод автора']],
+     ['Что такое выписка?','дословная часть текста',['дословная часть текста','перечень вопросов','кратко сформулированное положение','название текста']]
+   ];
+   const [q,correct,opts]=pick(data);
+   return { q, a:correct, choices:shuffle([...opts]), sol:`${correct}.` };
+ }},
+{id:'rus_phrase', sub:'rus', topic:'Словосочетание', grades:[8], hint:'Словосочетание = главное + зависимое. Грамматическая основа — не словосочетание.',
+ gen(d){
+   const data=[
+     ['Какое сочетание является словосочетанием?','зелёный лес',['зелёный лес','мальчик читает','наступила осень','солнце светит'],'«Зелёный лес» — главное «лес», зависимое «зелёный».'],
+     ['Определи главное слово в словосочетании «писать письмо».','писать',['писать','письмо','оба слова','нет главного'],'Главное слово — «писать» (что делать?).'],
+     ['Определи тип словосочетания «весёлый праздник».','именное',['именное','глагольное','наречное','предложное'],'Главное слово — сущ. «праздник», значит именное.'],
+     ['Определи тип словосочетания «громко петь».','глагольное',['именное','глагольное','наречное','предложное'],'Главное слово — глагол «петь», значит глагольное.'],
+     ['Определи тип словосочетания «очень громко».','наречное',['именное','глагольное','наречное','предложное'],'Главное слово — наречие «громко», значит наречное.']
+   ];
+   const [q,correct,opts,sol]=pick(data);
+   return { q, a:correct, choices:shuffle([...opts]), sol };
+ }},
+{id:'rus_subord', sub:'rus', topic:'Виды подчинительной связи', grades:[8], hint:'Согласование — зависимое согласуется в роде/числе/падеже; управление — косвенный падеж; примыкание — неизменяемое слово.',
+ gen(d){
+   const data=[['красный шар','согласование','Зависимое «красный» согласуется с «шар» в роде, числе, падеже.'],['читать книгу','управление','Зависимое «книгу» стоит в винительном падеже.'],['бежать быстро','примыкание','«Быстро» — неизменяемое наречие.'],['моя тетрадь','согласование','«Моя» согласуется с «тетрадь».'],['увидел друга','управление','«Друга» — родительный падеж.'],['говорить тихо','примыкание','«Тихо» — наречие, не изменяется.'],['новый дом','согласование','«Новый» согласуется с «дом».'],['гордиться сыном','управление','«Сыном» — творительный падеж.'],['очень красиво','примыкание','«Очень» — наречие, не изменяется.']];
+   const [phrase,correct,sol]=pick(data);
+   return { q:`Определи вид подчинительной связи:\n«${phrase}»`, a:correct, choices:['согласование','управление','примыкание'], sol };
+ }},
+
+/* ---------- ФИЗИКА 5-8 ---------- */
+{id:'phys_svt', sub:'phys', topic:'Скорость · путь · время', grades:[5,6,7,8], hint:'S = v · t.',
+ gen(d){
+   const v=rnd(2,20), t=rnd(2,10), mode=rnd(0,2), S=v*t;
+   if(mode===0) return { q:`Турист идёт со скоростью v = ${v} м/с\nв течение t = ${t} с.\nНайди путь S (в метрах).`, a:S, sol:`S = v · t = ${v} · ${t} = ${S} м` };
+   if(mode===1) return { q:`Путь S = ${S} м пройден за t = ${t} с.\nНайди скорость v (в м/с).`, a:v, sol:`v = S / t = ${S} / ${t} = ${v} м/с` };
+   return { q:`Путь S = ${S} м, скорость v = ${v} м/с.\nНайди время t (в секундах).`, a:t, sol:`t = S / v = ${S} / ${v} = ${t} с` };
+ }},
+{id:'phys_density', sub:'phys', topic:'Плотность', grades:[5,6,7,8], hint:'ρ = m / V.',
+ gen(d){ const V=pick([2,4,5,10,20,25,50]), rho=rnd(2,10), m=rho*V; return { q:`Масса m = ${m} г, объём V = ${V} см³.\nНайди плотность ρ (в г/см³).`, a:rho, sol:`ρ = m / V = ${m} / ${V} = ${rho} г/см³` }; }},
+{id:'phys_force', sub:'phys', topic:'Сила тяжести', grades:[5,6,7,8], hint:'F = m · g, g ≈ 10 Н/кг.',
+ gen(d){ const m=rnd(1,20); return { q:`Найди силу тяжести для тела массой m = ${m} кг.\n(g = 10 Н/кг)`, a:m*10, sol:`F = m · g = ${m} · 10 = ${m*10} Н` }; }},
+{id:'phys_work', sub:'phys', topic:'Работа', grades:[6,7,8], hint:'A = F · S.',
+ gen(d){ const F=rnd(5,50), S=rnd(2,10); return { q:`Сила F = ${F} Н перемещает тело на S = ${S} м.\nНайди работу A (в джоулях).`, a:F*S, sol:`A = F · S = ${F} · ${S} = ${F*S} Дж` }; }},
+{id:'phys_power', sub:'phys', topic:'Мощность', grades:[6,7,8], hint:'N = A / t.',
+ gen(d){ const t=pick([2,3,4,5,10]), N=rnd(5,30), A=N*t; return { q:`Работа A = ${A} Дж за t = ${t} с.\nНайди мощность N (в ваттах).`, a:N, sol:`N = A / t = ${A} / ${t} = ${N} Вт` }; }},
+{id:'phys_pressure', sub:'phys', topic:'Давление', grades:[6,7,8], hint:'p = F / S.',
+ gen(d){ const S=pick([2,4,5,10]), p=rnd(10,80), F=p*S; return { q:`Сила F = ${F} Н на площадь S = ${S} м².\nНайди давление p (в паскалях).`, a:p, sol:`p = F / S = ${F} / ${S} = ${p} Па` }; }},
+{id:'phys_energy', sub:'phys', topic:'Кинетическая энергия', grades:[7,8], hint:'E = m·v² / 2.',
+ gen(d){ const m=rnd(1,6), v=2*rnd(1,5), E=m*v*v/2; return { q:`Тело массой m = ${m} кг движется со скоростью v = ${v} м/с.\nНайди кинетическую энергию E (в джоулях).`, a:E, sol:`E = m·v² / 2 = ${m}·${v}² / 2 = ${E} Дж` }; }},
+{id:'phys_ohm', sub:'phys', topic:'Закон Ома', grades:[7,8], hint:'I = U / R.',
+ gen(d){ const R=pick([2,3,4,5,10]), I=rnd(1,10), U=I*R, mode=rnd(0,2);
+   if(mode===0) return { q:`Напряжение U = ${U} В, сопротивление R = ${R} Ом.\nНайди силу тока I (в амперах).`, a:I, sol:`I = U / R = ${U} / ${R} = ${I} А` };
+   if(mode===1) return { q:`Сила тока I = ${I} А, сопротивление R = ${R} Ом.\nНайди напряжение U (в вольтах).`, a:U, sol:`U = I · R = ${I} · ${R} = ${U} В` };
+   return { q:`Напряжение U = ${U} В, сила тока I = ${I} А.\nНайди сопротивление R (в омах).`, a:R, sol:`R = U / I = ${U} / ${I} = ${R} Ом` };
+ }},
+{id:'phys_heat', sub:'phys', topic:'Нагревание и охлаждение', grades:[8], hint:'Q = c · m · Δt. Для воды c = 4200 Дж/(кг·°C).',
+ gen(d){
+   const c=4200, m=rnd(1,5), dt=pick([10,20,30,40,50]), Q=c*m*dt;
+   if(rnd(0,1)===0) return { q:`Воду массой m = ${m} кг нагрели на Δt = ${dt} °C.\n(c = 4200 Дж/(кг·°C))\nНайди количество теплоты Q (в джоулях).`, a:Q, sol:`Q = c · m · Δt = 4200 · ${m} · ${dt} = ${Q} Дж` };
+   return { q:`Вода массой ${m} кг остыла на ${dt} °C.\n(c = 4200 Дж/(кг·°C))\nНайди выделившуюся теплоту Q (в джоулях).`, a:Q, sol:`Q = c · m · Δt = 4200 · ${m} · ${dt} = ${Q} Дж` };
+ }},
+{id:'phys_phase', sub:'phys', topic:'Плавление и кипение', grades:[8], hint:'Q = λm (плавление/кристаллизация), Q = Lm (кипение/конденсация).',
+ gen(d){
+   const m=rnd(1,8), mode=rnd(0,2);
+   if(mode===0){ const Q=340*m; return { q:`Лёд массой ${m} кг при 0 °C плавят.\nλ льда = 340 кДж/кг.\nНайди Q (в кДж).`, a:Q, sol:`Q = λ · m = 340 · ${m} = ${Q} кДж` }; }
+   if(mode===1){ const Q=340*m; return { q:`Вода массой ${m} кг кристаллизуется при 0 °C.\nλ льда = 340 кДж/кг.\nНайди Q (в кДж).`, a:Q, sol:`Q = λ · m = 340 · ${m} = ${Q} кДж` }; }
+   const Q=2300*m;
+   if(rnd(0,1)===0) return { q:`Вода массой ${m} кг превращается в пар при 100 °C.\nL воды = 2300 кДж/кг.\nНайди Q (в кДж).`, a:Q, sol:`Q = L · m = 2300 · ${m} = ${Q} кДж` };
+   return { q:`Пар массой ${m} кг конденсируется при 100 °C.\nL воды = 2300 кДж/кг.\nНайди Q (в кДж).`, a:Q, sol:`Q = L · m = 2300 · ${m} = ${Q} кДж` };
+ }},
+{id:'phys_balance', sub:'phys', topic:'Тепловой баланс', grades:[8], hint:'При равных массах и одинаковой теплоёмкости t = (t₁ + t₂)/2.',
+ gen(d){
+   const m=rnd(1,4); let a=rnd(60,90), b=rnd(10,30); if((a+b)%2!==0) b++;
+   const t=(a+b)/2;
+   return { q:`Смешали ${m} кг воды при ${a} °C и ${m} кг воды при ${b} °C.\nНайди конечную температуру (в °C).`, a:t, sol:`Массы равны: t = (${a} + ${b}) / 2 = ${t} °C` };
+ }},
+{id:'phys_efficiency', sub:'phys', topic:'КПД', grades:[8], hint:'η = Aполезная / Aзатраченная · 100%.',
+ gen(d){
+   const pct=pick([40,50,60,75,80]), Az=rnd(1,3)*200, Ap=Az*pct/100;
+   return { q:`Полезная работа Aп = ${Ap} Дж,\nзатраченная Aз = ${Az} Дж.\nНайди КПД (в %).`, a:pct, sol:`η = Aп / Aз · 100% = ${Ap} / ${Az} · 100% = ${pct}%` };
+ }},
+{id:'phys_current', sub:'phys', topic:'Электрический ток', grades:[8], hint:'I = q/t; P = U·I; A = U·I·t.',
+ gen(d){
+   const mode=rnd(0,2);
+   if(mode===0){ const t=pick([2,3,4,5,10]), I=rnd(2,12), q=I*t; return { q:`Заряд q = ${q} Кл прошёл за t = ${t} с.\nНайди силу тока I (в амперах).`, a:I, sol:`I = q / t = ${q} / ${t} = ${I} А` }; }
+   if(mode===1){ const U=rnd(5,20), I=rnd(1,10), P=U*I; return { q:`Напряжение U = ${U} В, сила тока I = ${I} А.\nНайди мощность P (в ваттах).`, a:P, sol:`P = U · I = ${U} · ${I} = ${P} Вт` }; }
+   const U=rnd(5,20), I=rnd(1,5), t=pick([2,5,10]), A=U*I*t;
+   return { q:`Напряжение U = ${U} В, сила тока I = ${I} А, время t = ${t} с.\nНайди работу тока A (в джоулях).`, a:A, sol:`A = U · I · t = ${U} · ${I} · ${t} = ${A} Дж` };
  }}
 ];
 
@@ -1053,146 +1139,84 @@ function poolFor(subject, grade){
 /* ================= ТЕОРИЯ ================= */
 const THEORY = {
 alg:[
-{t:'Порядок действий',
- how:['Сначала — всё, что в скобках','Потом — степени и корни','Затем — умножение и деление (слева направо)','В самом конце — сложение и вычитание'],
- f:['( ) → aⁿ, √ → · и : → + и −'],
- ex:'2 + 3 · 4 = 2 + 12 = 14\n(2 + 3) · 4 = 5 · 4 = 20\n2 + 3² = 2 + 9 = 11',
- tip:'Если сомневаешься — расставь скобки явно и реши по шагам. Лучше медленно и правильно, чем быстро и мимо.'
-},
-{t:'Проценты',
- how:['Раздели процент на 100 — получишь десятичную дробь','Умножь число на эту дробь'],
- f:['p% = p / 100','p% от n = n · p / 100'],
- ex:'20% от 150 = 150 · 20/100 = 150 · 0,2 = 30\n5% от 200 = 200 · 0,05 = 10\n120% от 50 = 50 · 1,2 = 60',
- tip:'Быстрые проценты:\n10% — подели на 10\n50% — подели на 2\n25% — подели на 4\n20% — подели на 5\n1% — подели на 100'
-},
-{t:'Дроби',
- how:['Одинаковые знаменатели — складывай/вычитай только числители, знаменатель не трогай','Разные знаменатели — сначала приведи к общему (НОК или просто произведение)','Что умножил знаменатель, на то умножь и числитель'],
- f:['a/c ± b/c = (a ± b)/c','a/b + c/d = (ad + bc)/(bd)','a/b · c/d = (a·c)/(b·d)'],
- ex:'2/5 + 1/5 = 3/5\n1/2 + 1/3 = 3/6 + 2/6 = 5/6\n2/3 · 4/5 = 8/15',
- tip:'Общий знаменатель = произведение знаменателей. Не всегда минимальный, но всегда работает. Для 1/2 + 1/3 это 6 — не ошибёшься.'
-},
-{t:'Степени',
- how:['aⁿ = a · a · ... · a (n раз)','При умножении степеней с одинаковым основанием — складывай показатели','При делении — вычитай показатели'],
- f:['a² = a · a','aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ / aⁿ = aᵐ⁻ⁿ'],
- ex:'2³ = 2·2·2 = 8\n3² · 3⁴ = 3⁶ = 729\nx² / y · x³ / y = x⁵ / y²',
- tip:'Умножение → степени складывай. Деление → вычитай. Не путай!'
-},
-{t:'Формулы сокращённого умножения',
- how:['Квадрат суммы/разности — раскрой как три слагаемых','Разность квадратов — произведение суммы на разность','Можно и в обратную сторону — свернуть выражение'],
- f:['(a+b)² = a² + 2ab + b²','(a−b)² = a² − 2ab + b²','a² − b² = (a−b)(a+b)'],
- ex:'(20−3)² = 400 − 120 + 9 = 289\n25² − 4² = (25−4)(25+4) = 21 · 29 = 609\n(x+5)² = x² + 10x + 25',
- tip:'Разность квадратов — самый частый трюк для устного счёта. 99·101 = (100−1)(100+1) = 10000 − 1 = 9999.'
-},
-{t:'Линейные уравнения',
- how:['Собери все числа без x в правой части (знак меняется!)','Собери все x в левой','Раздели обе части на коэффициент перед x'],
- f:['ax + b = c  →  ax = c − b  →  x = (c − b) / a'],
- ex:'3x + 5 = 20\n3x = 20 − 5 = 15\nx = 15 / 3 = 5',
- tip:'Переносишь через «=» — меняешь знак. Это единственное правило, которое нужно запомнить.'
-},
-{t:'Линейная функция',
- how:['Подставь значение x вместо буквы x','Посчитай как обычный пример'],
- f:['y = kx + b','k — наклон (угол наклона прямой)','b — где прямая пересекает ось y'],
- ex:'y = 2x + 3, x = 5\ny = 2·5 + 3 = 10 + 3 = 13\n\ny = 2x + 3, x = −2\ny = 2·(−2) + 3 = −4 + 3 = −1',
- tip:'Просто подставляй и считай. Никаких формул учить не надо.'
-},
-{t:'Неравенства',
- how:['Решай как обычное уравнение','При умножении/делении на отрицательное число — знак переворачивается (> становится <)','В конце запиши x > число или x < число'],
- f:['ax + b > c  →  x > (c − b) / a (если a > 0)','ax + b > c  →  x < (c − b) / a (если a < 0)'],
- ex:'3x + 5 > 20\n3x > 15\nx > 5\n\n−2x > 6\nx < −3 (знак перевернулся, т.к. делили на −2)',
- tip:'Главное правило: если делишь на «−», переверни знак. Если не делишь — не переворачивай.'
-},
-{t:'Квадратные корни',
- how:['Найди число, которое в квадрате даёт подкоренное выражение','Или вынеси полный квадрат: ищи среди множителей','Например, √50 = √(25·2) = 5√2'],
- f:['√(a²) = a (для a ≥ 0)','√(a · b) = √a · √b'],
- ex:'√144 = 12 (т.к. 12² = 144)\n√50 = √(25·2) = 5√2\n√49 = 7',
- tip:'Запомни квадраты до 20²:\n11²=121, 12²=144, 13²=169, 14²=196, 15²=225,\n16²=256, 17²=289, 18²=324, 19²=361, 20²=400'
-},
-{t:'Квадратное уравнение и дискриминант',
- how:['Выпиши коэффициенты a, b, c из уравнения ax² + bx + c = 0','Посчитай D = b² − 4ac','Если D > 0 — два корня','Если D = 0 — один корень','Если D < 0 — корней нет','Корни: x = (−b ± √D) / (2a)'],
- f:['ax² + bx + c = 0','D = b² − 4ac','x₁,₂ = (−b ± √D) / (2a)'],
- ex:'x² − 5x + 6 = 0\na=1, b=−5, c=6\nD = (−5)² − 4·1·6 = 25 − 24 = 1\nx₁ = (5 + 1)/2 = 3\nx₂ = (5 − 1)/2 = 2\nОтвет: x₁=2, x₂=3',
- tip:'Если D считать лень — попробуй подобрать корни по Виете. Часто быстрее.',
- extra:`
-  <div class="candy-box">
-    <h4>🖍️ Как пятилетнему</h4>
-    <p>Уравнение — это коробка с конфетами. Дискриминант говорит, сколько там конфет:</p>
-    <ul>
-      <li>D > 0 — две конфеты (два решения)</li>
-      <li>D = 0 — одна конфета (одно решение)</li>
-      <li>D < 0 — конфет нет (решений нет)</li>
-    </ul>
-    <p style="color: var(--dim); font-size: 13px;">Поэтому сначала всегда считай D — он сразу скажет, искать корни или нет.</p>
-  </div>
- `
-},
-{t:'Теорема Виета',
- how:['Приведи уравнение к виду x² + px + q = 0 (если a ≠ 1 — раздели всё на a)','Сумма корней = −p','Произведение корней = q','Подбери два числа, которые дают эту сумму и произведение'],
- f:['Для x² + px + q = 0:','x₁ + x₂ = −p','x₁ · x₂ = q','Для ax² + bx + c = 0:','x₁ + x₂ = −b/a','x₁ · x₂ = c/a'],
- ex:'x² − 5x + 6 = 0\nСумма = 5, произведение = 6\nЧисла 2 и 3: 2+3=5, 2·3=6\nОтвет: x₁=2, x₂=3',
- tip:'Проще всего подбирать в уме. Произведение положительное → корни одного знака; отрицательное → разных.'
-}
+{t:'Порядок действий', how:['Сначала — скобки','Потом — степени и корни','Затем — умножение и деление','В конце — сложение и вычитание'], f:['( ) → aⁿ, √ → · и : → + и −'], ex:'2 + 3 · 4 = 14\n(2 + 3) · 4 = 20\n2 + 3² = 11', tip:'Сомневаешься — расставь скобки явно.'},
+{t:'Проценты', how:['Раздели процент на 100','Умножь число на дробь'], f:['p% = p / 100','p% от n = n · p / 100'], ex:'20% от 150 = 30\nСкидка 10% от 500 = 450', tip:'10% — подели на 10; 50% — на 2; 25% — на 4; 20% — на 5.'},
+{t:'Дроби', how:['Одинаковые знаменатели — складывай числители','Разные — приведи к общему','Умножай числитель на то же, что и знаменатель'], f:['a/c ± b/c = (a ± b)/c','a/b + c/d = (ad + bc)/(bd)','a/b · c/d = (a·c)/(b·d)'], ex:'1/2 + 1/3 = 5/6\n2/3 · 4/5 = 8/15', tip:'Общий знаменатель = произведение знаменателей.'},
+{t:'Степени', how:['aⁿ = a · ... · a (n раз)','Умножение — складывай показатели','Деление — вычитай'], f:['aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ / aⁿ = aᵐ⁻ⁿ'], ex:'2³ = 8\n3² · 3⁴ = 3⁶ = 729', tip:'Умножение → плюс, деление → минус.'},
+{t:'Формулы сокращённого умножения', how:['Квадрат суммы/разности — три слагаемых','Разность квадратов — произведение'], f:['(a+b)² = a² + 2ab + b²','(a−b)² = a² − 2ab + b²','a² − b² = (a−b)(a+b)'], ex:'(20−3)² = 289\n25² − 4² = 609', tip:'99·101 = 10000 − 1 = 9999.'},
+{t:'Линейные уравнения', how:['Числа без x — вправо (знак меняется)','x — влево','Раздели на коэффициент'], f:['ax + b = c → x = (c − b)/a'], ex:'3x + 5 = 20 → x = 5', tip:'Переносишь через «=» — меняешь знак.'},
+{t:'Уравнения со скобками', how:['Раскрой скобки','Перенеси x в одну сторону','Раздели на коэффициент'], f:['a(x + b) = c','ax + b = cx + d'], ex:'2(x + 3) = 10 → x = 2\n5x + 1 = 2x + 10 → x = 3', tip:'Сначала раскрой скобки, потом собирай x.'},
+{t:'Текстовые задачи', how:['Обозначь неизвестное за x','Составь уравнение по условию','Реши и вернись к вопросу'], f:['Пусть x — ...','По условию: ... = ...'], ex:'В двух ящиках 20 кг, в первом на 4 больше.\ny + (y+4)=20 → y=8, в первом 12 кг.', tip:'Всегда проверяй: подходит ли ответ по смыслу.'},
+{t:'Линейная функция', how:['Подставь x','Посчитай y'], f:['y = kx + b'], ex:'y = 2x + 3, x = 5 → y = 13', tip:'Просто подставляй.'},
+{t:'Неравенства', how:['Решай как уравнение','Делишь на «−» — переверни знак'], f:['ax + b > c'], ex:'3x + 5 > 20 → x > 5\n−2x > 6 → x < −3', tip:'Главное — переворот знака при делении на отрицательное.'},
+{t:'Квадратные корни', how:['Ищи число, квадрат которого равен подкоренному','Выноси полный квадрат'], f:['√(a²) = a','√(ab) = √a · √b'], ex:'√144 = 12\n√50 = 5√2', tip:'Квадраты до 20²: 121,144,169,196,225,256,289,324,361,400.'},
+{t:'Квадратное уравнение и дискриминант', how:['Выпиши a, b, c','Посчитай D = b² − 4ac','D > 0 — два корня; D = 0 — один; D < 0 — нет','x = (−b ± √D)/(2a)'], f:['ax² + bx + c = 0','D = b² − 4ac','x₁,₂ = (−b ± √D)/(2a)'], ex:'x² − 5x + 6 = 0\nD = 1, x₁=3, x₂=2', tip:'Если D лень — подбери корни по Виете.'},
+{t:'Теорема Виета', how:['Приведи к x² + px + q = 0','Сумма = −p, произведение = q','Подбери числа'], f:['x₁ + x₂ = −p','x₁ · x₂ = q'], ex:'x² − 5x + 6 = 0 → 2 и 3', tip:'Произведение > 0 → одного знака; < 0 → разных.'}
 ],
 geo:[
-{t:'Квадрат',
- f:['S = a²','P = 4a'],
- ex:'Квадрат со стороной 5:\nS = 5² = 25\nP = 4·5 = 20',
- tip:'Все стороны равны. Площадь — сторона в квадрате.'
-},
-{t:'Прямоугольник',
- f:['S = a · b','P = 2(a + b)'],
- ex:'Прямоугольник 5×3:\nS = 5 · 3 = 15\nP = 2·(5 + 3) = 16',
- tip:'Периметр — «забор вокруг», площадь — «сколько внутри». Если путаешь — представь забор и поле.'
-},
-{t:'Треугольник',
- f:['S = ½ · a · h','P = a + b + c'],
- ex:'Треугольник: a=10, h=6\nS = ½ · 10 · 6 = 30\n\nСтороны 3, 4, 5:\nP = 3 + 4 + 5 = 12',
- tip:'Площадь — половина произведения основания на высоту. Не забудь про ½!'
-},
-{t:'Параллелограмм',
- f:['S = a · h'],
- ex:'a = 8, h = 5\nS = 8 · 5 = 40',
- tip:'Это «наклонный прямоугольник». Формула почти та же, только берём высоту, а не вторую сторону.'
-},
-{t:'Ромб',
- f:['S = (d₁ · d₂) / 2'],
- ex:'d₁ = 6, d₂ = 8\nS = (6 · 8) / 2 = 24',
- tip:'Ромб — это «квадрат, который растянули». Площадь через диагонали — как у дельтоида.'
-},
-{t:'Трапеция',
- f:['S = (a + b)/2 · h','a, b — основания (параллельные стороны)','h — высота между ними'],
- ex:'a = 8, b = 4, h = 5\nS = (8 + 4)/2 · 5 = 6 · 5 = 30',
- tip:'Сложи два основания, раздели на 2, умножь на высоту. Всё.'
-},
-{t:'Теорема Пифагора',
- how:['Найди гипотенузу — самая длинная сторона, напротив прямого угла','Если ищешь гипотенузу: c² = a² + b²','Если ищешь катет: b² = c² − a²'],
- f:['a² + b² = c²','c — гипотенуза','a, b — катеты'],
- ex:'Катеты 3 и 4:\nc² = 9 + 16 = 25\nc = 5\n\nГипотенуза 13, катет 5:\nb² = 169 − 25 = 144\nb = 12',
- tip:'Запомни классические тройки: 3-4-5, 6-8-10, 5-12-13, 8-15-17. Если видишь такие числа в задаче — это прямоугольный треугольник, и считать почти не надо.'
-}
+{t:'Квадрат', f:['S = a²','P = 4a'], ex:'a=5: S=25, P=20', tip:'Все стороны равны.'},
+{t:'Прямоугольник', f:['S = a · b','P = 2(a + b)'], ex:'5×3: S=15, P=16', tip:'Периметр — забор, площадь — поле.'},
+{t:'Треугольник', f:['S = ½ · a · h','P = a + b + c'], ex:'a=10, h=6: S=30', tip:'Не забудь ½.'},
+{t:'Параллелограмм', f:['S = a · h'], ex:'a=8, h=5: S=40', tip:'Наклонный прямоугольник.'},
+{t:'Ромб', f:['S = (d₁ · d₂)/2'], ex:'d₁=6, d₂=8: S=24', tip:'Через диагонали.'},
+{t:'Трапеция', f:['S = (a + b)/2 · h'], ex:'a=8, b=4, h=5: S=30', tip:'Сложи основания, дели на 2, умножь на h.'}
+],
+rus:[
+{t:'Безударные гласные', f:['Проверяй ударением: вода — во́ды, лесной — лес'], ex:'л_сной → лесной (лес)', tip:'Подбери слово, где гласная под ударением.'},
+{t:'Приставки на З/С', f:['Перед глухими (к, п, с, т, ф, х, ц, ч, ш, щ) — С','Перед звонкими — З'], ex:'бесшумный, разбить', tip:'Смотри на первую согласную корня.'},
+{t:'-ТСЯ и -ТЬСЯ', f:['что делать? → -ться','что делает/делают? → -тся'], ex:'учиться, учится', tip:'Задай вопрос.'},
+{t:'Н и НН', f:['-ан-, -ян-, -ин- → Н','-онн-, -енн- → НН','Исключения: стеклянный, оловянный, деревянный, ветреный'], ex:'кожаный, стеклянный', tip:'Запомни исключения.'},
+{t:'Ударения', f:['звонИт, тОрты, бАнты, крАны, договОр, каталОг, алфавИт, щавЕль, красИвее'], ex:'звонИт (не звОнит)', tip:'Учи словами-ловушками.'},
+{t:'Пунктуация', f:['Однородные с одиночным И — без запятой','Две основы — запятая','СПП с союзом — запятая'], ex:'Солнце село, и стало темно.', tip:'Считай грамматические основы.'},
+{t:'Части речи', f:['Сущ. кто? что?','Прил. какой?','Глагол что делать?','Наречие как? где?','Местоимение кто? какой?','Числительное сколько?'], ex:'быстро — наречие', tip:'Задай вопрос к слову.'},
+{t:'Ь после шипящих', f:['Сущ. ж.р. — с Ь (мышь, ночь)','Сущ. м.р. — без Ь (врач, мяч)','Глаголы — с Ь (рисуешь, беречь)'], ex:'мышь, врач, рисуешь', tip:'Смотри на род и часть речи.'},
+{t:'ПГС · СГС · СИС', f:['ПГС — глагол в личной форме: он читает','СГС — вспомогательный + инфинитив: он начал читать','СИС — связка + именная часть: он был учителем'], ex:'Он начал читать. — СГС', tip:'Смотри, из чего состоит сказуемое.'},
+{t:'Глагол и его формы', f:['Инфинитив: читать','Изъявительное: читал, читает, будет читать','Повелительное: читай','Условное: читал бы','Причастие: читающий','Деепричастие: читая'], ex:'читал бы — условное наклонение', tip:'«Бы» — признак условного.'},
+{t:'Наречие и служебные части', f:['Наречие: быстро, вчера','Предлог: из-за, в, на','Союз: и, но, потому что','Частица: не, бы, ли','Междометие: ах, ох'], ex:'вчера — наречие', tip:'Служебные части не называют предметы и признаки.'},
+{t:'Текст и его признаки', f:['Тема — о чём текст','Идея — главная мысль','Связность — предложения связаны по смыслу','Завершённость — мысль закончена','Цельность — единая тема'], ex:'Тема: осень. Идея: красота осени.', tip:'Текст ≠ случайный набор предложений.'},
+{t:'Стили речи', f:['Разговорный — общение','Научный — термины, факты','Публицистический — призыв, оценка','Официально-деловой — документы','Художественный — образы, эпитеты'], ex:'Заявление — официально-деловой', tip:'Определи цель текста.'},
+{t:'Конспект', f:['Конспект — краткая запись основного содержания','Тезис — кратко сформулированное положение','План — перечень вопросов','Выписка — дословная часть текста'], ex:'Конспект урока — кратко о главном', tip:'Конспект ≠ дословная запись.'},
+{t:'Словосочетание', f:['Словосочетание = главное + зависимое','Грамматическая основа — не словосочетание','Именное — главное сущ./прил./числ.','Глагольное — главное глагол','Наречное — главное наречие'], ex:'зелёный лес — именное', tip:'Сначала найди главное слово.'},
+{t:'Виды подчинительной связи', f:['Согласование — зависимое согласуется в роде/числе/падеже: красный шар','Управление — зависимое в косвенном падеже: читать книгу','Примыкание — зависимое неизменяемое: бежать быстро'], ex:'моя тетрадь — согласование', tip:'Проверь, изменяется ли зависимое слово.'}
+],
+phys:[
+{t:'Скорость · путь · время', f:['S = v · t','v = S / t','t = S / v'], ex:'v=5 м/с, t=10 с → S=50 м', tip:'Единицы должны совпадать.'},
+{t:'Плотность', f:['ρ = m / V','m = ρ · V','V = m / ρ'], ex:'m=200 г, V=25 см³ → ρ=8 г/см³', tip:'г/см³ или кг/м³.'},
+{t:'Сила тяжести', f:['F = m · g','g ≈ 10 Н/кг'], ex:'m=5 кг → F=50 Н', tip:'g округляем до 10.'},
+{t:'Работа и мощность', f:['A = F · S','N = A / t'], ex:'F=20 Н, S=5 м → A=100 Дж', tip:'A в джоулях, N в ваттах.'},
+{t:'Давление', f:['p = F / S'], ex:'F=100 Н, S=2 м² → p=50 Па', tip:'Площадь в м².'},
+{t:'Кинетическая энергия', f:['E = m·v² / 2'], ex:'m=2 кг, v=4 м/с → E=16 Дж', tip:'Скорость в квадрате.'},
+{t:'Закон Ома', f:['I = U / R','U = I · R','R = U / I'], ex:'U=12 В, R=4 Ом → I=3 А', tip:'I в амперах, U в вольтах, R в омах.'},
+{t:'Нагревание и охлаждение', f:['Q = c · m · Δt','c воды = 4200 Дж/(кг·°C)','Δt = t_кон − t_нач'], ex:'m=2 кг, Δt=30 °C → Q=252000 Дж', tip:'Q — количество теплоты.'},
+{t:'Плавление и кристаллизация', f:['Q = λ · m','λ льда = 340 кДж/кг','Плавление — тепло поглощается, кристаллизация — выделяется'], ex:'m=3 кг → Q=1020 кДж', tip:'λ — удельная теплота плавления.'},
+{t:'Парообразование и конденсация', f:['Q = L · m','L воды = 2300 кДж/кг','Кипение — парообразование по всему объёму'], ex:'m=2 кг → Q=4600 кДж', tip:'L — удельная теплота парообразования.'},
+{t:'Тепловой баланс', f:['Q_отд = Q_погл','При равных массах и c: t = (t₁ + t₂)/2'], ex:'60 °C и 20 °C → 40 °C', tip:'Горячее отдаёт, холодное получает.'},
+{t:'КПД', f:['η = (A_полезная / A_затраченная) · 100%','η = (Q_полезная / Q_затраченная) · 100%'], ex:'Aп=80, Aз=100 → η=80%', tip:'КПД всегда меньше 100%.'},
+{t:'Электрический ток', f:['I = q / t','P = U · I','A = U · I · t'], ex:'q=20 Кл, t=4 с → I=5 А', tip:'q — заряд в кулонах.'}
 ]
 };
 
 /* ================= НАВИГАЦИЯ ================= */
 function goHome(){ clearInterval(state.timer); renderWallet(); show('s-home'); }
-function chooseSubject(s){ state.subject = s; el('modeTitle').textContent = s==='alg' ? 'Алгебра' : 'Геометрия'; show('s-mode'); }
+function chooseSubject(s){ state.subject = s; el('modeTitle').textContent = SUBJ_NAMES[s] || s; show('s-mode'); }
 function setMode(m){ state.mode = m; if(m==='study'){ show('s-study'); } else { wizIndex = 0; renderWiz(); show('s-wiz'); } }
 function openTheory(withPractice){ state.practiceOn = withPractice; renderTheory(); show('s-theory'); }
 
 function renderTheory(){
-  const data = THEORY[state.subject];
-  const subjectName = state.subject === 'alg' ? 'Алгебра' : 'Геометрия';
+  const data = THEORY[state.subject] || [];
+  const subjectName = SUBJ_NAMES[state.subject] || '';
   const introHtml = `
     <div class="tcard" style="border-left: 3px solid var(--acc);">
       <h3 style="margin-bottom: 12px;">📚 Как учить</h3>
-      <p style="font-size: 14.5px; line-height: 1.6; margin-bottom: 10px;">Все темы ниже соответствуют заданиям в тесте. Если что-то непонятно — читай по порядку.</p>
-      <p style="font-size: 14.5px; line-height: 1.6; margin-bottom: 10px;">В каждой теме: <b>формулы</b> → <b>как решать</b> → <b>пример</b> → <b>лайфхак</b>.</p>
-      <p style="font-size: 14.5px; line-height: 1.6; color: var(--dim);">Совет: не пытайся запомнить всё сразу. Возьми 1–2 темы, прочитай, потом сразу переходи в «Тест» — так закрепляется лучше всего.</p>
+      <p style="font-size: 14.5px; line-height: 1.6; margin-bottom: 10px;">Все темы ниже соответствуют заданиям в тесте.</p>
+      <p style="font-size: 14.5px; line-height: 1.6; margin-bottom: 10px;">В каждой теме: <b>правила/формулы</b> → <b>как решать</b> → <b>пример</b> → <b>лайфхак</b>.</p>
+      <p style="font-size: 14.5px; line-height: 1.6; color: var(--dim);">Совет: возьми 1–2 темы, прочитай, потом сразу в «Тест».</p>
     </div>
   `;
   const cards = data.map(c => `
     <div class="tcard">
       <h3>${c.t}</h3>
-      <div class="sub-label">Формулы</div>
+      <div class="sub-label">Формулы / правила</div>
       <ul>${c.f.map(x=>`<li>${x}</li>`).join('')}</ul>
       ${c.how ? `
         <div class="sub-label">Как решать</div>
@@ -1210,20 +1234,41 @@ function renderTheory(){
 
 /* ================= ПРАКТИКА ================= */
 let _pracQ = null;
+let _pracOpts = [];
 function newPractice(){
-  let pool = poolFor(state.subject,'all');
+  const pool = poolFor(state.subject,'all');
   const g = pick(pool);
   const q = g.gen(1);
   _pracQ = q;
+  _pracOpts = [];
   
   let canvasHtml = q.draw ? `<canvas id="pracGeoCanvas" class="geo-canvas" width="300" height="200"></canvas>` : '';
+  const isString = typeof q.a === 'string';
   const isMulti = Array.isArray(q.ans);
-  const labels = q.labels || ['x₁ =', 'x₂ ='];
-  const inputHtml = isMulti
-    ? `<div class="multi-inputs">
-         ${q.ans.map((_,i)=>`<input class="answerInput" id="pracInput${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="${labels[i]}">`).join('')}
-       </div>`
-    : `<input class="answerInput" id="pracInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Введи ответ…">`;
+  let bodyHtml = '';
+  
+  if (isString) {
+    _pracOpts = shuffle([...q.choices]);
+    bodyHtml = `
+      <div class="options" id="pracOptions">
+        ${_pracOpts.map((o,i)=>`<button type="button" class="opt" onclick="choosePractice(${i})">${escapeHtml(o)}</button>`).join('')}
+      </div>`;
+  } else if (isMulti) {
+    const labels = q.labels || ['x₁ =', 'x₂ ='];
+    bodyHtml = `
+      <label class="sol-label">Твоё решение:</label>
+      <div class="multi-inputs">
+        ${q.ans.map((_,i)=>`<input class="answerInput" id="pracInput${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="${labels[i]}">`).join('')}
+      </div>
+      ${getMathKeyboardHTML()}
+      <button class="btn primary wide" type="button" onclick="checkPractice()">Проверить</button>`;
+  } else {
+    bodyHtml = `
+      <label class="sol-label">Твоё решение:</label>
+      <input class="answerInput" id="pracInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Введи ответ…">
+      ${getMathKeyboardHTML()}
+      <button class="btn primary wide" type="button" onclick="checkPractice()">Проверить</button>`;
+  }
   
   el('practiceBox').innerHTML = `
     <h3>Практика</h3>
@@ -1232,20 +1277,36 @@ function newPractice(){
       <div class="qtext">${escapeHtml(q.q)}</div>
       ${canvasHtml}
     </div>
-    <form onsubmit="return checkPractice(event)" style="margin-top:20px; padding-top:20px; border-top:1px dashed var(--line);">
-      <label class="sol-label">Твоё решение:</label>
-      ${inputHtml}
-      ${getMathKeyboardHTML()}
-      <button class="btn primary wide" type="submit">Проверить</button>
-    </form>
+    <div style="margin-top:20px; padding-top:20px; border-top:1px dashed var(--line);">
+      ${bodyHtml}
+    </div>
     <div id="pracFb" class="feedback"></div>
     <button class="btn wide" onclick="newPractice()">Другой пример →</button>
   `;
   if (q.draw) drawGeometry('pracGeoCanvas', q.draw.type, q.draw.params);
 }
 
-function checkPractice(e){
-  e.preventDefault();
+function choosePractice(i){
+  const q = _pracQ;
+  const val = _pracOpts[i];
+  const fb = el('pracFb');
+  const ok = normalizeStr(val) === normalizeStr(q.a);
+  document.querySelectorAll('#pracOptions .opt').forEach((b, idx) => {
+    b.disabled = true;
+    const optVal = _pracOpts[idx];
+    if (normalizeStr(optVal) === normalizeStr(q.a)) b.classList.add('correct');
+    else if (idx === i) b.classList.add('wrong');
+  });
+  if (ok) { fb.className='feedback good'; fb.textContent='Верно!'; playSound('good', 1); }
+  else {
+    fb.className='feedback bad';
+    fb.innerHTML = 'Неверно. Правильный ответ: ' + escapeHtml(q.a);
+    if (q.sol) fb.innerHTML += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${escapeHtml(q.sol)}</span>`;
+    playSound('bad');
+  }
+}
+
+function checkPractice(){
   const q = _pracQ;
   const fb = el('pracFb');
   let ok;
@@ -1259,18 +1320,17 @@ function checkPractice(e){
     ok = !isNaN(v) && Math.abs(v - q.a) < 0.011;
   }
   
-  document.querySelectorAll('.mk-btn').forEach(b => b.disabled = true);
-  document.querySelectorAll('.answerInput').forEach(inp => inp.disabled = true);
+  document.querySelectorAll('#practiceBox .mk-btn').forEach(b => b.disabled = true);
+  document.querySelectorAll('#practiceBox .answerInput').forEach(inp => inp.disabled = true);
 
   if (ok) { fb.className='feedback good'; fb.textContent='Верно!'; playSound('good', 1); }
   else {
     fb.className='feedback bad';
-    const correct = Array.isArray(q.ans) ? q.ans.join(' и ') : fmt(q.a);
-    fb.innerHTML = 'Неверно. Правильный ответ: ' + correct;
-    if (q.sol) fb.innerHTML += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
+    const correct = Array.isArray(q.ans) ? q.ans.map(formatVal).join(' и ') : formatVal(q.a);
+    fb.innerHTML = 'Неверно. Правильный ответ: ' + escapeHtml(correct);
+    if (q.sol) fb.innerHTML += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${escapeHtml(q.sol).replace(/\n/g,'<br>')}</span>`;
     playSound('bad');
   }
-  return false;
 }
 
 /* ================= МАСТЕР ================= */
@@ -1281,15 +1341,11 @@ const WIZ = [
   {key:'grade', title:'Класс?', options:[ {v:5,l:'5'}, {v:6,l:'6'}, {v:7,l:'7'}, {v:8,l:'8'}, {v:'all',l:'5–8'} ]},
   {key:'diff', title:'Сложность', options:[ {v:0,l:'Легко'}, {v:1,l:'Средне'}, {v:2,l:'Сложно'} ]}
 ];
-
 function renderWiz(){
   const step = WIZ[wizIndex];
   el('wizTitle').textContent = step.title;
-  el('wizDots').innerHTML = WIZ.map((_, i) => 
-    `<div class="wiz-dot ${i < wizIndex ? 'done' : ''} ${i === wizIndex ? 'active' : ''}"></div>`
-  ).join('');
-  el('wizOptions').innerHTML = step.options.map((o, i)=>`
-    <button class="chipbtn" onclick="wizPickIndex(${i})">${o.l}</button>`).join('');
+  el('wizDots').innerHTML = WIZ.map((_, i) => `<div class="wiz-dot ${i < wizIndex ? 'done' : ''} ${i === wizIndex ? 'active' : ''}"></div>`).join('');
+  el('wizOptions').innerHTML = step.options.map((o, i)=>`<button class="chipbtn" onclick="wizPickIndex(${i})">${o.l}</button>`).join('');
 }
 function wizPickIndex(i){
   state[WIZ[wizIndex].key] = WIZ[wizIndex].options[i].v;
@@ -1305,19 +1361,17 @@ function buildQuestions(){
   while(list.length < state.count){
     const g = pick(pool);
     if(pool.length > 1 && g === last) continue;
-    let item = g.gen(state.diff);
+    const item = g.gen(state.diff);
     item.topic = g.topic; item.hint = g.hint; item.gId = g.id;
     list.push(item); last = g;
   }
   state.questions = list;
 }
-
 function startTest(){
   buildQuestions();
   state.count = state.questions.length; state.idx = 0;
   state.score = 0; state.correct = 0; state.streak = 0; state.bestStreak = 0;
   state.lives = 3; state.mistakes = [];
-  
   clearScratchpad();
   el('scratchContainer').classList.remove('open');
   el('scratchChevron').textContent = '▼';
@@ -1325,28 +1379,22 @@ function startTest(){
   show('s-quiz');
   renderQuestion();
 }
-
 function makeOptions(ans){
   const set = new Set([ans]);
   let guard = 0;
-  const offsets = Math.abs(ans) >= 100 ? [10, 20, 30, -10, -20, -30] : [1, 2, 3, 4, -1, -2, -3, -4];
-  while(set.size < 4 && guard++ < 300){
-    let v = ans + pick(offsets);
-    set.add(v);
-  }
+  const offsets = Math.abs(ans) >= 100 ? [10,20,30,-10,-20,-30] : [1,2,3,4,-1,-2,-3,-4];
+  while(set.size < 4 && guard++ < 300){ set.add(ans + pick(offsets)); }
   return shuffle([...set]);
 }
-
 function makeMultiOptions(ans){
   const correct = sortedPair(ans);
   const options = [correct];
   const offsets = [1,2,-1,-2,3,-3];
   let guard = 0;
   while(options.length < 4 && guard++ < 200){
-    const v1 = ans[0] + pick(offsets);
-    const v2 = ans[1] + pick(offsets);
-    const pair = sortedPair([v1, v2]);
-    if(Math.abs(pair[0] - pair[1]) < 0.01) continue;
+    const v1 = ans[0] + pick(offsets), v2 = ans[1] + pick(offsets);
+    const pair = sortedPair([v1,v2]);
+    if(Math.abs(pair[0]-pair[1]) < 0.01) continue;
     const isDup = options.some(o => Math.abs(o[0]-pair[0])<0.01 && Math.abs(o[1]-pair[1])<0.01);
     if(!isDup) options.push(pair);
   }
@@ -1356,6 +1404,7 @@ function makeMultiOptions(ans){
 function renderQuestion(){
   const q = state.questions[state.idx];
   state.answered = false;
+  const isString = typeof q.a === 'string';
   const isMulti = Array.isArray(q.ans);
 
   el('feedback').className = 'feedback'; el('feedback').textContent = '';
@@ -1363,13 +1412,10 @@ function renderQuestion(){
   el('progBar').style.width = (state.idx / state.count * 100) + '%';
   el('qScore').textContent = String(state.score);
   el('qTopic').textContent = q.topic;
-  
   el('qDiff').textContent = ['Легко','Средне','Сложно'][state.diff];
   el('qDiff').className = 'chip ' + ['diff-easy','diff-med','diff-hard'][state.diff];
-  
-  if(state.diff === 0){ el('qLives').style.display = 'none'; } 
+  if(state.diff === 0){ el('qLives').style.display = 'none'; }
   else { el('qLives').style.display = 'inline-block'; el('qLives').textContent = 'жизни: ' + state.lives; }
-  
   if(state.streak >= 2){ el('qStreak').style.display = 'inline-block'; el('qStreak').textContent = '🔥 серия: ' + state.streak; }
   else el('qStreak').style.display = 'none';
 
@@ -1381,10 +1427,20 @@ function renderQuestion(){
 
   const area = el('answerArea'); area.innerHTML = '';
 
-  if (isMulti && state.answerMode === 'choice') {
+  if (isString) {
+    state.currentOpts = shuffle([...q.choices]);
+    const box = document.createElement('div'); box.className = 'options';
+    state.currentOpts.forEach((o,i)=>{
+      const b = document.createElement('button'); b.className = 'opt';
+      b.innerHTML = `<span class="num">${i+1}</span>${escapeHtml(o)}`;
+      b.onclick = () => submitChoice(i);
+      box.appendChild(b);
+    });
+    area.appendChild(box);
+  } else if (isMulti && state.answerMode === 'choice') {
     state.currentOpts = makeMultiOptions(q.ans);
     const box = document.createElement('div'); box.className = 'options';
-    state.currentOpts.forEach((pair, i)=>{
+    state.currentOpts.forEach((pair,i)=>{
       const b = document.createElement('button'); b.className = 'opt';
       b.innerHTML = `<span class="num">${i+1}</span>${fmtPair(pair)}`;
       b.onclick = () => submitChoice(i);
@@ -1444,13 +1500,12 @@ function startTimer(){
     if(state.timeLeft <= 0){ clearInterval(state.timer); timeoutAnswer(); }
   }, 1000);
 }
-
 function timeoutAnswer(){
   const q = state.questions[state.idx];
   if (Array.isArray(q.ans)) answerWithMulti([NaN, NaN], -1, true);
+  else if (typeof q.a === 'string') answerWithString('', -1, true);
   else answerWith(NaN, -1, true);
 }
-
 function submitInput(e){
   e.preventDefault();
   if(state.answered) return false;
@@ -1463,17 +1518,13 @@ function submitInput(e){
   }
   return false;
 }
-
 function submitChoice(i){
   if(state.answered) return;
   const q = state.questions[state.idx];
-  if (Array.isArray(q.ans)) {
-    answerWithMulti(state.currentOpts[i], i, false);
-  } else {
-    answerWith(state.currentOpts[i], i, false);
-  }
+  if (typeof q.a === 'string') { answerWithString(state.currentOpts[i], i, false); }
+  else if (Array.isArray(q.ans)) { answerWithMulti(state.currentOpts[i], i, false); }
+  else { answerWith(state.currentOpts[i], i, false); }
 }
-
 function _finishAnswerCommon(ok){
   if(ok){
     playSound('good', state.streak + 1);
@@ -1488,48 +1539,47 @@ function _finishAnswerCommon(ok){
     return 0;
   }
 }
-
+function _finalizeAnswer(){
+  el('qScore').textContent = String(state.score);
+  if(state.streak >= 2){ el('qStreak').style.display = 'inline-block'; el('qStreak').textContent = '🔥 серия: ' + state.streak; }
+  else el('qStreak').style.display = 'none';
+  if(state.diff > 0) el('qLives').textContent = 'жизни: ' + Math.max(0, state.lives);
+  const isLast = (state.lives <= 0) || (state.idx + 1 >= state.count);
+  el('nextBtn').style.display = 'block';
+  el('nextBtn').textContent = isLast ? 'К результатам' : 'Дальше → (Enter)';
+  setTimeout(()=>el('nextBtn').focus(), 50);
+}
 function _highlightChoiceSingle(q, optIdx){
   document.querySelectorAll('.opt').forEach((b,i)=>{
     if(Math.abs(state.currentOpts[i] - q.a) < 0.011) b.classList.add('correct');
     else if(i === optIdx) b.classList.add('wrong');
   });
 }
-
 function _highlightChoiceMulti(q, optIdx){
   const cs = sortedPair(q.ans);
   document.querySelectorAll('.opt').forEach((b,i)=>{
     const pair = state.currentOpts[i];
-    const isCorrect = Math.abs(pair[0] - cs[0]) < 0.011 && Math.abs(pair[1] - cs[1]) < 0.011;
+    const isCorrect = Math.abs(pair[0]-cs[0])<0.011 && Math.abs(pair[1]-cs[1])<0.011;
     if(isCorrect) b.classList.add('correct');
     else if(i === optIdx) b.classList.add('wrong');
   });
 }
-
-function _finalizeAnswer(ok, gain, q, solHtml){
-  el('qScore').textContent = String(state.score);
-  if(state.streak >= 2){ el('qStreak').style.display = 'inline-block'; el('qStreak').textContent = '🔥 серия: ' + state.streak; }
-  else el('qStreak').style.display = 'none';
-  if(state.diff > 0) el('qLives').textContent = 'жизни: ' + Math.max(0, state.lives);
-  
-  const isLast = (state.lives <= 0) || (state.idx + 1 >= state.count);
-  el('nextBtn').style.display = 'block';
-  el('nextBtn').textContent = isLast ? 'К результатам' : 'Дальше → (Enter)';
-  setTimeout(()=>el('nextBtn').focus(), 50);
+function _highlightChoiceString(q, optIdx){
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    const optVal = state.currentOpts[i];
+    if(normalizeStr(optVal) === normalizeStr(q.a)) b.classList.add('correct');
+    else if(i === optIdx) b.classList.add('wrong');
+  });
 }
-
 function answerWith(value, optIdx, timeout){
   if(state.answered) return; state.answered = true; clearInterval(state.timer);
   const q = state.questions[state.idx];
   const ok = !isNaN(value) && Math.abs(value - q.a) < 0.011;
-
   document.querySelectorAll('.opt').forEach(b => b.disabled = true);
   const inp = el('ansInput'); if(inp) inp.disabled = true;
   const subBtn = document.querySelector('#ansForm button'); if(subBtn) subBtn.disabled = true;
   document.querySelectorAll('.mk-btn').forEach(b => b.disabled = true);
-
   if(state.answerMode === 'choice') _highlightChoiceSingle(q, optIdx);
-
   if(ok){
     const gain = _finishAnswerCommon(true);
     el('feedback').className = 'feedback good';
@@ -1539,42 +1589,60 @@ function answerWith(value, optIdx, timeout){
     state.mistakes.push({...q, userAnswer: value});
     el('feedback').className = 'feedback bad';
     let fbText = (timeout ? 'Время вышло. ' : 'Неверно. ') + 'Правильный ответ: ' + fmt(q.a);
-    if (q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
+    if (q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${escapeHtml(q.sol).replace(/\n/g,'<br>')}</span>`;
     el('feedback').innerHTML = fbText;
   }
-  _finalizeAnswer(ok, 0, q);
+  _finalizeAnswer();
 }
-
 function answerWithMulti(values, optIdx, timeout){
   if(state.answered) return; state.answered = true; clearInterval(state.timer);
   const q = state.questions[state.idx];
-
   const us = [...values].sort((a,b)=>a-b);
   const cs = [...q.ans].sort((a,b)=>a-b);
   const ok = us.length === cs.length && us.every((v,i) => !isNaN(v) && Math.abs(v - cs[i]) < 0.011);
-
   document.querySelectorAll('.opt').forEach(b => b.disabled = true);
   q.ans.forEach((_,i)=>{ const inp = el('ansInput'+i); if(inp) inp.disabled = true; });
   const subBtn = document.querySelector('#ansForm button'); if(subBtn) subBtn.disabled = true;
   document.querySelectorAll('.mk-btn').forEach(b => b.disabled = true);
-
   if(state.answerMode === 'choice' && optIdx >= 0) _highlightChoiceMulti(q, optIdx);
-
   if(ok){
     const gain = _finishAnswerCommon(true);
     el('feedback').className = 'feedback good';
-    el('feedback').innerHTML = `Верно! +${gain}` +
-      (state.streak > 1 ? ` (серия ${state.streak})` : '') +
-      (q.sol ? `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>` : '');
+    el('feedback').innerHTML = `Верно! +${gain}` + (state.streak > 1 ? ` (серия ${state.streak})` : '') + (q.sol ? `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${escapeHtml(q.sol).replace(/\n/g,'<br>')}</span>` : '');
   } else {
     _finishAnswerCommon(false);
     state.mistakes.push({...q, userAnswer: values});
     el('feedback').className = 'feedback bad';
-    let fbText = (timeout ? 'Время вышло. ' : 'Неверно. ') + 'Правильный ответ: ' + q.ans.join(' и ');
-    if(q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${q.sol.replace(/\n/g,'<br>')}</span>`;
+    let fbText = (timeout ? 'Время вышло. ' : 'Неверно. ') + 'Правильный ответ: ' + q.ans.map(formatVal).join(' и ');
+    if(q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${escapeHtml(q.sol).replace(/\n/g,'<br>')}</span>`;
     el('feedback').innerHTML = fbText;
   }
-  _finalizeAnswer(ok, 0, q);
+  _finalizeAnswer();
+}
+function answerWithString(value, optIdx, timeout){
+  if(state.answered) return; state.answered = true; clearInterval(state.timer);
+  const q = state.questions[state.idx];
+  const ok = normalizeStr(value) === normalizeStr(q.a);
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  if(optIdx >= 0) _highlightChoiceString(q, optIdx);
+  else {
+    document.querySelectorAll('.opt').forEach((b,i)=>{
+      if(normalizeStr(state.currentOpts[i]) === normalizeStr(q.a)) b.classList.add('correct');
+    });
+  }
+  if(ok){
+    const gain = _finishAnswerCommon(true);
+    el('feedback').className = 'feedback good';
+    el('feedback').innerHTML = `Верно! +${gain}` + (state.streak > 1 ? ` (серия ${state.streak})` : '') + (q.sol ? `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${escapeHtml(q.sol)}</span>` : '');
+  } else {
+    _finishAnswerCommon(false);
+    state.mistakes.push({...q, userAnswer: value});
+    el('feedback').className = 'feedback bad';
+    let fbText = (timeout ? 'Время вышло. ' : 'Неверно. ') + 'Правильный ответ: ' + q.a;
+    if(q.sol) fbText += `<br><span style="font-size:13px;opacity:0.8;font-weight:400;">${escapeHtml(q.sol)}</span>`;
+    el('feedback').innerHTML = fbText;
+  }
+  _finalizeAnswer();
 }
 
 function nextQ(){
@@ -1591,103 +1659,74 @@ document.addEventListener('keydown', (e) => {
   if (!el('s-quiz').classList.contains('active')) return;
   const target = e.target;
   const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA';
-  
   if (e.key === 'Enter') {
-    if (el('nextBtn').style.display === 'block' && !isTyping) {
-      e.preventDefault(); nextQ();
-    }
+    if (el('nextBtn').style.display === 'block' && !isTyping) { e.preventDefault(); nextQ(); }
     return;
   }
-  
   if (isTyping) return;
-  
-  if (state.answerMode === 'choice' && !state.answered) {
+  if (!state.answered) {
+    const opts = document.querySelectorAll('.opt');
     const num = parseInt(e.key);
-    if (num >= 1 && num <= 4) {
-      const opts = document.querySelectorAll('.opt');
-      if (opts[num - 1]) {
-        e.preventDefault();
-        opts[num - 1].click();
-      }
-    }
+    if (num >= 1 && num <= 4 && opts[num-1]) { e.preventDefault(); opts[num-1].click(); }
   }
-  
-  if ((e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') && el('hintBtn').style.display !== 'none') {
-    showHint();
-  }
+  if ((e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') && el('hintBtn').style.display !== 'none') showHint();
 });
 
 /* ================= КОНФЕТТИ ================= */
 function confetti(){
-  const box = el('confetti');
-  box.innerHTML = '';
-  const colors = ['#5eead4', '#22d3ee', '#4ade80', '#fcd34d', '#f87171', '#a78bfa'];
-  for (let i = 0; i < 90; i++) {
-    const p = document.createElement('div');
-    p.className = 'conf-piece';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.top = '-30px';
-    p.style.background = colors[Math.floor(Math.random() * colors.length)];
-    p.style.animationDelay = (Math.random() * 0.6) + 's';
-    p.style.animationDuration = (2 + Math.random() * 1.5) + 's';
-    p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+  const box = el('confetti'); box.innerHTML = '';
+  const colors = ['#5eead4','#22d3ee','#4ade80','#fcd34d','#f87171','#a78bfa'];
+  for(let i=0;i<90;i++){
+    const p = document.createElement('div'); p.className='conf-piece';
+    p.style.left = Math.random()*100+'%'; p.style.top = '-30px';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDelay = (Math.random()*0.6)+'s';
+    p.style.animationDuration = (2+Math.random()*1.5)+'s';
+    p.style.transform = 'rotate('+(Math.random()*360)+'deg)';
     box.appendChild(p);
   }
-  setTimeout(() => { box.innerHTML = ''; }, 5000);
+  setTimeout(()=>{ box.innerHTML=''; }, 5000);
 }
 
 /* ================= РЕЗУЛЬТАТ ================= */
 function finish(){
   clearInterval(state.timer);
   const total = state.count, correct = state.correct;
-  const pct = total ? Math.round(correct / total * 100) : 0;
-
+  const pct = total ? Math.round(correct/total*100) : 0;
   const s = store.get();
   const prevBest = s.best || 0;
-  s.total = (s.total || 0) + state.score; s.games = (s.games || 0) + 1;
+  s.total = (s.total||0) + state.score; s.games = (s.games||0) + 1;
   const isRecord = state.score > prevBest; if(isRecord) s.best = state.score;
   store.set(s);
-
   let big = pct+'%', title = 'Стоит повторить теорию';
   if(pct === 100) title='Идеально! 🎉'; else if(pct >= 80) title='Отличная работа'; else if(pct >= 60) title='Неплохо';
-
   el('resEmoji').textContent = big; el('resTitle').textContent = title;
   el('resGrid').innerHTML = `
     <div class="witem"><span>Верно</span><b>${correct}/${total}</b></div>
     <div class="witem"><span>Очки</span><b>${state.score}</b></div>
     <div class="witem"><span>Серия</span><b>${state.bestStreak}</b></div>`;
   el('recordInfo').innerHTML = isRecord ? '🏆 Новый рекорд. Прошлый: ' + prevBest : 'Рекорд: <b>' + s.best + '</b> · Всего: <b>' + s.total + '</b>';
-
   if (state.mistakes.length > 0) {
     el('reviewBox').style.display = 'block';
     el('reviewList').innerHTML = state.mistakes.map(m => {
-      const correctAns = Array.isArray(m.ans) ? m.ans.join(' и ') : fmt(m.a);
+      const correctAns = Array.isArray(m.ans) ? m.ans.map(formatVal).join(' и ') : formatVal(m.a);
       let userAns;
-      if (Array.isArray(m.userAnswer)) {
-        userAns = m.userAnswer.map(v => isNaN(v) ? '?' : fmt(v)).join(' и ');
-      } else {
-        userAns = isNaN(m.userAnswer) ? 'Нет' : fmt(m.userAnswer);
-      }
-      const sol = m.sol ? m.sol.replace(/\n/g, '<br>') : '';
+      if (Array.isArray(m.userAnswer)) userAns = m.userAnswer.map(v => isNaN(v) ? '?' : fmt(v)).join(' и ');
+      else if (typeof m.userAnswer === 'string') userAns = m.userAnswer || '—';
+      else userAns = isNaN(m.userAnswer) ? 'Нет' : fmt(m.userAnswer);
+      const sol = m.sol ? escapeHtml(m.sol).replace(/\n/g,'<br>') : '';
       return `
         <div style="background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px;">
           <div style="font-size: 13px; color: var(--dim); margin-bottom: 4px;">${m.topic}</div>
           <div style="font-weight: 600; margin-bottom: 8px;">${escapeHtml(m.q.split('\n')[0])}...</div>
-          <div style="font-size: 14px; color: var(--good);">Правильно: ${correctAns}</div>
-          <div style="font-size: 14px; color: var(--bad); margin-bottom: 8px;">Твой ответ: ${userAns}</div>
-          ${sol ? `
-            <details style="margin-top: 8px;">
-              <summary style="cursor: pointer; color: var(--acc); font-size: 14px; font-weight: 600; outline: none;">Показать полное решение</summary>
-              <div style="margin-top: 8px; padding: 10px; background: var(--bg); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: pre-wrap; color: var(--txt);">${sol}</div>
-            </details>
-          ` : ''}
-        </div>
-      `;
+          <div style="font-size: 14px; color: var(--good);">Правильно: ${escapeHtml(correctAns)}</div>
+          <div style="font-size: 14px; color: var(--bad); margin-bottom: 8px;">Твой ответ: ${escapeHtml(userAns)}</div>
+          ${sol ? `<details style="margin-top: 8px;"><summary style="cursor: pointer; color: var(--acc); font-size: 14px; font-weight: 600; outline: none;">Показать полное решение</summary><div style="margin-top: 8px; padding: 10px; background: var(--bg); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: pre-wrap; color: var(--txt);">${sol}</div></details>` : ''}
+        </div>`;
     }).join('');
   } else {
     el('reviewBox').style.display = 'none';
   }
-
   show('s-result');
   if (pct === 100) confetti();
 }
