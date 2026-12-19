@@ -20,6 +20,7 @@
   --bad: #ef4444; --good: #22c55e;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+::selection { background: var(--acc); color: var(--bg); }
 body {
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
   background: var(--bg); color: var(--txt);
@@ -28,22 +29,34 @@ body {
   font-size: 15px; line-height: 1.5; transition: background 0.3s, color 0.3s;
   -webkit-font-smoothing: antialiased;
 }
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(700px circle at 15% 0%, rgba(94,234,212,.07), transparent 60%),
+    radial-gradient(700px circle at 85% 15%, rgba(34,211,238,.05), transparent 60%);
+}
+:root.light-theme body::before {
+  background:
+    radial-gradient(700px circle at 15% 0%, rgba(13,148,136,.06), transparent 60%),
+    radial-gradient(700px circle at 85% 15%, rgba(2,132,199,.05), transparent 60%);
+}
 .app { width: 100%; max-width: 680px; position: relative; }
-.screen { display: none; animation: fade .2s ease-out; }
+.screen { display: none; animation: fade .22s ease-out; }
 .screen.active { display: block; }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .top-controls { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 100; }
-.icon-btn { background: var(--panel); border: 1px solid var(--line); color: var(--txt); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: .2s; }
-.icon-btn:hover { background: var(--panel2); border-color: var(--line2); }
+.icon-btn { background: var(--panel); border: 1px solid var(--line); color: var(--txt); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: .2s; box-shadow: 0 6px 18px -8px rgba(0,0,0,.5); }
+.icon-btn:hover { background: var(--panel2); border-color: var(--line2); transform: translateY(-1px); }
 
-.logo { font-size: 30px; font-weight: 900; letter-spacing: -1.2px; text-align: center; margin-bottom: 4px; }
+.logo { font-size: 30px; font-weight: 900; letter-spacing: -1.2px; text-align: center; margin-bottom: 4px; text-shadow: 0 0 32px rgba(94,234,212,.25); }
 .logo .sub { color: var(--acc); font-weight: 700; font-size: 22px; letter-spacing: -.5px; }
 .tagline { text-align: center; color: var(--dim); font-size: 13.5px; margin-bottom: 26px; line-height: 1.7; }
 .tagline-punch { display: block; margin-top: 10px; color: var(--acc); font-style: italic; font-weight: 600; font-size: 14px; }
 
 .wallet { display: flex; gap: 8px; margin-bottom: 24px; }
-.witem { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; transition: background 0.3s; }
+.witem { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; transition: background 0.3s, border-color .2s; }
+.witem:hover { border-color: var(--line2); }
 .witem span { display: block; font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 4px; }
 .witem b { font-size: 18px; color: var(--acc); font-weight: 700; font-variant-numeric: tabular-nums; }
 
@@ -54,11 +67,24 @@ body {
 .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--acc), var(--acc2)); opacity: .6; transition: .18s; }
 .card:hover::before { opacity: 1; }
 .card:hover { background: var(--panel2); border-color: var(--line2); transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(94, 234, 212, .25); }
-.card .ttl { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+.card .ttl { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.card .ic { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: rgba(94,234,212,.12); color: var(--acc); font-weight: 800; font-size: 15px; flex: 0 0 auto; }
 .card .desc { font-size: 12.5px; color: var(--dim); font-weight: 400; line-height: 1.4; }
+.card[data-subj="geo"]::before { background: linear-gradient(180deg,#a78bfa,#818cf8); }
+.card[data-subj="geo"] .ic { color:#a78bfa; background: rgba(167,139,250,.12); }
+.card[data-subj="rus"]::before { background: linear-gradient(180deg,#fcd34d,#fb923c); }
+.card[data-subj="rus"] .ic { color:#fcd34d; background: rgba(252,211,77,.12); }
+.card[data-subj="phys"]::before { background: linear-gradient(180deg,#f87171,#fb7185); }
+.card[data-subj="phys"] .ic { color:#f87171; background: rgba(248,113,113,.12); }
+.card[data-subj="geo"]:hover { box-shadow: 0 12px 30px -12px rgba(167,139,250,.3); }
+.card[data-subj="rus"]:hover { box-shadow: 0 12px 30px -12px rgba(252,211,77,.25); }
+.card[data-subj="phys"]:hover { box-shadow: 0 12px 30px -12px rgba(248,113,113,.25); }
+
+.foot { text-align: center; margin-top: 28px; color: var(--dim); font-size: 11px; letter-spacing: .7px; text-transform: uppercase; opacity: .55; }
 
 .btn { background: var(--panel); border: 1px solid var(--line); color: var(--txt); padding: 14px 18px; border-radius: 12px; font-size: 15px; font-family: inherit; font-weight: 600; cursor: pointer; transition: .15s; }
 .btn:hover:not(:disabled) { background: var(--panel2); border-color: var(--line2); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(.985); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.primary { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: var(--bg); font-weight: 800; border: none; }
 .btn.primary:hover:not(:disabled) { box-shadow: 0 10px 26px -8px rgba(94, 234, 212, .5); }
@@ -184,6 +210,23 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
 .conf-piece { position: absolute; width: 8px; height: 14px; border-radius: 2px; animation: fall 2.5s ease-in forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+#s-home { position: relative; }
+.zombo-pin {
+  position: absolute; width: 156px; background: var(--panel);
+  border: 1px solid var(--line2); border-radius: 12px; padding: 7px 7px 9px;
+  box-shadow: 0 14px 32px -10px rgba(0,0,0,.65); z-index: 25; cursor: pointer;
+  user-select: none; transition: transform .18s ease, box-shadow .18s ease;
+}
+.zombo-pin:hover { transform: scale(1.04) rotate(0deg) !important; box-shadow: 0 18px 40px -10px rgba(94,234,212,.3); z-index: 30; }
+.zombo-pin img { width: 100%; height: 86px; object-fit: cover; border-radius: 7px; display: block; border: 1px solid var(--line); pointer-events: none; }
+.zombo-cap { margin-top: 6px; font-size: 10.5px; line-height: 1.3; color: var(--dim); text-align: center; font-family: 'JetBrains Mono', monospace; }
+@media (max-width: 1040px) {
+  .zombo-pin { position: relative; margin: 18px auto 0; display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -206,23 +249,29 @@ canvas.geo-canvas { margin-top: 15px; max-width: 100%; border-radius: 8px; }
   </p>
   <div class="wallet" id="wallet"></div>
   <div class="grid2">
-    <button class="card" onclick="chooseSubject('alg')">
-      <div class="ttl">Алгебра</div>
+    <button class="card" data-subj="alg" onclick="chooseSubject('alg')">
+      <div class="ttl"><span class="ic">∑</span>Алгебра</div>
       <div class="desc">Дроби, уравнения, степени, дискриминант, Виета</div>
     </button>
-    <button class="card" onclick="chooseSubject('geo')">
-      <div class="ttl">Геометрия</div>
-      <div class="desc">Площади, периметры, фигуры</div>
+    <button class="card" data-subj="geo" onclick="chooseSubject('geo')">
+      <div class="ttl"><span class="ic">△</span>Геометрия</div>
+      <div class="desc">Площади, периметры, Пифагор, фигуры</div>
     </button>
-    <button class="card" onclick="chooseSubject('rus')">
-      <div class="ttl">Русский язык</div>
+    <button class="card" data-subj="rus" onclick="chooseSubject('rus')">
+      <div class="ttl"><span class="ic">✎</span>Русский язык</div>
       <div class="desc">Орфография, ударения, пунктуация, 5–8 класс</div>
     </button>
-    <button class="card" onclick="chooseSubject('phys')">
-      <div class="ttl">Физика</div>
+    <button class="card" data-subj="phys" onclick="chooseSubject('phys')">
+      <div class="ttl"><span class="ic">⚡</span>Физика</div>
       <div class="desc">Механика, теплота, электричество</div>
     </button>
   </div>
+  <div class="zombo-pin" id="zomboPin" title="клик — перекинуть" onclick="placeZomboPin()">
+    <img src="zombo.jpg" alt="real zombo"
+      onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23181d24%22/><text x=%2250%25%22 y=%2245%25%22 fill=%22%235eead4%22 font-size=%2214%22 text-anchor=%22middle%22 font-family=%22monospace%22>zombo.jpg</text><text x=%2250%25%22 y=%2265%25%22 fill=%22%237c8695%22 font-size=%2211%22 text-anchor=%22middle%22 font-family=%22monospace%22>m0NESY_</text></svg>'">
+    <div class="zombo-cap">405 часов в cs, real zombo</div>
+  </div>
+  <div class="foot">выживание начинается с правил</div>
 </section>
 
 <section id="s-mode" class="screen">
@@ -644,6 +693,24 @@ function drawGeometry(canvasId, type, params) {
     ctx.fillText('d₁ = ' + d1, cx, cy + d2Px/2 + 14);
     ctx.fillText('d₂ = ' + d2, cx + d1Px/2 + 30, cy);
   }
+  else if (type === 'pythagoras') {
+    const a = params.a || 3, b = params.b || 4;
+    const scale = Math.min(drawW/(a+b*0.3), drawH/b) * 0.7;
+    const aPx = a*scale, bPx = b*scale;
+    const x = (W - aPx)/2 - 10, y = (H - bPx)/2 + 10;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, y + bPx);
+    ctx.lineTo(x + aPx, y + bPx);
+    ctx.closePath();
+    ctx.stroke();
+    rightAngleMark(x, y + bPx, 10, 1, -1);
+    ctx.fillStyle = colorLine; ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.fillText('a = ' + a, x - 16, y + bPx/2);
+    ctx.fillText('b = ' + b, x + aPx/2, y + bPx + 14);
+    ctx.fillStyle = colorAccent;
+    ctx.fillText('c = ?', x + aPx/2 + 20, y + bPx/2 - 10);
+  }
   canvas.style.display = 'block';
 }
 
@@ -771,6 +838,35 @@ function renderWallet(){
     <div class="witem"><span>Игр</span><b>${s.games||0}</b></div>`;
 }
 
+/* ================= ZOMBO PIN ================= */
+function placeZomboPin() {
+  const pin = el('zomboPin');
+  if (!pin) return;
+  const tilt = (Math.random() * 14 - 7).toFixed(1);
+  const wide = window.innerWidth >= 1040;
+  if (wide) {
+    const side = Math.random() < 0.5 ? 'left' : 'right';
+    const top = rnd(40, 260);
+    if (side === 'left') { pin.style.left = '-185px'; pin.style.right = 'auto'; }
+    else { pin.style.right = '-185px'; pin.style.left = 'auto'; }
+    pin.style.top = top + 'px';
+    pin.style.bottom = 'auto';
+    pin.style.margin = '0';
+  } else {
+    pin.style.left = 'auto';
+    pin.style.right = 'auto';
+    pin.style.top = 'auto';
+    pin.style.bottom = 'auto';
+    const align = pick(['left','center','right']);
+    pin.style.marginLeft = align === 'right' ? 'auto' : '0';
+    pin.style.marginRight = align === 'left' ? 'auto' : '0';
+  }
+  pin.style.transform = `rotate(${tilt}deg)`;
+}
+window.addEventListener('DOMContentLoaded', () => {
+  placeZomboPin();
+});
+
 /* ================= СОСТОЯНИЕ ================= */
 const state = {
   subject:null, mode:null, practiceOn:false,
@@ -812,6 +908,13 @@ const GEN = [
    if(d===1){ p=pick([5,15,30,40,60]); n=rnd(1,20)*50; }
    return { q:`Сколько составляет ${p}% от ${n}?`, a:p*n/100, sol:`${p}% = ${p/100}\n${n} · ${p/100} = ${p*n/100}` };
  }},
+{id:'reverse_percent', sub:'alg', topic:'Обратные проценты', grades:[7,8], hint:'Если после скидки p% цена стала X, исходная = X / (1 − p/100).',
+ gen(d){
+   const price = rnd(2,20)*100;
+   const p = pick([10,20,25,50]);
+   const newPrice = price*(100-p)/100;
+   return { q:`После скидки ${p}% товар стал стоить ${newPrice} руб.\nНайди исходную цену.`, a:price, sol:`Цена после скидки = ${100-p}% от исходной.\nИсходная = ${newPrice} / ${(100-p)/100} = ${price} руб.` };
+ }},
 {id:'ops', sub:'alg', topic:'Порядок действий', grades:[5,6,7,8], hint:'Сначала скобки, потом умножение/деление, затем сложение/вычитание.',
  gen(d){
    if(d===0){
@@ -841,6 +944,58 @@ const GEN = [
      const v = rnd(10,30), t = rnd(2,6), S = v*t;
      return { q:`Турист прошёл ${S} км со скоростью ${v} км/ч.\nСколько времени он был в пути?`, a:t, sol:`t = S / v = ${S} / ${v} = ${t} ч` };
    }
+ }},
+{id:'like_terms', sub:'alg', topic:'Приведение подобных', grades:[5,6,7], hint:'Складывай коэффициенты при одинаковых буквах.',
+ gen(d){
+   const a=rnd(2,9), b=rnd(2,9), c=rnd(1, Math.max(1, a+b-1));
+   const coeff = a+b-c;
+   return { q:`Упрости: ${a}x + ${b}x − ${c}x\nКакой коэффициент получится при x?`, a: coeff, sol:`(${a} + ${b} − ${c})x = ${coeff}x` };
+ }},
+{id:'proportion', sub:'alg', topic:'Пропорции', grades:[6,7,8], hint:'a/b = c/d → a·d = b·c. Найди неизвестное крест-накрест.',
+ gen(d){
+   const b=rnd(2,9), d=rnd(2,9), k=rnd(1,6);
+   const a=b*k, x=d*k;
+   return { q:`Реши пропорцию:\n${a}/${b} = x/${d}`, a:x, sol:`${a} · ${d} = ${b} · x\n${a*d} = ${b}x\nx = ${a*d}/${b} = ${x}` };
+ }},
+{id:'system', sub:'alg', topic:'Системы уравнений', grades:[7,8], hint:'Сложи или вычти уравнения, чтобы избавиться от одной переменной.',
+ gen(d){
+   const x=rnd(5,12), y=rnd(1,4);
+   if(rnd(0,1)===0){
+     const S=x+y, D=x-y;
+     return { q:`Реши систему:\nx + y = ${S}\nx − y = ${D}\n\nНайди x.`, a:x, sol:`Сложим уравнения: 2x = ${S} + ${D} = ${S+D}\nx = ${x}` };
+   } else {
+     const A=2*x+y, B=x+y;
+     return { q:`Реши систему:\n2x + y = ${A}\nx + y = ${B}\n\nНайди x.`, a:x, sol:`Вычтем второе из первого: x = ${A} − ${B} = ${x}` };
+   }
+ }},
+{id:'expand', sub:'alg', topic:'Раскрытие скобок', grades:[7,8], hint:'(x+a)(x+b) = x² + (a+b)x + ab.',
+ gen(d){
+   const a=rnd(1,9), b=rnd(1,9);
+   if(rnd(0,1)===0) return { q:`Раскрой скобки:\n(x + ${a})(x + ${b})\nВведи коэффициент при x.`, a:a+b, sol:`x² + (${a} + ${b})x + ${a*b} = x² + ${a+b}x + ${a*b}` };
+   return { q:`Раскрой скобки:\n(x + ${a})(x + ${b})\nВведи свободный член.`, a:a*b, sol:`x² + ${a+b}x + ${a*b}` };
+ }},
+{id:'frac_lin', sub:'alg', topic:'Уравнения с дробями', grades:[7,8], hint:'Умножь всё уравнение на общий знаменатель.',
+ gen(d){
+   const pairs=[[2,3],[2,4],[3,6],[4,5],[3,4]];
+   const [a,b]=pick(pairs);
+   const lcm=a*b/gcd(a,b);
+   const k=rnd(1,4);
+   const x=k*lcm;
+   const c=k*(lcm/a + lcm/b);
+   return { q:`Реши уравнение:\nx/${a} + x/${b} = ${c}`, a:x, sol:`Общий знаменатель ${lcm}:\n${lcm/a}x + ${lcm/b}x = ${c*lcm}\n${lcm/a+lcm/b}x = ${c*lcm}\nx = ${x}` };
+ }},
+{id:'ratio', sub:'alg', topic:'Отношения', grades:[6,7,8], hint:'Раздели число на сумму частей и умножь на нужную часть.',
+ gen(d){
+   const a=rnd(2,5), b=rnd(1,a-1), k=rnd(2,8), N=(a+b)*k;
+   return { q:`Число ${N} разделили в отношении ${a}:${b}.\nНайди большую часть.`, a:a*k, sol:`Всего частей: ${a}+${b}=${a+b}\nОдна часть: ${N}/${a+b}=${k}\nБольшая: ${a}·${k}=${a*k}` };
+ }},
+{id:'avg_num', sub:'alg', topic:'Среднее арифметическое', grades:[5,6,7], hint:'Сложи все числа и раздели на их количество.',
+ gen(d){
+   const arr=[]; let sum=0;
+   for(let i=0;i<4;i++){ const v=rnd(2,12); arr.push(v); sum+=v; }
+   const rem = sum % 4;
+   if(rem!==0){ arr[0] += (4 - rem); sum = arr.reduce((a,b)=>a+b,0); }
+   return { q:`Найди среднее арифметическое чисел:\n${arr.join(', ')}`, a: sum/4, sol:`(${arr.join(' + ')}) / 4 = ${sum} / 4 = ${sum/4}` };
  }},
 {id:'pow', sub:'alg', topic:'Степени', grades:[7,8], hint:'Степень числа — это умножение числа самого на себя.',
  gen(d){ const b=rnd(2,6); return {q:`${b}${SUP[2]}`, a:b*b, sol:`${b} · ${b} = ${b*b}`}; }},
@@ -879,6 +1034,12 @@ const GEN = [
  }},
 {id:'sqrtp', sub:'alg', topic:'Квадратные корни', grades:[8], hint:'Корень из квадрата числа равен самому числу.',
  gen(d){ const n=rnd(2,15); return {q:`√${n*n}`, a:n, sol:`√${n*n} = ${n} (так как ${n}² = ${n*n})`}; }},
+{id:'quad_d', sub:'alg', topic:'Дискриминант', grades:[8], hint:'D = b² − 4ac.',
+ gen(d){
+   const x1=rnd(-4,4)||1; let x2=rnd(-4,4)||2; if(x2===x1) x2+=1;
+   const b=-(x1+x2), c=x1*x2, D=b*b-4*c;
+   return { q:`Найди дискриминант уравнения:\n${formatQuadratic(1,b,c)}`, a:D, sol:`a=1, b=${b}, c=${c}\nD = ${b}² − 4·1·${c} = ${D}` };
+ }},
 {id:'disc', sub:'alg', topic:'Дискриминант', grades:[8], hint:'D = b² − 4ac. Если D ≥ 0: x₁,₂ = (−b ± √D) / (2a).',
  gen(d){
    const a = d===2 ? pick([1,1,2,3]) : 1;
@@ -902,7 +1063,7 @@ const GEN = [
    return { q:`Реши неравенство:\n${a}x ${sgn(b)} > ${a*x0+b}\n\nВведи граничное значение для x (x > ?)`, a:x0, sol:`${a}x > ${a*x0+b} ${sgn(-b)}\n${a}x > ${a*x0}\nx > ${x0}` };
  }},
 
-/* ---------- ГЕОМЕТРИЯ (без Пифагора) ---------- */
+/* ---------- ГЕОМЕТРИЯ ---------- */
 {id:'rect', sub:'geo', topic:'Прямоугольник', grades:[5,6,7,8], hint:'Площадь S = a · b. Периметр P = 2(a + b).',
  gen(d){
    const a=rnd(3,9), b=rnd(3,9), isArea = rnd(0,1)===0, isMissing = d>0 && rnd(0,1)===0;
@@ -925,6 +1086,37 @@ const GEN = [
    const a=rnd(3,9), b=rnd(3,9), c=rnd(Math.abs(a-b)+1,a+b-1);
    return { q:`Треугольник.\nСтороны: ${a}, ${b}, ${c}\nНайди периметр.`, a:a+b+c, sol:`P = ${a} + ${b} + ${c} = ${a+b+c}` };
  }},
+{id:'tri_angle', sub:'geo', topic:'Углы треугольника', grades:[5,6,7], hint:'Сумма углов треугольника = 180°.',
+ gen(d){
+   const a=rnd(30,80), b=rnd(30,80), c=180-a-b;
+   return { q:`В треугольнике два угла равны ${a}° и ${b}°.\nНайди третий угол.`, a:c, sol:`180° − ${a}° − ${b}° = ${c}°` };
+ }},
+{id:'pythagoras', sub:'geo', topic:'Теорема Пифагора', grades:[7,8], hint:'c² = a² + b², где c — гипотенуза.',
+ gen(d){
+   const triples=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]];
+   const [a,b,c]=pick(triples);
+   if(rnd(0,1)===0) return { q:`Прямоугольный треугольник.\nКатеты: ${a} и ${b}\nНайди гипотенузу c.`, a:c, draw:{type:'pythagoras',params:{a,b}}, sol:`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}\nc = ${c}` };
+   return { q:`Прямоугольный треугольник.\nГипотенуза c = ${c}\nКатет a = ${a}\nНайди катет b.`, a:b, draw:{type:'pythagoras',params:{a,b}}, sol:`b² = ${c}² − ${a}² = ${b*b}\nb = ${b}` };
+ }},
+{id:'circle', sub:'geo', topic:'Окружность', grades:[6,7,8], hint:'C = 2πr, S = πr². π ≈ 3,14.',
+ gen(d){
+   const r=rnd(2,10);
+   if(rnd(0,1)===0){ const C=Math.round(2*3.14*r*100)/100; return { q:`Радиус окружности r = ${r}.\nНайди длину окружности C (π ≈ 3,14).`, a:C, sol:`C = 2πr = 2 · 3,14 · ${r} = ${C}` }; }
+   const S=Math.round(3.14*r*r*100)/100;
+   return { q:`Радиус окружности r = ${r}.\nНайди площадь круга S (π ≈ 3,14).`, a:S, sol:`S = πr² = 3,14 · ${r}² = ${S}` };
+ }},
+{id:'cube', sub:'geo', topic:'Куб', grades:[5,6,7], hint:'V = a³, S = 6a².',
+ gen(d){
+   const a=rnd(2,8);
+   if(rnd(0,1)===0) return { q:`Ребро куба a = ${a}.\nНайди объём V.`, a:a*a*a, sol:`V = a³ = ${a}³ = ${a*a*a}` };
+   return { q:`Ребро куба a = ${a}.\nНайди площадь поверхности S.`, a:6*a*a, sol:`S = 6a² = 6 · ${a}² = ${6*a*a}` };
+ }},
+{id:'box', sub:'geo', topic:'Параллелепипед', grades:[5,6,7], hint:'V = abc, S = 2(ab + bc + ac).',
+ gen(d){
+   const a=rnd(2,7), b=rnd(2,7), c=rnd(2,7);
+   if(rnd(0,1)===0) return { q:`Параллелепипед: a = ${a}, b = ${b}, c = ${c}.\nНайди объём V.`, a:a*b*c, sol:`V = ${a} · ${b} · ${c} = ${a*b*c}` };
+   return { q:`Параллелепипед: a = ${a}, b = ${b}, c = ${c}.\nНайди площадь поверхности S.`, a:2*(a*b+b*c+a*c), sol:`S = 2(${a}·${b} + ${b}·${c} + ${a}·${c}) = ${2*(a*b+b*c+a*c)}` };
+ }},
 {id:'parallelogram', sub:'geo', topic:'Параллелограмм', grades:[8], hint:'Площадь S = a · h.',
  gen(d){ const a=rnd(4,12), h=rnd(3,8); return { q:`Параллелограмм.\nСторона a = ${a}\nВысота h = ${h}\nНайди площадь.`, a:a*h, draw:{type:'parallelogram',params:{a:a,h:h}}, sol:`S = ${a} · ${h} = ${a*h}` }; }},
 {id:'trapezoid', sub:'geo', topic:'Трапеция', grades:[8], hint:'S = (a + b)/2 · h.',
@@ -940,11 +1132,29 @@ const GEN = [
    const wrongs=shuffle(['а','о','е','и','я'].filter(x=>x!==correct)).slice(0,3);
    return { q:`Вставь пропущенную букву:\n«${word}»`, a:correct, choices:shuffle([correct,...wrongs]), sol:`${full} — проверочное слово «${check}»` };
  }},
+{id:'rus_altern', sub:'rus', topic:'Чередующиеся гласные', grades:[6,7,8], hint:'Раст/ращ → а, рос → о; лаг → а, лож → о; гар/гор, зар/зор, кас/кос зависят от ударения или суффикса -а-.',
+ gen(d){
+   const data=[['р_стение','а','растение (перед ст — а)'],['выр_сли','о','выросли (перед с — о)'],['прил_гательное','а','прилагательное (лаг — а)'],['пол_жить','о','положить (лож — о)'],['заг_рать','о','загорать (без ударения — о)'],['з_ря','а','заря (зар — а)'],['к_саться','а','касаться (суффикс -а- → кас)'],['к_снуться','о','коснуться (нет -а- → кос)']];
+   const [word,correct,sol]=pick(data);
+   return { q:`Вставь букву в корне с чередованием:\n«${word}»`, a:correct, choices:['а','о'], sol };
+ }},
 {id:'rus_zc', sub:'rus', topic:'Приставки на З/С', grades:[5,6,7], hint:'Перед глухими — С, перед звонкими — З.',
  gen(d){
    const data=[['бе...шумный','с','бесшумный (ш — глухая)'],['ра...бить','з','разбить (б — звонкая)'],['и...писать','с','исписать (п — глухая)'],['во...петь','с','воспеть (п — глухая)'],['бе...граничный','з','безграничный (г — звонкая)'],['ра...свет','с','рассвет (с — глухая, удвоение)'],['и...дать','з','издать (д — звонкая)'],['бе...полезный','с','бесполезный (п — глухая)']];
    const [word,correct,full]=pick(data);
    return { q:`Вставь букву на месте пропуска:\n«${word}»`, a:correct, choices:['з','с','сс','зз'], sol:full };
+ }},
+{id:'rus_pre_pri', sub:'rus', topic:'Приставки ПРЕ/ПРИ', grades:[6,7,8], hint:'ПРИ — приближение, присоединение, неполное действие; ПРЕ — очень или пере-.',
+ gen(d){
+   const data=[['пр_ехать','и','приехать (приближение)'],['пр_шить','и','пришить (присоединение)'],['пр_открыть','и','приоткрыть (неполное действие)'],['пр_красный','е','прекрасный (очень)'],['пр_градить','е','преградить (пере-)'],['пр_школьный','и','пришкольный (около)'],['пр_большой','е','пребольшой (очень)'],['пр_сесть','и','присесть (неполное действие)']];
+   const [word,correct,sol]=pick(data);
+   return { q:`Вставь букву в приставке:\n«${word}»`, a:correct, choices:['и','е'], sol };
+ }},
+{id:'rus_o_yo', sub:'rus', topic:'О/Ё после шипящих', grades:[6,7,8], hint:'В корне под ударением пиши Ё, если можно подобрать однокоренное с Е. Исключения: шов, шорох, капюшон.',
+ gen(d){
+   const data=[['ж_лтый','ё','жёлтый — желтеть'],['ш_пот','ё','шёпот — шептать'],['ш_в','о','шов (исключение)'],['ш_рох','о','шорох (исключение)'],['щ_лкать','ё','щёлкать'],['ч_рный','ё','чёрный — чернеть'],['крыж_вник','о','крыжовник (исключение)'],['ж_лудь','ё','жёлудь']];
+   const [word,correct,sol]=pick(data);
+   return { q:`Вставь букву после шипящей:\n«${word}»`, a:correct, choices:['о','ё'], sol };
  }},
 {id:'rus_tsya', sub:'rus', topic:'-ТСЯ и -ТЬСЯ', grades:[5,6,7], hint:'«что делать?» — ТЬСЯ, «что делает/делают?» — ТСЯ.',
  gen(d){
@@ -967,13 +1177,11 @@ const GEN = [
  }},
 {id:'rus_punct', sub:'rus', topic:'Пунктуация', grades:[6,7], hint:'Однородные с одиночным И — без запятой. Две основы — запятая.',
  gen(d){
-   const data=[['Он пришёл _ и сел отдыхать.','нет','Однородные сказуемые с одиночным И — запятая не нужна.'],['Солнце село _ и стало темно.','да','Две основы — нужна запятая.'],['Ветер дул _ и срывал листья.','нет','Однородные сказуемые — запятая не нужна.'],['Ветер дул _ и листья падали.','да','Две основы — нужна запятая.'],['Мама попросила _ чтобы я помыл посуду.','да','СПП с союзом «чтобы» — нужна запятая.'],['Он сказал _ что придёт.','да','СПП с союзом «что» — нужна запятая.'],['Мы увидели _ как всходит солнце.','да','СПП с союзом «как» — нужна запятая.'],['Когда стемнело _ мы зажгли костёр.','да','Придаточное времени — нужна запятая.']];
+   const data=[['Он пришёл _ и сел отдыхать.','нет','Однородные сказуемые с одиночным И — запятая не нужна.'],['Солнце село _ и стало темно.','да','Две основы — нужна запятая.'],['Ветер дул _ и срывал листья.','нет','Однородные сказуемые — запятая не нужна.'],['Ветер дул _ и листья падали.','да','Две основы — нужна запятая.'],['Мама попросила _ чтобы я помыл посуду.','да','СПП с союзом «чтобы» — нужна запятая.'],['Он сказал _ что придёт.','да','СПП с союзом «что» — нужна запятая.'],['Мы увидели _ как всходит солнце.','да','СПП с союзом «как» — нужна запятая.'],['Когда стемнело _ мы зажгли костёр.','да','Придаточное времени — нужна запятая.'],['Коля _ принеси воды.','да','Обращение «Коля» — запятая.'],['Конечно _ мы придём.','да','Вводное слово «конечно» — запятая.'],['Он пришёл _ и сразу лёг спать.','нет','Однородные сказуемые — запятая не нужна.'],['Он пришёл _ и все замолчали.','да','Две основы — нужна запятая.']];
    const [sentence,correct,sol]=pick(data);
    return { q:`Нужна ли запятая на месте пропуска?\n«${sentence}»`, a:correct, choices:['да','нет'], sol };
  }},
-
-/* ---------- РУССКИЙ: ЗАПЯТЫЕ (вдохновлено текстами) ---------- */
-{id:'rus_comma_volhey', sub:'rus', topic:'Запятые', grades:[7,8], hint:'Ищи две грамматические основы, союзы а/но, обращения и придаточные части.',
+{id:'rus_comma_extra', sub:'rus', topic:'Запятые', grades:[7,8], hint:'Ищи две грамматические основы, союзы а/но, обращения и придаточные части.',
  gen(d){
    const data=[
      ['Очень долгая дорога _ мысли в голове о ней.','да','Две основы: «дорога» и «мысли» — нужна запятая.'],
@@ -985,9 +1193,9 @@ const GEN = [
      ['Ты говоришь _ что нету друга, но тут много имён.','да','СПП с союзом «что» — нужна запятая.'],
      ['Милая _ прости _ но у меня больше нету сил.','да','Обращение «Милая» и союз «но» — нужны запятые.'],
      ['В моей хате кто-то третий _ но вчера нас было двое.','да','Союз «но» между частями — нужна запятая.'],
-     ['Я так долго думал _ потом неделями жалел.','да','Две основы / однородные? — нужна запятая.'],
-     ['И дождь стучал мне по окну _ на где-то 200 децибел.','да','Уточнение «на 200 децибел» — нужна запятая.'],
-     ['Сигарета за сигой _ я так долго терпел.','да','Бессоюзное сложное предложение — нужна запятая.'],
+     ['Я так долго думал _ потом неделями жалел.','да','Бессоюзное сложное — нужна запятая.'],
+     ['И дождь стучал мне по окну _ на где-то 200 децибел.','да','Уточнение — нужна запятая.'],
+     ['Сигарета за сигой _ я так долго терпел.','да','Бессоюзное сложное — нужна запятая.'],
      ['Ты вирус _ от которого я так долго болел.','да','Придаточное определительное — нужна запятая.'],
      ['Когда я понимал _ то, что это всё искреннее.','да','Придаточное времени — нужна запятая.'],
      ['Цвет твоих глаз изменился с голубых _ прямо на серый.','да','Уточнение — нужна запятая.'],
@@ -1003,7 +1211,7 @@ const GEN = [
      ['Может _ я тебя любил _ но это было так давно.','да','Вводное слово и союз «но» — нужны запятые.'],
      ['Но я не знаю почему _ я тебя снова вспоминаю.','да','Бессоюзное сложное — нужна запятая.'],
      ['Ну неужели на этом конец и точка?','нет','Одно простое предложение — запятая не нужна.'],
-     ['Чей-то сын и чья-то дочка _ врали друг другу в глаза под красивой оболочкой.','да','Две основы? / однородные — нужна запятая.'],
+     ['Чей-то сын и чья-то дочка _ врали друг другу в глаза под красивой оболочкой.','да','Две основы / однородные — нужна запятая.'],
      ['Капли крови в салоне нового немца _ и моё тело похудело, ведь у тела нет сердца.','да','Союз «и» между основами — нужна запятая.'],
      ['Да _ я урод, а ты красива _ ненавижу сам себя.','да','Частица «да» и союз «а» — нужны запятые.'],
      ['Я сел в вагон локомотива _ на билеты не смотря.','да','Деепричастный оборот — нужна запятая.'],
@@ -1040,6 +1248,12 @@ const GEN = [
    const data=[['вчера','наречие',['наречие','предлог','союз','частица']],['из-за','предлог',['наречие','предлог','союз','частица']],['но','союз',['наречие','предлог','союз','частица']],['не','частица',['наречие','предлог','союз','частица']],['бы','частица',['наречие','предлог','союз','частица']],['ах','междометие',['междометие','наречие','союз','предлог']],['быстро','наречие',['наречие','предлог','союз','частица']],['потому что','союз',['наречие','предлог','союз','частица']]];
    const [word,correct,opts]=pick(data);
    return { q:`Определи часть речи слова «${word}»:`, a:correct, choices:shuffle([...opts]), sol:`«${word}» — ${correct}` };
+ }},
+{id:'rus_tyre', sub:'rus', topic:'Тире в предложении', grades:[8], hint:'Тире ставится между подлежащим и сказуемым, если оба выражены существительными в им. п.',
+ gen(d){
+   const data=[['Москва _ столица России.','да','Москва (сущ.) — столица (сущ.) → тире.'],['Он _ врач.','нет','Он — местоимение, тире обычно не ставится.'],['Байкал _ самое глубокое озеро.','да','Байкал (сущ.) — озеро (сущ.) → тире.'],['Наш класс _ дружный.','нет','Класс (сущ.) — дружный (прил.) → тире не обязательно.'],['Учить _ значит повторять.','да','Инфинитив — инфинитив → тире.'],['Лес _ это наше богатство.','да','Сущ. — сущ. → тире.']];
+   const [s,correct,sol]=pick(data);
+   return { q:`Нужно ли тире на месте пропуска?\n«${s}»`, a:correct, choices:['да','нет'], sol };
  }},
 {id:'rus_text', sub:'rus', topic:'Текст и его признаки', grades:[8], hint:'Тема — о чём; идея — главная мысль; связность, цельность, завершённость.',
  gen(d){
@@ -1106,6 +1320,11 @@ const GEN = [
  }},
 {id:'phys_density', sub:'phys', topic:'Плотность', grades:[5,6,7,8], hint:'ρ = m / V.',
  gen(d){ const V=pick([2,4,5,10,20,25,50]), rho=rnd(2,10), m=rho*V; return { q:`Масса m = ${m} г, объём V = ${V} см³.\nНайди плотность ρ (в г/см³).`, a:rho, sol:`ρ = m / V = ${m} / ${V} = ${rho} г/см³` }; }},
+{id:'phys_density_rev', sub:'phys', topic:'Плотность', grades:[6,7,8], hint:'m = ρV, V = m/ρ.',
+ gen(d){ const rho=rnd(2,10), V=pick([2,4,5,10,20]); const m=rho*V;
+   if(rnd(0,1)===0) return { q:`Плотность вещества ρ = ${rho} г/см³, объём V = ${V} см³.\nНайди массу m (в г).`, a:m, sol:`m = ρV = ${rho} · ${V} = ${m} г` };
+   return { q:`Масса тела m = ${m} г, плотность ρ = ${rho} г/см³.\nНайди объём V (в см³).`, a:V, sol:`V = m/ρ = ${m} / ${rho} = ${V} см³` };
+ }},
 {id:'phys_force', sub:'phys', topic:'Сила тяжести', grades:[5,6,7,8], hint:'F = m · g, g ≈ 10 Н/кг.',
  gen(d){ const m=rnd(1,20); return { q:`Найди силу тяжести для тела массой m = ${m} кг.\n(g = 10 Н/кг)`, a:m*10, sol:`F = m · g = ${m} · 10 = ${m*10} Н` }; }},
 {id:'phys_work', sub:'phys', topic:'Работа', grades:[6,7,8], hint:'A = F · S.',
@@ -1114,8 +1333,14 @@ const GEN = [
  gen(d){ const t=pick([2,3,4,5,10]), N=rnd(5,30), A=N*t; return { q:`Работа A = ${A} Дж за t = ${t} с.\nНайди мощность N (в ваттах).`, a:N, sol:`N = A / t = ${A} / ${t} = ${N} Вт` }; }},
 {id:'phys_pressure', sub:'phys', topic:'Давление', grades:[6,7,8], hint:'p = F / S.',
  gen(d){ const S=pick([2,4,5,10]), p=rnd(10,80), F=p*S; return { q:`Сила F = ${F} Н на площадь S = ${S} м².\nНайди давление p (в паскалях).`, a:p, sol:`p = F / S = ${F} / ${S} = ${p} Па` }; }},
+{id:'phys_pressure_rev', sub:'phys', topic:'Давление', grades:[7,8], hint:'F = p · S.',
+ gen(d){ const p=rnd(10,80), S=pick([2,4,5,10]); return { q:`Давление p = ${p} Па, площадь S = ${S} м².\nНайди силу F (в ньютонах).`, a:p*S, sol:`F = pS = ${p} · ${S} = ${p*S} Н` }; }},
+{id:'phys_liquid', sub:'phys', topic:'Давление жидкости', grades:[7,8], hint:'p = ρgh, g = 10.',
+ gen(d){ const h=rnd(1,10), p=1000*10*h; return { q:`Найди давление воды на глубине h = ${h} м.\n(ρ = 1000 кг/м³, g = 10 Н/кг)`, a:p, sol:`p = ρgh = 1000 · 10 · ${h} = ${p} Па` }; }},
 {id:'phys_energy', sub:'phys', topic:'Кинетическая энергия', grades:[7,8], hint:'E = m·v² / 2.',
  gen(d){ const m=rnd(1,6), v=2*rnd(1,5), E=m*v*v/2; return { q:`Тело массой m = ${m} кг движется со скоростью v = ${v} м/с.\nНайди кинетическую энергию E (в джоулях).`, a:E, sol:`E = m·v² / 2 = ${m}·${v}² / 2 = ${E} Дж` }; }},
+{id:'phys_potential', sub:'phys', topic:'Потенциальная энергия', grades:[7,8], hint:'Eп = mgh, g = 10 Н/кг.',
+ gen(d){ const m=rnd(1,10), h=rnd(1,10); return { q:`Тело массой m = ${m} кг поднято на высоту h = ${h} м.\nНайди потенциальную энергию Eп (в джоулях).\n(g = 10 Н/кг)`, a:m*10*h, sol:`Eп = mgh = ${m} · 10 · ${h} = ${m*10*h} Дж` }; }},
 {id:'phys_ohm', sub:'phys', topic:'Закон Ома', grades:[7,8], hint:'I = U / R.',
  gen(d){ const R=pick([2,3,4,5,10]), I=rnd(1,10), U=I*R, mode=rnd(0,2);
    if(mode===0) return { q:`Напряжение U = ${U} В, сопротивление R = ${R} Ом.\nНайди силу тока I (в амперах).`, a:I, sol:`I = U / R = ${U} / ${R} = ${I} А` };
@@ -1168,12 +1393,20 @@ const THEORY = {
 alg:[
 {t:'Порядок действий', how:['Сначала — скобки','Потом — степени и корни','Затем — умножение и деление','В конце — сложение и вычитание'], f:['( ) → aⁿ, √ → · и : → + и −'], ex:'2 + 3 · 4 = 14\n(2 + 3) · 4 = 20\n2 + 3² = 11', tip:'Сомневаешься — расставь скобки явно.'},
 {t:'Проценты', how:['Раздели процент на 100','Умножь число на дробь'], f:['p% = p / 100','p% от n = n · p / 100'], ex:'20% от 150 = 30\nСкидка 10% от 500 = 450', tip:'10% — подели на 10; 50% — на 2; 25% — на 4; 20% — на 5.'},
+{t:'Обратные проценты', how:['Если после скидки p% цена стала X','Исходная = X / (1 − p/100)'], f:['X = цена · (1 − p/100)','цена = X / (1 − p/100)'], ex:'После скидки 20% цена 400 руб.\nИсходная = 400 / 0,8 = 500 руб.', tip:'Не путай скидку с новым числом процентов.'},
 {t:'Дроби', how:['Одинаковые знаменатели — складывай числители','Разные — приведи к общему','Умножай числитель на то же, что и знаменатель'], f:['a/c ± b/c = (a ± b)/c','a/b + c/d = (ad + bc)/(bd)','a/b · c/d = (a·c)/(b·d)'], ex:'1/2 + 1/3 = 5/6\n2/3 · 4/5 = 8/15', tip:'Общий знаменатель = произведение знаменателей.'},
+{t:'Уравнения с дробями', how:['Найди общий знаменатель','Умножь всё уравнение на него','Сократи и реши'], f:['x/a + x/b = c','умножаем на НОК(a,b)'], ex:'x/2 + x/3 = 5\n3x + 2x = 30\n5x = 30 → x = 6', tip:'После умножения дробей не остаётся.'},
 {t:'Степени', how:['aⁿ = a · ... · a (n раз)','Умножение — складывай показатели','Деление — вычитай'], f:['aᵐ · aⁿ = aᵐ⁺ⁿ','aᵐ / aⁿ = aᵐ⁻ⁿ'], ex:'2³ = 8\n3² · 3⁴ = 3⁶ = 729', tip:'Умножение → плюс, деление → минус.'},
 {t:'Формулы сокращённого умножения', how:['Квадрат суммы/разности — три слагаемых','Разность квадратов — произведение'], f:['(a+b)² = a² + 2ab + b²','(a−b)² = a² − 2ab + b²','a² − b² = (a−b)(a+b)'], ex:'(20−3)² = 289\n25² − 4² = 609', tip:'99·101 = 10000 − 1 = 9999.'},
+{t:'Раскрытие скобок', how:['Умножь каждый член на каждый','Приведи подобные'], f:['(x+a)(x+b) = x² + (a+b)x + ab'], ex:'(x+3)(x+5) = x² + 8x + 15', tip:'Свободный член — произведение, коэффициент при x — сумма.'},
+{t:'Приведение подобных', how:['Складывай коэффициенты при одинаковых буквах','Числа отдельно'], f:['ax + bx = (a+b)x'], ex:'3x + 5x − 2x = 6x\n4a + 3b − 2a = 2a + 3b', tip:'Подобные — с одинаковой буквенной частью.'},
 {t:'Линейные уравнения', how:['Числа без x — вправо (знак меняется)','x — влево','Раздели на коэффициент'], f:['ax + b = c → x = (c − b)/a'], ex:'3x + 5 = 20 → x = 5', tip:'Переносишь через «=» — меняешь знак.'},
 {t:'Уравнения со скобками', how:['Раскрой скобки','Перенеси x в одну сторону','Раздели на коэффициент'], f:['a(x + b) = c','ax + b = cx + d'], ex:'2(x + 3) = 10 → x = 2\n5x + 1 = 2x + 10 → x = 3', tip:'Сначала раскрой скобки, потом собирай x.'},
+{t:'Пропорции', how:['Запиши крест-накрест','Приравняй произведения','Раздели на коэффициент'], f:['a/b = c/d → a·d = b·c'], ex:'3/4 = x/12 → 4x = 36 → x = 9', tip:'«Крест-накрест» — самое быстрое.'},
+{t:'Системы уравнений', how:['Сложи или вычти уравнения','Избавься от одной переменной','Найди вторую'], f:['x + y = S','x − y = D → x = (S+D)/2'], ex:'x + y = 10\nx − y = 2 → 2x = 12 → x = 6', tip:'Если коэффициенты противоположны — складывай.'},
 {t:'Текстовые задачи', how:['Обозначь неизвестное за x','Составь уравнение по условию','Реши и вернись к вопросу'], f:['Пусть x — ...','По условию: ... = ...'], ex:'В двух ящиках 20 кг, в первом на 4 больше.\ny + (y+4)=20 → y=8, в первом 12 кг.', tip:'Всегда проверяй: подходит ли ответ по смыслу.'},
+{t:'Отношения', how:['Найди сумму частей','Раздели число на сумму','Умножь на нужную часть'], f:['a : b, всего a+b частей'], ex:'30 в отношении 2:3 → 2+3=5; 30/5=6; части 12 и 18', tip:'Сначала одна часть, потом умножаем.'},
+{t:'Среднее арифметическое', how:['Сложи все числа','Раздели на количество'], f:['среднее = сумма / n'], ex:'(4 + 8 + 6 + 10) / 4 = 28 / 4 = 7', tip:'Не путай с медианой.'},
 {t:'Линейная функция', how:['Подставь x','Посчитай y'], f:['y = kx + b'], ex:'y = 2x + 3, x = 5 → y = 13', tip:'Просто подставляй.'},
 {t:'Неравенства', how:['Решай как уравнение','Делишь на «−» — переверни знак'], f:['ax + b > c'], ex:'3x + 5 > 20 → x > 5\n−2x > 6 → x < −3', tip:'Главное — переворот знака при делении на отрицательное.'},
 {t:'Квадратные корни', how:['Ищи число, квадрат которого равен подкоренному','Выноси полный квадрат'], f:['√(a²) = a','√(ab) = √a · √b'], ex:'√144 = 12\n√50 = 5√2', tip:'Квадраты до 20²: 121,144,169,196,225,256,289,324,361,400.'},
@@ -1183,19 +1416,28 @@ alg:[
 geo:[
 {t:'Квадрат', f:['S = a²','P = 4a'], ex:'a=5: S=25, P=20', tip:'Все стороны равны.'},
 {t:'Прямоугольник', f:['S = a · b','P = 2(a + b)'], ex:'5×3: S=15, P=16', tip:'Периметр — забор, площадь — поле.'},
-{t:'Треугольник', f:['S = ½ · a · h','P = a + b + c'], ex:'a=10, h=6: S=30', tip:'Не забудь ½.'},
+{t:'Треугольник', f:['S = ½ · a · h','P = a + b + c','Сумма углов = 180°'], ex:'a=10, h=6: S=30', tip:'Не забудь ½.'},
+{t:'Углы треугольника', f:['∠A + ∠B + ∠C = 180°'], ex:'30° и 70° → третий 80°', tip:'Всегда вычитай из 180°.'},
+{t:'Теорема Пифагора', how:['Найди гипотенузу — напротив прямого угла','c² = a² + b²','Катет: b² = c² − a²'], f:['a² + b² = c²'], ex:'3 и 4 → c = 5\nc=13, a=5 → b=12', tip:'Тройки: 3-4-5, 6-8-10, 5-12-13, 8-15-17.'},
+{t:'Окружность', f:['C = 2πr','S = πr²','π ≈ 3,14'], ex:'r=5: C=31,4; S=78,5', tip:'C — длина, S — площадь.'},
+{t:'Куб', f:['V = a³','S = 6a²'], ex:'a=3: V=27, S=54', tip:'Куб — все рёбра равны.'},
+{t:'Параллелепипед', f:['V = abc','S = 2(ab + bc + ac)'], ex:'2×3×4: V=24, S=52', tip:'Площадь поверхности — шесть граней.'},
 {t:'Параллелограмм', f:['S = a · h'], ex:'a=8, h=5: S=40', tip:'Наклонный прямоугольник.'},
 {t:'Ромб', f:['S = (d₁ · d₂)/2'], ex:'d₁=6, d₂=8: S=24', tip:'Через диагонали.'},
 {t:'Трапеция', f:['S = (a + b)/2 · h'], ex:'a=8, b=4, h=5: S=30', tip:'Сложи основания, дели на 2, умножь на h.'}
 ],
 rus:[
 {t:'Безударные гласные', f:['Проверяй ударением: вода — во́ды, лесной — лес'], ex:'л_сной → лесной (лес)', tip:'Подбери слово, где гласная под ударением.'},
+{t:'Чередующиеся гласные', f:['раст/ращ → а, рос → о','лаг → а, лож → о','гар/гор: под ударением а, без — о','зар/зор: под ударением а, без — а? (заря, зорька)','кас/кос: суффикс -а- → кас, иначе кос'], ex:'растение, выросли\nкасаться, коснуться', tip:'Смотри на согласную или суффикс.'},
 {t:'Приставки на З/С', f:['Перед глухими (к, п, с, т, ф, х, ц, ч, ш, щ) — С','Перед звонкими — З'], ex:'бесшумный, разбить', tip:'Смотри на первую согласную корня.'},
+{t:'Приставки ПРЕ/ПРИ', f:['ПРИ — приближение, присоединение, неполное действие, около','ПРЕ — очень или пере-'], ex:'приехать, пришить, приоткрыть\nпрекрасный, преградить', tip:'Определи значение приставки.'},
+{t:'О/Ё после шипящих', f:['В корне под ударением — Ё, если можно подобрать Е','Исключения: шов, шорох, капюшон, крыжовник'], ex:'жёлтый — желтеть\nшов, шорох', tip:'Проверяй однокоренным с Е.'},
 {t:'-ТСЯ и -ТЬСЯ', f:['что делать? → -ться','что делает/делают? → -тся'], ex:'учиться, учится', tip:'Задай вопрос.'},
 {t:'Н и НН', f:['-ан-, -ян-, -ин- → Н','-онн-, -енн- → НН','Исключения: стеклянный, оловянный, деревянный, ветреный'], ex:'кожаный, стеклянный', tip:'Запомни исключения.'},
-{t:'Ударения', f:['звонИт, тОрты, бАнты, крАны, договОр, каталОг, алфавИт, щавЕль, красИвее'], ex:'звонИт (не звОнит)', tip:'Учи словами-ловушками.'},
-{t:'Пунктуация', f:['Однородные с одиночным И — без запятой','Две основы — запятая','СПП с союзом — запятая'], ex:'Солнце село, и стало темно.', tip:'Считай грамматические основы.'},
+{t:'Ударения', f:['звонИт, тОрты, бАнты, крАны, договОр, каталОг, алфавит, щавЕль, красИвее'], ex:'звонИт (не звОнит)', tip:'Учи словами-ловушками.'},
+{t:'Пунктуация', f:['Однородные с одиночным И — без запятой','Две основы — запятая','СПП с союзом — запятая','Обращение — запятая','Вводное слово — запятая'], ex:'Солнце село, и стало темно.\nКоля, принеси воды.', tip:'Считай грамматические основы.'},
 {t:'Запятые в сложных предложениях', f:['Две основы — запятая','Союзы а, но — запятая','Обращение — запятая','Придаточное — запятая'], ex:'Я видел ангелов, они кружили надо мной.\nТы кричала на меня, но забывала про манеры.', tip:'Найди основы, союзы и обращения — расставь запятые.'},
+{t:'Тире между подлежащим и сказуемым', f:['Сущ. — сущ.: Москва — столица','Инфинитив — инфинитив: учить — повторять','Он — врач (местоимение — обычно без тире)'], ex:'Байкал — самое глубокое озеро.', tip:'Оба главных члена — существительные в им. п.'},
 {t:'Части речи', f:['Сущ. кто? что?','Прил. какой?','Глагол что делать?','Наречие как? где?','Местоимение кто? какой?','Числительное сколько?'], ex:'быстро — наречие', tip:'Задай вопрос к слову.'},
 {t:'Ь после шипящих', f:['Сущ. ж.р. — с Ь (мышь, ночь)','Сущ. м.р. — без Ь (врач, мяч)','Глаголы — с Ь (рисуешь, беречь)'], ex:'мышь, врач, рисуешь', tip:'Смотри на род и часть речи.'},
 {t:'ПГС · СГС · СИС', f:['ПГС — глагол в личной форме: он читает','СГС — вспомогательный + инфинитив: он начал читать','СИС — связка + именная часть: он был учителем'], ex:'Он начал читать. — СГС', tip:'Смотри, из чего состоит сказуемое.'},
@@ -1212,8 +1454,9 @@ phys:[
 {t:'Плотность', f:['ρ = m / V','m = ρ · V','V = m / ρ'], ex:'m=200 г, V=25 см³ → ρ=8 г/см³', tip:'г/см³ или кг/м³.'},
 {t:'Сила тяжести', f:['F = m · g','g ≈ 10 Н/кг'], ex:'m=5 кг → F=50 Н', tip:'g округляем до 10.'},
 {t:'Работа и мощность', f:['A = F · S','N = A / t'], ex:'F=20 Н, S=5 м → A=100 Дж', tip:'A в джоулях, N в ваттах.'},
-{t:'Давление', f:['p = F / S'], ex:'F=100 Н, S=2 м² → p=50 Па', tip:'Площадь в м².'},
+{t:'Давление', f:['p = F / S','F = pS','p = ρgh (жидкость)'], ex:'F=100 Н, S=2 м² → p=50 Па\nВода h=5 м → p=50000 Па', tip:'Площадь в м².'},
 {t:'Кинетическая энергия', f:['E = m·v² / 2'], ex:'m=2 кг, v=4 м/с → E=16 Дж', tip:'Скорость в квадрате.'},
+{t:'Потенциальная энергия', f:['Eп = mgh','g = 10 Н/кг'], ex:'m=3 кг, h=5 м → Eп=150 Дж', tip:'Высота в метрах.'},
 {t:'Закон Ома', f:['I = U / R','U = I · R','R = U / I'], ex:'U=12 В, R=4 Ом → I=3 А', tip:'I в амперах, U в вольтах, R в омах.'},
 {t:'Нагревание и охлаждение', f:['Q = c · m · Δt','c воды = 4200 Дж/(кг·°C)','Δt = t_кон − t_нач'], ex:'m=2 кг, Δt=30 °C → Q=252000 Дж', tip:'Q — количество теплоты.'},
 {t:'Плавление и кристаллизация', f:['Q = λ · m','λ льда = 340 кДж/кг','Плавление — тепло поглощается, кристаллизация — выделяется'], ex:'m=3 кг → Q=1020 кДж', tip:'λ — удельная теплота плавления.'},
@@ -1225,7 +1468,7 @@ phys:[
 };
 
 /* ================= НАВИГАЦИЯ ================= */
-function goHome(){ clearInterval(state.timer); renderWallet(); show('s-home'); }
+function goHome(){ clearInterval(state.timer); renderWallet(); show('s-home'); setTimeout(placeZomboPin, 60); }
 function chooseSubject(s){ state.subject = s; el('modeTitle').textContent = SUBJ_NAMES[s] || s; show('s-mode'); }
 function setMode(m){ state.mode = m; if(m==='study'){ show('s-study'); } else { wizIndex = 0; renderWiz(); show('s-wiz'); } }
 function openTheory(withPractice){ state.practiceOn = withPractice; renderTheory(); show('s-theory'); }
